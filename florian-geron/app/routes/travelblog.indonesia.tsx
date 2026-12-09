@@ -465,13 +465,37 @@ export default function Indonesia() {
 
                         <h3 id="gili-food-drinks" className="text-2xl font-bold mb-4">Food & Drinks Reviews</h3>
 
-                        <CollapsibleReview title="Gili Trawangan - Jali Resort" rating={4.5} scale="food">
+                        <CollapsibleReview title="Gili Trawangan - Jali Kitchen" rating={4.5} scale="food">
                             xxx.
                             <br />
                             Find it <a href="xxx" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
                         </CollapsibleReview>
 
                         <CollapsibleReview title="Gili Trawangan - Lumi Resort" rating={4.5} scale="food">
+                            xxx.
+                            <br />
+                            Find it <a href="xxx" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
+                        </CollapsibleReview>
+
+                        <CollapsibleReview title="Gili Trawangan - Francesco's Pizza" rating={4.5} scale="food">
+                            xxx.
+                            <br />
+                            Find it <a href="xxx" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
+                        </CollapsibleReview>
+
+                        <CollapsibleReview title="Gili Trawangan - Wajan Warung Sister Cafe" rating={4} scale="food">
+                            xxx.
+                            <br />
+                            Find it <a href="xxx" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
+                        </CollapsibleReview>
+
+                        <CollapsibleReview title="Gili Trawangan - Manna Bar & Resto" rating={4} scale="food">
+                            xxx.
+                            <br />
+                            Find it <a href="xxx" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
+                        </CollapsibleReview>
+
+                        <CollapsibleReview title="Gili Trawangan - Pesona Lounge" rating={4} scale="drink">
                             xxx.
                             <br />
                             Find it <a href="xxx" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
