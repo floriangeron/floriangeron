@@ -3,3 +3,7 @@ node_modules
 /.cache
 /build
 .env
+
+# Full-size original photos: keep them on your own disk, not in git.
+# scripts/optimize_images.py turns them into public/img/*.webp
+/originals
