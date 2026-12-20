@@ -98,7 +98,8 @@ plays on a loop by itself once it scrolls into view, with a small pause button.
 1. Put the camera file (e.g. from a DJI Osmo) in `originals/`, next to the trip's photos,
    e.g. `originals/travel/indonesia/rinjani/sunrise.MP4`. Trim it to the part you want
    first: 10–30 seconds is plenty.
-2. Run the converter (needs [ffmpeg](https://ffmpeg.org/); on a Mac `brew install ffmpeg`):
+2. Run the converter (needs [ffmpeg](https://ffmpeg.org/), on a Mac `brew install ffmpeg`, and
+   Pillow from `scripts/requirements.txt`, as for photos):
 
    ```sh
    python3 scripts/optimize_videos.py

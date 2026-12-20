@@ -21,7 +21,8 @@ component reads. Videos already converted are skipped, and videos whose
 original is no longer in SRC stay listed as long as their files exist, just
 like scripts/optimize_images.py.
 
-Needs ffmpeg (on a Mac: brew install ffmpeg).
+Needs ffmpeg (on a Mac: brew install ffmpeg) and Pillow
+(python3 -m pip install -r scripts/requirements.txt).
 
 Usage (from the florian-geron folder):
     python3 scripts/optimize_videos.py
@@ -31,11 +32,17 @@ Usage (from the florian-geron folder):
 from __future__ import annotations
 
 import argparse
+import io
 import json
 import shutil
 import subprocess
 import sys
 from pathlib import Path
+
+try:
+    from PIL import Image
+except ImportError:
+    sys.exit("Pillow is missing: python3 -m pip install -r scripts/requirements.txt")
 
 SIZES = (1280, 1920)  # longest edge, in pixels
 CRF = 26  # H.264 quality: lower is better and bigger; 18-30 is sensible
@@ -82,11 +89,15 @@ def encode(src: Path, dest: Path, target: int, crf: int) -> None:
 
 
 def poster(video: Path, dest: Path) -> None:
-    subprocess.run(
-        ["ffmpeg", "-v", "error", "-y", "-i", str(video), "-frames:v", "1",
-         "-c:v", "libwebp", "-quality", "78", str(dest)],
-        check=True,
-    )
+    # ffmpeg hands over the first frame as PNG, which every ffmpeg build can
+    # write; Pillow makes the WebP (Homebrew's ffmpeg has no WebP encoder).
+    png = subprocess.run(
+        ["ffmpeg", "-v", "error", "-i", str(video), "-frames:v", "1",
+         "-c:v", "png", "-f", "image2pipe", "-"],
+        check=True, capture_output=True,
+    ).stdout
+    with Image.open(io.BytesIO(png)) as frame:
+        frame.convert("RGB").save(dest, "WEBP", quality=78, method=6)
 
 
 def convert(src: Path, key: str, out_dir: Path, crf: int) -> dict:
