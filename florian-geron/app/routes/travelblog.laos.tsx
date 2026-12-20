@@ -596,7 +596,7 @@ export default function Laos() {
                                     </div>
                                 </div>
 
-                                <p className="mb-6 leading-relaxed mt-2">
+                                <div className="mb-6 leading-relaxed mt-2">
                                     This delightful little hotel is located on the Nam Khan River, a short walk away from the city center.
                                     We really liked our stay at this hotel. The reception overlooks the river, where we really could come to rest upon arriving in Luang Prabang, as well as during our breakfasts at the hotel.
                                     The rooms are comfortable and well-maintained and the staff is very friendly and helpful. They were able to book some of our excursions for us, for example, and were always happy to help with any questions we had.
@@ -632,7 +632,7 @@ export default function Laos() {
                                         </figure>
                                     </div>
                                     <figcaption className="text-center text-sm text-gray-600">Moonlight Champa Riverview</figcaption>
-                                </p>
+                                </div>
                             </div>
                         </details>
 
@@ -964,7 +964,7 @@ export default function Laos() {
                                     </div>
                                 </div>
 
-                                <p className="mb-6 leading-relaxed mt-2">
+                                <div className="mb-6 leading-relaxed mt-2">
                                     Our stay at this hotel was one of our weirdest during our trip throughout SEA. We had booked this hotel on Booking as we were enchanted by the views on the mountains from the room's bedroom and bathroom. In all fairness, the hotel does deliver on this promise, as the views from the room are stunning.<br/>
                                     Upon arrival, we wanted to take a bath in the bathroom to enjoy the view, but the water did not get hot. We called the reception and they sent someone to fix it, but after many attempts and an hour of lost time, they decided to switch our room. The new room's bath did have some hot water, but it ran out pretty quickly. It took us a lot of time to get enough hot water out for a comfortable bath, at which point our frustration had built up quite a bit. Sometime after nightfall, I made my way to the reception to ask for an additional towel. I entered the reception building which was across a lawn from the room, but I did not find the receptionist. Instead, there was a man lying on some rags on the floor of the reception. Not knowing whether this man was a homeless person, I got very uncomfortable and left the reception without asking for a towel. This entire interaction made us feel very uneasy. This feeling was compounded by the fact that two of the room's walls are made of glass. Normally, this would be a great feature of the room given its location amidst the mountains, but in this case, it made us feel very exposed and vulnerable. The next day, upon asking the receptionist about this interaction, we were informed that this man is the hotel's nighttime guard.<br/>
                                     Some other experiences with the hotel's staff showed us that they were well-meaning, but were not trained to work in the service industry. For example, there are some nice, expensive Italian coffee machines at the breakfast area. Upon asking for a coffee, the staff simply told us to use the water boiler and coffee powder in the room. The breakfast itself was quite nice and varied, though.<br/>
@@ -983,7 +983,7 @@ export default function Laos() {
                                         <figcaption className="text-center text-sm text-gray-600">The bathroom view</figcaption>
                                     </figure>
                                     <br/>
-                                </p>
+                                </div>
                             </div>
                         </details>
 

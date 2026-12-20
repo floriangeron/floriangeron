@@ -36,7 +36,7 @@ export default function CV() {
                 <p className="font-bold">Manager - Data Science and AI</p>
                 <p className="italic">June 2026 - Present</p>
               </div>
-              <p>
+              <div>
               As Manager within Consulting & Advisory, I continue focusing on data science and AI. My responsibilities include:
               <ul className="list-disc pl-10">
                 <li>Leading client engagements in data science and AI</li>
@@ -44,12 +44,12 @@ export default function CV() {
                 <li>Team management (e.g. performance reviews, delivering trainings, hiring)</li>
                 <li>Business development (e.g. projecting team capabilities, leading sales calls, representing the team at events)</li>
               </ul>
-              </p>
+              </div>
               <div className="flex justify-between">
                 <p className="font-bold">Senior Data Scientist</p>
                 <p className="italic">Sept 2023 - May 2026</p>
               </div>
-              <p>
+              <div>
               Data Scientist with a focus on implementing Machine Learning solutions related to Generative AI, Natural Language Processing, and Computer Vision. My responsibilities included:
               <ul className="list-disc pl-10">
                 <li>Product Manager of an in-house developed, Gen AI-powered regulatory intellegence solution</li>
@@ -59,7 +59,7 @@ export default function CV() {
                 <li>Data scientist, including data analytics and data visualization for projects in several different industries</li>
                 <li>Liaising with clients and other stakeholders to identify their needs, proposing solutions, and presenting results</li>
               </ul>
-              </p>
+              </div>
             </div>
             <div className="space-y-2">
               <div className="flex justify-between">
@@ -70,14 +70,14 @@ export default function CV() {
                 <p className="font-bold">Data Consultant</p>
                 <p className="italic">Sept 2020 - June 2022</p>
               </div>
-              <p>
+              <div>
               Data Consultant at a management consultancy firm that delivers actionable insights based on quantitative business measures and comprehensive data analytics techniques, with a focus on clients in the pharmaceutical industry. My responsibilities included:
               <ul className="list-disc pl-10">
                 <li>Creating holistic dashboards</li>
                 <li>Data modelling, pipelining, processing, analysis, and visualisation</li>
                 <li>Identifying client needs, designing and implementing solutions, and discussing results with C-level executives</li>
               </ul>
-              </p>
+              </div>
             </div>
           </div>
         </section>
@@ -148,12 +148,12 @@ export default function CV() {
                 <p className="font-bold">Member of the European Youth Parliament</p>
                 <p className="italic">2014 - 2020</p>
               </div>
-              <p>
+              <div>
               <ul className="list-disc pl-10">
                 <li>I have chaired international academic research committees exploring European law and policy, as I have attended events in different academic capacities such as President, Vice-President, and Chairperson, as well as organisational roles such as Head-Organiser and Head of Jury. These events took place in countries such as Belgium, Portugal, Slovenia, Serbia, Luxembourg, Finland, Spain, Denmark, Ireland, Estonia, Azerbaijan, Belarus, and the UK.</li>
                 <li>I was board member of EYP Belgium in charge of finance and fundraising.</li>
               </ul>
-              </p>
+              </div>
             </div>
             <div className="space-y-2">
               <div className="flex justify-between">

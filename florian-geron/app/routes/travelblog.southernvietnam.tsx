@@ -235,7 +235,7 @@ export default function SouthernVietnam() {
 
                         <h2 id="ho-chi-minh-city" className="text-4xl font-bold mb-4">Ho Chi Minh City</h2>
                         <h3 id="ho-chi-minh-city-day-1" className="text-2xl font-bold mb-4">Day 1 - HCMC by Night</h3>
-                        <p className="mb-6 leading-relaxed">
+                        <div className="mb-6 leading-relaxed">
                             We arrived in HCMC after sunset, but still decided to head out to see some of the city's iconic sights.
                             <br />
                             First, we went for some dinner at the Ben Nghe Street Food market. Though a little touristy, we liked the diversity of food on offer. I ate a typical Vietnamese pancake, Bánh Xèo, which was nice but wasn't particularly rich in flavor in my opinion. <br /> 
@@ -270,10 +270,10 @@ export default function SouthernVietnam() {
                                     <figcaption className="text-center text-sm text-gray-600">Bui Vien Walking Street at night</figcaption>
                                 </figure>
                             </div>
-                        </p>
+                        </div>
 
                         <h3 id="ho-chi-minh-city-day-2" className="text-2xl font-bold mb-4">Day 2 - Saigon Fever</h3>
-                        <p className="mb-6 leading-relaxed">
+                        <div className="mb-6 leading-relaxed">
                             Our first full day in Ho Chi Minh City! We had a lot of things to do in this city, but one thing was at the top of our mind. We would be flying home on the 23rd of December, leaving us no time to do Christmas shopping at home. Therefore, our first stop in HCMC would be some markets to buy some unique Christmas gifts for our friends and family.
                             We took a Grab to the Ben Thanh Market, the main market in the city. We stopped for an egg yolk coffee at a{' '}
                             <a href="https://maps.app.goo.gl/nETah8XakM12taZK7" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
@@ -318,10 +318,10 @@ export default function SouthernVietnam() {
                                 </figure>
                             </div>
 
-                        </p>
+                        </div>
 
                         <h3 id="ho-chi-minh-city-day-3" className="text-2xl font-bold mb-4">Day 3 - Cu Chi</h3>
-                        <p className="mb-6 leading-relaxed">
+                        <div className="mb-6 leading-relaxed">
                             On our third day, we visited the Cu Chi Tunnels, a network of underground tunnels used by the Viet Cong during the Vietnam War.
                             This was a memorable trip, especially after learning more about the war at the War Remnants Museum the day before.
                             The site itself has been turned into somewhat of a tourist attraction, which sometimes made light of the situation for which the tunnels were used, making the visit to the museum all the more important.
@@ -359,10 +359,10 @@ export default function SouthernVietnam() {
                                 </figure>
                             </div>
 
-                        </p>
+                        </div>
 
                         <h3 id="ho-chi-minh-city-day-4" className="text-2xl font-bold mb-4">Day 4 - Last bites</h3>
-                        <p className="mb-6 leading-relaxed">
+                        <div className="mb-6 leading-relaxed">
                             The morning of our departure to Can Tho, I woke up with an ear infection. We visited the Centre Médical International, where a French doctor by the name of Emmanuel prescribed me some Fusidine, which took care of the infection quickly.
                             <br />
                             We decided to go to a place called{' '}
@@ -398,13 +398,13 @@ export default function SouthernVietnam() {
                                 </figure>
                             </div>
 
-                        </p>
+                        </div>
 
                         <br />
 
                         <h2 id="mekong-delta" className="text-4xl font-bold mb-4">The Mekong Delta</h2>
                         <h3 id="mekong-delta-day-1" className="text-2xl font-bold mb-4">Day 1 - Arrival in Can Tho</h3>
-                        <p className="mb-6 leading-relaxed">
+                        <div className="mb-6 leading-relaxed">
                             We booked a van via 12GoAsia to take us from HCMC to Can Tho, which took us around 4 hours.
                             The van was comfortable and the ride was smooth, but when arriving in Can Tho, the driver dropped us off outside of the city.
                             The van company arranged another ride for us to the center of the city, which went smoothly enough.
@@ -440,10 +440,10 @@ export default function SouthernVietnam() {
                             </div>
                             <figcaption className="text-center text-sm text-gray-600">TAK Speakeasy</figcaption>
 
-                        </p>
+                        </div>
 
                         <h3 id="mekong-delta-day-2" className="text-2xl font-bold mb-4">Day 2 - Exploring Can Tho</h3>
-                        <p className="mb-6 leading-relaxed">
+                        <div className="mb-6 leading-relaxed">
                             We started our first full day in Can Tho with a breakfast at a local cafe called {' '}
                             <a href="https://maps.app.goo.gl/JmNK41Ek9QmZamDb8" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
                             Diem Tam - Ca Phe Co Hang
@@ -510,10 +510,10 @@ export default function SouthernVietnam() {
                                 </figure>
                             </div>
 
-                        </p>
+                        </div>
 
                         <h3 id="mekong-delta-day-3" className="text-2xl font-bold mb-4">Day 3 - Cai Rang Floating Market</h3>
-                        <p className="mb-6 leading-relaxed">
+                        <div className="mb-6 leading-relaxed">
                             The following day started early with a tour (booked via the "Travel Service Center" under the International Hotel in Can Tho) to the Cai Rang Floating Market, the largest floating market in the Mekong Delta.
                             This market is an iconic sight of the Mekong Delta, with vendors selling their goods from boats on the river.
                             Apparently, this market has decreased in size over the years, as improved logistics make a floating market less necessary for the locals, but it is still a popular tourist attraction and a great way to experience the local culture and way of life in the Mekong Delta.
@@ -566,10 +566,10 @@ export default function SouthernVietnam() {
                                 </figure>
                             </div>
 
-                        </p>
+                        </div>
 
                         <h3 id="mekong-delta-day-4" className="text-2xl font-bold mb-4">Day 4 - My Tho</h3>
-                        <p className="mb-6 leading-relaxed">
+                        <div className="mb-6 leading-relaxed">
                             After our troubles with finding a local tour operator in Can Tho, we decided to book a tour to My Tho with{' '}
                             <a href="https://www.getyourguide.com/ho-chi-minh-city-l272/from-ho-chi-minh-city-mekong-delta-small-group-tour-t60784/?utm_source=getyourguide&utm_medium=sharing&utm_campaign=activity_details" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
                             Get Your Guide
@@ -603,11 +603,11 @@ export default function SouthernVietnam() {
                             </Carousel>
                             <br /><br />
 
-                        </p>
+                        </div>
 
                         <h2 id="HCMC-revisited" className="text-4xl font-bold mb-4">HCMC Revisited</h2>
                         <h3 id="HCMC-revisited-day-1" className="text-2xl font-bold mb-4">Day 1 - The last highlights</h3>
-                        <p className="mb-6 leading-relaxed">
+                        <div className="mb-6 leading-relaxed">
                             Our last full day on our trip! 
                             We started the day with a coffee and a baked bun at {' '}
                             <a href="https://maps.app.goo.gl/2Tbr9UM6haQskqJw7" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
@@ -653,7 +653,7 @@ export default function SouthernVietnam() {
                                 </figure>
                             </div>
 
-                        </p>
+                        </div>
 
                         <h3 id="HCMC-revisited-day-2" className="text-2xl font-bold mb-4">Day 2 - The last morning</h3>
                         <p className="mb-6 leading-relaxed">

@@ -49,7 +49,7 @@ export default function HotelReview({
           </div>
         </div>
 
-        <p className="mb-6 leading-relaxed mt-2">{children}</p>
+        <div className="mb-6 leading-relaxed mt-2">{children}</div>
       </div>
     </details>
   );

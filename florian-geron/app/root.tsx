@@ -125,10 +125,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
   );
 }
 
+// Remix already wraps every page in the exported Layout above, so App must
+// not add it again (that rendered the whole document twice).
 export default function App() {
-  return (
-    <Layout>
-      <Outlet />
-    </Layout>
-  );
+  return <Outlet />;
 }
