@@ -13,23 +13,25 @@ import PhotoCarousel, { type CarouselPhoto } from "~/components/PhotoCarousel";
 import CollapsibleReview from '../components/ui/CollapsibleReview';
 import HotelReview from '../components/ui/HotelReview';
 
-export const meta: MetaFunction = () => {
-  return [
-    { title: "Indonesia Travel Blog" },
-    { name: "My personal website", content: "My Indonesia Travel Blog" },
-    { description: "Travel blog about Indonesia." },
-  ];
-};
+export const meta: MetaFunction = (args) =>
+  pageMeta(args, {
+    title: "Indonesia Travel Blog",
+    description: trips.find((t) => t.id === "indonesia")!.content,
+    image: ogImage("travel/indonesia/Padar"),
+  });
 
 export default function Indonesia() {
     // configurable font size class for paragraph content (Tailwind)
-    const [fontSizeClass, setFontSizeClass] = useState<string>(() => {
+    // Start at the default so server and browser render the same HTML, then apply the saved choice.
+    const [fontSizeClass, setFontSizeClass] = useState<string>('text-base');
+    useEffect(() => {
         try {
-            return localStorage.getItem('travelblog-font-size') || 'text-base';
+            const saved = localStorage.getItem('travelblog-font-size');
+            if (saved) setFontSizeClass(saved);
         } catch (e) {
-            return 'text-base';
+            // ignore
         }
-    });
+    }, []);
     useEffect(() => {
         try {
             localStorage.setItem('travelblog-font-size', fontSizeClass);
@@ -47,14 +49,6 @@ export default function Indonesia() {
             // update the hash without adding history entry
             history.replaceState(null, '', `#${id}`);
         }
-    }
-
-    // Lightbox state 
-    const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
-
-    // Lightbox state and handler
-    function openLightbox(src: string) {
-        setLightboxSrc(src);
     }
 
     return (
@@ -535,19 +529,21 @@ export default function Indonesia() {
                             <br />
                             <div className="grid md:grid-cols-2 gap-2">
                                 <figure className="md:col-span-1">
-                                    <img
-                                        src="/images/travel/indonesia/canggu/SurfLodge1.jpeg"
+                                    <Photo
+                                        src="travel/indonesia/canggu/SurfLodge1"
                                         alt="Surf Lodge, Canggu"
+                                        sizes="(min-width: 768px) 35vw, 100vw"
+                                        lightbox
                                         className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox('/images/travel/indonesia/canggu/SurfLodge1.jpeg')}
                                     />
                                 </figure>
                                 <figure className="md:col-span-1">
-                                    <img
-                                        src="/images/travel/indonesia/canggu/SurfLodge2.jpeg"
+                                    <Photo
+                                        src="travel/indonesia/canggu/SurfLodge2"
                                         alt="Surf Lodge, Canggu"
+                                        sizes="(min-width: 768px) 35vw, 100vw"
+                                        lightbox
                                         className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox('/images/travel/indonesia/canggu/SurfLodge2.jpeg')}
                                     />
                                 </figure>
                             </div>
@@ -652,8 +648,9 @@ export default function Indonesia() {
 
                     {/* Sidebar with TOC and font size selector */}
                     <aside className="hidden md:block md:col-span-1">
-                        
-                        <nav aria-label="Table of contents" className="sticky top-8 self-start bg-white/90 dark:bg-gray-900/80 text-right p-4 hover:scale-105 transition-transform duration-300 overflow-auto">
+                        {/* One sticky block: the text-size picker always sits right under the contents, however long they get. */}
+                        <div className="sticky top-8">
+                        <nav aria-label="Table of contents" className="bg-white/90 dark:bg-gray-900/80 text-right p-4 hover:scale-105 transition-transform duration-300 overflow-auto">
                             <h3 className="text-lg font-semibold mb-3">Contents</h3>
                             <ul className="space-y-2 text-sm text-gray-700">
                                 <li>
@@ -680,7 +677,7 @@ export default function Indonesia() {
                             </ul>
                         </nav>
 
-                        <div className="sticky top-[300px] self-start flex items-center justify-end mb-4 hover:scale-105 transition-transform duration-300">
+                        <div className="flex items-center justify-end mb-4 hover:scale-105 transition-transform duration-300">
                             <label htmlFor="font-size-select" className="mr-2 text-sm text-gray-600">Text size</label>
                             <select
                                 id="font-size-select"
@@ -694,25 +691,12 @@ export default function Indonesia() {
                                 <option value="text-2xl">Huge</option>
                             </select>
                         </div>
-
+                        </div>
                     </aside>
 
                 </div>
 
             </div>
-
-            {lightboxSrc && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-75" role="dialog" aria-modal="true">
-                    <button
-                        onClick={() => setLightboxSrc(null)}
-                        className="absolute top-6 right-6 text-white text-3xl font-bold"
-                        aria-label="Close"
-                    >
-                        &times;
-                    </button>
-                    <img src={lightboxSrc} alt="Image enlarged" className="max-w-[90%] max-h-[90%] rounded-lg shadow-2xl" />
-                </div>
-            )}
 
         </div>
     )
