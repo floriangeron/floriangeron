@@ -1333,6 +1333,62 @@
    "1800": 768
   }
  },
+ "travel/indonesia/seminyak/HappyTogether": {
+  "w": 1350,
+  "h": 1800,
+  "v": {
+   "800": 600,
+   "1800": 1350
+  }
+ },
+ "travel/indonesia/seminyak/PapaSam1": {
+  "w": 1350,
+  "h": 1800,
+  "v": {
+   "800": 600,
+   "1800": 1350
+  }
+ },
+ "travel/indonesia/seminyak/PapaSam2": {
+  "w": 1350,
+  "h": 1800,
+  "v": {
+   "800": 600,
+   "1800": 1350
+  }
+ },
+ "travel/indonesia/seminyak/SeminyakSunset1": {
+  "w": 1350,
+  "h": 1800,
+  "v": {
+   "800": 600,
+   "1800": 1350
+  }
+ },
+ "travel/indonesia/seminyak/SeminyakSunset2": {
+  "w": 1350,
+  "h": 1800,
+  "v": {
+   "800": 600,
+   "1800": 1350
+  }
+ },
+ "travel/indonesia/seminyak/SeminyakSunset3": {
+  "w": 1350,
+  "h": 1800,
+  "v": {
+   "800": 600,
+   "1800": 1350
+  }
+ },
+ "travel/indonesia/seminyak/SeminyakSunset4": {
+  "w": 1350,
+  "h": 1800,
+  "v": {
+   "800": 600,
+   "1800": 1350
+  }
+ },
  "travel/laos/Laos": {
   "w": 1350,
   "h": 1800,

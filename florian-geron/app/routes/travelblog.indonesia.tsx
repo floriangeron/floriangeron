@@ -20,6 +20,13 @@ export const meta: MetaFunction = (args) =>
     image: ogImage("travel/indonesia/Padar"),
   });
 
+const seminyakSunset: CarouselPhoto[] = [
+    { src: "travel/indonesia/seminyak/SeminyakSunset1", caption: "Sunset on Seminyak Beach" },
+    { src: "travel/indonesia/seminyak/SeminyakSunset2", caption: "Sunset on Seminyak Beach" },
+    { src: "travel/indonesia/seminyak/SeminyakSunset3", caption: "Sunset on Seminyak Beach" },
+    { src: "travel/indonesia/seminyak/SeminyakSunset4", caption: "Sunset on Seminyak Beach" },
+];
+
 export default function Indonesia() {
     // configurable font size class for paragraph content (Tailwind)
     // Start at the default so server and browser render the same HTML, then apply the saved choice.
@@ -340,6 +347,8 @@ export default function Indonesia() {
                         On our way back home, we stayed one night in Seminyak, Bali, as a buffer for any logistical issues that might arise. In the end, we didn't need the buffer as all boats and planes we took were on time. However, we had one little surprise upon arriving back in Bali. We had taken a ferry from Nusa Penida to Sanur harbor and, upon arriving in Sanur, we found it impossible to book any Grab to Seminyak. What had happened? The night before, the petrol tanker providing Bali with its fuel had failed to make it to Bali. Due to the fuel shortage as a result of the conflict in Iran, Bali does not have any reserves left. This means that, if the boat doesn't arrive, there is no fuel on the island. We saw lines of hours and hours of people trying to get some fuel from the few stations that still had some. We were lucky to find a driver who was willing to take us to Seminyak, although he charged us four times the normal price. We were happy to pay it though, as we were worried we might not be able to get to Seminyak at all.<br/><br/>
                         
                         Seminyak is famous for its nightlife and beach clubs, although we didn't visit any of these places while we were there. We stayed at a nice and quiet hotel, and spent our time in Seminyak exploring the shops and seeing the sunset at the beach. <br/><br/>
+
+                        <PhotoCarousel images={seminyakSunset} itemClassName="basis-[90%] pl-1 lg:basis-[40%]" /><br/>
                         
                         We liked Seminyak a bit better than Canggu, as we weren't as overwhelmed by the crowds, traffic, and the touristy vibe here. The beach was also cleaner, more developed, and livelier than the one in Canggu.<br/><br/>
 
@@ -448,6 +457,26 @@ export default function Indonesia() {
                             We didn't make a deal out of it, as we were just looking for a quick lunch. Upon paying, they asked if everything was good, and I said we didn't expect there to be tomato sauce in the red curry. They seemed surprised, but I don't know if that is because they didn't understand me, if they put it in by accident, or if they believe it is a core part of the Thai red curry.
                             <br />
                             Find it <a href="https://maps.app.goo.gl/NeCAg37AMrvxdo2y7" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
+                            <div className="grid md:grid-cols-2 gap-2">
+                                <figure className="md:col-span-1">
+                                    <Photo
+                                        src="travel/indonesia/seminyak/PapaSam1"
+                                        alt="Papa Sam, Seminyak"
+                                        className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
+                                        lightbox
+                                    />
+                                </figure>
+                                <figure className="md:col-span-1">
+                                    <Photo
+                                        src="travel/indonesia/seminyak/PapaSam2"
+                                        alt="Papa Sam, Seminyak"
+                                        className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
+                                        lightbox
+                                    />
+                                </figure>
+                            </div>
+                            <figcaption className="text-center text-sm text-gray-600">Papa Sam, Seminyak</figcaption>
+                            <br/>
                         </CollapsibleReview>
 
                         {/* Gili Islands */}
@@ -567,6 +596,16 @@ export default function Indonesia() {
                             We spent our last night of our trip in this hotel in Seminyak, Bali. The hotel was modern and well-maintained, making it a comfortable stay. The staff were friendly and helpful, helping us organize our logistics and allowing for a slightly late checkout. Our room was large, with a little living room area. We were very happy with the massive bath tub in our bathroom. Both of us could fit comfortably, with space left for a third person to squeeze in. We can recommend this hotel for anyone visiting Seminyak for a convenient and comfortable stay.<br/>
                             Find it <a href="https://maps.app.goo.gl/kRziftRcwfVmqzLY6" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
                             <br />
+                            <figure className="flex flex-col items-center">
+                                <Photo
+                                    src="travel/indonesia/seminyak/HappyTogether"
+                                    alt="Happy Together by Kresna Hospitality, Seminyak"
+                                    className="w-full sm:w-[50%] rounded-lg shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
+                                    lightbox
+                                />
+                                <figcaption className="text-center text-sm text-gray-600">Happy Together by Kresna Hospitality, Seminyak</figcaption>
+                            </figure>
+                            <br/>
                         </HotelReview>
 
                         <HotelReview
