@@ -16,9 +16,12 @@ photo gets fewer versions. Every output:
     <Photo> component uses for srcset and to reserve space while loading.
 
 Photos that already have up-to-date output are skipped, so rerunning is fast.
+SRC only needs new or changed photos: photos converted earlier stay in the
+manifest as long as their WebP files exist. To remove a photo, delete its WebP
+files and rerun.
 
 Usage (from the florian-geron folder):
-    pip install -r scripts/requirements.txt
+    python3 -m pip install -r scripts/requirements.txt
     python3 scripts/optimize_images.py
     python3 scripts/optimize_images.py --src public/images   # one-off migration
 """
@@ -147,8 +150,15 @@ def main() -> int:
             manifest[key] = entry
             print(f"[{i}/{len(jobs)}] {key}")
 
-    # Drop entries whose original no longer exists.
-    manifest = {k: manifest[k] for k in sorted(manifest) if k in seen}
+    # Keep photos converted earlier even when their original is not in SRC
+    # (originals live outside git, so SRC may hold only new photos). Drop an
+    # entry only once its WebP files are gone too, i.e. the photo was removed.
+    manifest = {
+        k: manifest[k]
+        for k in sorted(manifest)
+        if k in seen
+        or all(variant_path(out_dir, k, int(label)).exists() for label in manifest[k]["v"])
+    }
     manifest_path.parent.mkdir(parents=True, exist_ok=True)
     manifest_path.write_text(json.dumps(manifest, indent=1) + "\n")
 

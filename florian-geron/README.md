@@ -46,10 +46,13 @@ Photos are served as resized WebP files from `public/img/`, never as camera orig
 1. Put the originals in `originals/` with the same folder layout you want on the site,
    e.g. `originals/travel/thailand/pai/hike1.JPG`. This folder is git-ignored: keep
    the originals on your own disk or in cloud storage.
-2. Run the converter (needs Python 3):
+   `originals/` only needs the photos you are adding or changing: photos converted
+   earlier stay listed. To remove a photo from the site, delete its `.webp` files
+   from `public/img/` and rerun the script.
+2. Run the converter (needs Python 3; use pip, not npm):
 
    ```sh
-   pip install -r scripts/requirements.txt
+   python3 -m pip install -r scripts/requirements.txt
    python3 scripts/optimize_images.py
    ```
 
