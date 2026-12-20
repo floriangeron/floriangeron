@@ -1,5 +1,6 @@
-import type { ImgHTMLAttributes } from "react";
+import type { ImgHTMLAttributes, KeyboardEvent, MouseEvent } from "react";
 import manifest from "~/data/images.json";
+import { useOpenLightbox } from "~/components/Lightbox";
 
 /**
  * Photos are converted by scripts/optimize_images.py into
@@ -33,6 +34,12 @@ type PhotoProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "srcSet" | "
   alt: string;
   /** The first big image on a page: load it straight away instead of lazily. */
   priority?: boolean;
+  /**
+   * Open the photo enlarged when clicked (or Enter on keyboard). `true` shows
+   * this photo with its alt text; pass { src, alt } to show another photo or
+   * description, e.g. a second picture of the same person.
+   */
+  lightbox?: boolean | { src?: string; alt?: string };
 };
 
 /**
@@ -45,11 +52,28 @@ export default function Photo({
   alt,
   priority = false,
   sizes = "(min-width: 768px) 60vw, 100vw",
+  lightbox,
   ...rest
 }: PhotoProps) {
+  const openLightbox = useOpenLightbox();
   const entry = entryFor(src);
+  const zoom = lightbox ? (lightbox === true ? {} : lightbox) : null;
+  const zoomAttrs = zoom
+    ? {
+        "data-lightbox-src": zoom.src ?? src,
+        "data-lightbox-alt": zoom.alt ?? alt,
+        tabIndex: 0,
+        onClick: (e: MouseEvent<HTMLImageElement>) => openLightbox(e.currentTarget),
+        onKeyDown: (e: KeyboardEvent<HTMLImageElement>) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openLightbox(e.currentTarget);
+          }
+        },
+      }
+    : {};
   if (!entry) {
-    return <img src={photoUrl(src)} alt={alt} loading={priority ? "eager" : "lazy"} {...rest} />;
+    return <img src={photoUrl(src)} alt={alt} loading={priority ? "eager" : "lazy"} {...zoomAttrs} {...rest} />;
   }
   const srcSet = Object.entries(entry.v)
     .map(([label, width]) => `/img/${src}-${label}.webp ${width}w`)
@@ -72,6 +96,7 @@ export default function Photo({
       srcSet={srcSet}
       src={photoUrl(src)}
       alt={alt}
+      {...zoomAttrs}
       {...rest}
     />
   );

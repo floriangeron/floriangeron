@@ -1,31 +1,68 @@
 import type { MetaFunction } from "@remix-run/node";
+import { ogImage, pageMeta } from "~/lib/meta";
+import { trips } from "~/data/trips";
 import { useState, useEffect } from "react";
 import { Link } from "@remix-run/react";
 
 import { MapIcon, MapPinIcon, GlobeAltIcon, CurrencyDollarIcon, ClockIcon, CalendarIcon } from "@heroicons/react/24/outline";
 
-import { Card, CardContent } from "~/components/ui/card"
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "~/components/ui/carousel"
 
 import AnimatedWave from "~/components/AnimatedWave";
-import Photo, { photoUrl } from "~/components/Photo";
+import Photo from "~/components/Photo";
+import PhotoCarousel, { type CarouselPhoto } from "~/components/PhotoCarousel";
 import { StarScale } from "~/components/ui/StarRating";
 import { StarLine } from '../components/ui/StarLine';
 import CollapsibleReview from '../components/ui/CollapsibleReview';
 
-export const meta: MetaFunction = () => {
-  return [
-    { title: "Cambodia Travel Blog" },
-    { name: "My personal website", content: "My Cambodia Travel Blog" },
-    { description: "Travel blog about Cambodia." },
-  ];
-};
+export const meta: MetaFunction = (args) =>
+  pageMeta(args, {
+    title: "Cambodia Travel Blog",
+    description: trips.find((t) => t.id === "angkor")!.content,
+    image: ogImage("travel/cambodia/angkor/Angkor"),
+  });
+
+const angkorPhotos: CarouselPhoto[] = [
+    { src: "travel/cambodia/angkorsunrise/angkor1", caption: "Sunrise at Angkor Wat" },
+    { src: "travel/cambodia/angkorsunrise/angkor2", caption: "Sunrise at Angkor Wat" },
+    { src: "travel/cambodia/angkorsunrise/angkor3", caption: "Sunrise at Angkor Wat" },
+    { src: "travel/cambodia/angkorsunrise/angkor4", caption: "Sunrise at Angkor Wat" },
+    { src: "travel/cambodia/angkorsunrise/angkor5", caption: "The Angkor Wat temple" },
+    { src: "travel/cambodia/angkorsunrise/angkor6", caption: "The Angkor Wat temple" },
+    { src: "travel/cambodia/angkorsunrise/angkor7", caption: "The Angkor Wat temple" },
+];
+
+const smallCircuitPhotos: CarouselPhoto[] = [
+    { src: "travel/cambodia/smallcircuit/smallcircuit1", caption: "Ta Prohm" },
+    { src: "travel/cambodia/smallcircuit/smallcircuit2", caption: "Ta Prohm" },
+    { src: "travel/cambodia/smallcircuit/smallcircuit3", caption: "Ta Prohm" },
+    { src: "travel/cambodia/smallcircuit/smallcircuit4", caption: "Ta Keo" },
+    { src: "travel/cambodia/smallcircuit/smallcircuit5", caption: "Ta Keo" },
+    { src: "travel/cambodia/smallcircuit/smallcircuit6", caption: "Bayon (undergoing restoration)" },
+    { src: "travel/cambodia/smallcircuit/smallcircuit7", caption: "South Gate of Angkor Thom" },
+];
+
+const bigCircuitPhotos: CarouselPhoto[] = [
+    { src: "travel/cambodia/bigcircuit/bigcircuit1", caption: "Pre Rup" },
+    { src: "travel/cambodia/bigcircuit/bigcircuit2", caption: "East Mebon" },
+    { src: "travel/cambodia/bigcircuit/bigcircuit3", caption: "East Mebon" },
+    { src: "travel/cambodia/bigcircuit/bigcircuit4", caption: "East Mebon" },
+    { src: "travel/cambodia/bigcircuit/bigcircuit5", caption: "Ta Som" },
+    { src: "travel/cambodia/bigcircuit/bigcircuit6", caption: "Ta Som" },
+    { src: "travel/cambodia/bigcircuit/bigcircuit7", caption: "Neak Pean" },
+    { src: "travel/cambodia/bigcircuit/bigcircuit8", caption: "Neak Pean" },
+    { src: "travel/cambodia/bigcircuit/bigcircuit9", caption: "Neak Pean" },
+    { src: "travel/cambodia/bigcircuit/bigcircuit10", caption: "Preah Khan" },
+    { src: "travel/cambodia/bigcircuit/bigcircuit11", caption: "Preah Khan" },
+];
+
+const cabanePhotos: CarouselPhoto[] = [
+    { src: "travel/cambodia/sanloemcabane/Cabane1", alt: "Sunbeds on the beach of Island Center Point" },
+    { src: "travel/cambodia/sanloemcabane/Cabane2", alt: "Sunbeds on the beach of Island Center Point" },
+    { src: "travel/cambodia/sanloemcabane/Cabane3", alt: "Sunbeds on the beach of Island Center Point" },
+    { src: "travel/cambodia/sanloemcabane/Cabane4", alt: "Sunbeds on the beach of Island Center Point" },
+    { src: "travel/cambodia/sanloemcabane/Cabane5", alt: "Sunbeds on the beach of Island Center Point" },
+    { src: "travel/cambodia/sanloemcabane/Cabane6", alt: "Sunbeds on the beach of Island Center Point" },
+];
 
 export default function Angkor() {
     // configurable font size class for paragraph content (Tailwind)
@@ -60,46 +97,9 @@ export default function Angkor() {
     }
 
     // Lightbox state 
-    // Lightbox: holds the photo key and its description while open
-    const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(null);
 
     // Lightbox state and handler
-    function openLightbox(src: string, alt: string) {
-        setLightbox({ src, alt });
-    }
 
-    // Captions for the carousel images
-    const imgCaptionAngkor = [
-        "Sunrise at Angkor Wat",
-        "Sunrise at Angkor Wat",
-        "Sunrise at Angkor Wat",
-        "Sunrise at Angkor Wat",
-        "The Angkor Wat temple",
-        "The Angkor Wat temple",
-        "The Angkor Wat temple",
-    ]; 
-    const imgCaptionSmallCircuit = [
-        "Ta Prohm",
-        "Ta Prohm",
-        "Ta Prohm",
-        "Ta Keo",
-        "Ta Keo",
-        "Bayon (undergoing restoration)",
-        "South Gate of Angkor Thom",
-    ]; 
-    const imgCaptionBigCircuit = [
-        "Pre Rup",
-        "East Mebon",
-        "East Mebon",
-        "East Mebon",
-        "Ta Som",
-        "Ta Som",
-        "Neak Pean",
-        "Neak Pean",
-        "Neak Pean",
-        "Preah Khan",
-        "Preah Khan",
-    ]; 
 
     return (
         <div className="min-h-screen bg-white">
@@ -239,7 +239,7 @@ export default function Angkor() {
                                     src="travel/cambodia/CambodiaRoute"
                                     alt="Route we travelled"
                                     className="w-full rounded-lg shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cambodia/CambodiaRoute", "Route we travelled")}
+                                    lightbox
                                 />
                                 <figcaption className="text-center text-sm text-gray-600">Route we travelled — Siem Reap to the Koh Rong Islands</figcaption>
                             </figure>
@@ -304,7 +304,7 @@ export default function Angkor() {
                                     src="travel/cambodia/angkor/Angkor"
                                     alt="Angkor Wat"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cambodia/angkor/Angkor", "Angkor Wat")}
+                                    lightbox
                                 />
                             </figure>
                             <figure className="md:col-span-1">
@@ -312,7 +312,7 @@ export default function Angkor() {
                                     src="travel/cambodia/angkor/Angkor2"
                                     alt="Angkor Wat"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cambodia/angkor/Angkor2", "Angkor Wat")}
+                                    lightbox
                                 />
                             </figure>
                         </div>
@@ -371,7 +371,7 @@ export default function Angkor() {
                                 src="travel/cambodia/angkor/AngkorTours"
                                 alt="Route we travelled"
                                 className="w-full rounded-lg shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                onClick={() => openLightbox("travel/cambodia/angkor/AngkorTours", "Route we travelled")}
+                                lightbox
                             />
                             <figcaption className="text-center text-sm text-gray-600">Angkor Wat Small Circuit (green) and Big Circuit (red), map from <a href="https://www.novo-monde.com/en/angkor-temples-itinerary/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">Novo Monde</a></figcaption>
                         </figure>
@@ -403,28 +403,7 @@ export default function Angkor() {
                         The sunrise at Angkor Wat is a must-see experience. There were many visitors, but as the site is so large, it did not feel too overcrowded.
                         <br /><br />
 
-                        <Carousel className="w-full">
-                            <CarouselContent className="-ml-1">
-                                {Array.from({ length: 7 }).map((_, index) => (
-                                <CarouselItem key={index} className="basis-[90%] pl-1 lg:basis-2/5">
-                                    <div className="p-1">
-                                    <Card>
-                                        <CardContent className="flex items-center justify-center p-0">
-                                        <Photo sizes="(min-width: 1024px) 40vw, 90vw" 
-                                            src={`travel/cambodia/angkorsunrise/angkor${index+1}`} 
-                                            alt={imgCaptionAngkor[index]} 
-                                            className="w-full h-auto max-h-[24rem] sm:max-h-[28rem] md:max-h-[32rem] object-contain rounded-lg cursor-pointer" 
-                                            onClick={() => openLightbox(`travel/cambodia/angkorsunrise/angkor${index+1}`, imgCaptionAngkor[index])}/>
-                                        </CardContent>
-                                    </Card>
-                                    <figcaption className="text-center text-sm text-gray-600">{imgCaptionAngkor[index]}</figcaption>
-                                    </div>
-                                </CarouselItem>
-                                ))}                                    
-                            </CarouselContent>
-                            <CarouselPrevious />
-                            <CarouselNext />
-                        </Carousel>
+                        <PhotoCarousel images={angkorPhotos} />
                         <br /><br />
                         After this magical sunrise experience, we continued with the small circuit. 
                         This circuit took us to the following sites:
@@ -449,28 +428,7 @@ export default function Angkor() {
                             </li>
                         </ul>
                         <br />
-                        <Carousel className="w-full">
-                            <CarouselContent className="-ml-1">
-                                {Array.from({ length: 7 }).map((_, index) => (
-                                <CarouselItem key={index} className="basis-[90%] pl-1 lg:basis-2/5">
-                                    <div className="p-1">
-                                    <Card>
-                                        <CardContent className="flex items-center justify-center p-0">
-                                        <Photo sizes="(min-width: 1024px) 40vw, 90vw" 
-                                            src={`travel/cambodia/smallcircuit/smallcircuit${index+1}`} 
-                                            alt={imgCaptionSmallCircuit[index]} 
-                                            className="w-full h-auto max-h-[24rem] sm:max-h-[28rem] md:max-h-[32rem] object-contain rounded-lg cursor-pointer" 
-                                            onClick={() => openLightbox(`travel/cambodia/smallcircuit/smallcircuit${index+1}`, imgCaptionSmallCircuit[index])}/>
-                                        </CardContent>
-                                    </Card>
-                                    <figcaption className="text-center text-sm text-gray-600">{imgCaptionSmallCircuit[index]}</figcaption>
-                                    </div>
-                                </CarouselItem>
-                                ))}                                    
-                            </CarouselContent>
-                            <CarouselPrevious />
-                            <CarouselNext />
-                        </Carousel>
+                        <PhotoCarousel images={smallCircuitPhotos} />
                         <br /><br />
                         Many of the temples we visited were undergoing restoration, which is a testament to the importance of these temples for the Cambodian people, but also for their tourism industry.
                         Many of these restoration works are funded by foreign countries.
@@ -518,28 +476,7 @@ export default function Angkor() {
                             </li>
                         </ul>
                         <br /><br />
-                        <Carousel className="w-full">
-                            <CarouselContent className="-ml-1">
-                                {Array.from({ length: 11 }).map((_, index) => (
-                                <CarouselItem key={index} className="basis-[90%] pl-1 lg:basis-2/5">
-                                    <div className="p-1">
-                                    <Card>
-                                        <CardContent className="flex items-center justify-center p-0">
-                                        <Photo sizes="(min-width: 1024px) 40vw, 90vw" 
-                                            src={`travel/cambodia/bigcircuit/bigcircuit${index+1}`} 
-                                            alt={imgCaptionBigCircuit[index]} 
-                                            className="w-full h-auto max-h-[24rem] sm:max-h-[28rem] md:max-h-[32rem] object-contain rounded-lg cursor-pointer" 
-                                            onClick={() => openLightbox(`travel/cambodia/bigcircuit/bigcircuit${index+1}`, imgCaptionBigCircuit[index])}/>
-                                        </CardContent>
-                                    </Card>
-                                    <figcaption className="text-center text-sm text-gray-600">{imgCaptionBigCircuit[index]}</figcaption>
-                                    </div>
-                                </CarouselItem>
-                                ))}                                    
-                            </CarouselContent>
-                            <CarouselPrevious />
-                            <CarouselNext />
-                        </Carousel>
+                        <PhotoCarousel images={bigCircuitPhotos} />
                         <br /><br />
                         We booked the big circuit tour via our hotel, who arranged a tuktuk driver and an English-speaking guide for us.
                         This arrangement was much more efficient and allowed us to be more flexible with our schedule.
@@ -792,7 +729,7 @@ export default function Angkor() {
                                     src="travel/cambodia/kohrong/Arrival1"
                                     alt="The ferry arriving at Koh Rong Long Set Beach"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cambodia/kohrong/Arrival1", "The ferry arriving at Koh Rong Long Set Beach")}
+                                    lightbox
                                 />
                                 <figcaption className="text-center text-sm text-gray-600">The ferry arriving at Koh Rong Long Set Beach</figcaption>
                             </figure>
@@ -801,7 +738,7 @@ export default function Angkor() {
                                     src="travel/cambodia/kohrong/Arrival2"
                                     alt="The Long Set Beach"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cambodia/kohrong/Arrival2", "The Long Set Beach")}
+                                    lightbox
                                 />
                                 <figcaption className="text-center text-sm text-gray-600">Long Set Beach</figcaption>
                             </figure>
@@ -817,7 +754,7 @@ export default function Angkor() {
                                     src="travel/cambodia/kohrong/Arrival3"
                                     alt="Our first drinks on Koh Rong"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cambodia/kohrong/Arrival3", "Our first drinks on Koh Rong")}
+                                    lightbox
                                 />
                                 <figcaption className="text-center text-sm text-gray-600">Our first drinks on Koh Rong</figcaption>
                             </figure>
@@ -826,7 +763,7 @@ export default function Angkor() {
                                     src="travel/cambodia/kohrong/Limbo"
                                     alt="Limbo at the Full Moon Party at Onederz"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cambodia/kohrong/Limbo", "Limbo at the Full Moon Party at Onederz")}
+                                    lightbox
                                 />
                                 <figcaption className="text-center text-sm text-gray-600">Limbo at the Full Moon Party at Onederz</figcaption>
                             </figure>
@@ -841,7 +778,7 @@ export default function Angkor() {
                                     src="travel/cambodia/kohrong/Breakfast"
                                     alt="Breakfast"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cambodia/kohrong/Breakfast", "Breakfast")}
+                                    lightbox
                                 />
                                 <figcaption className="text-center text-sm text-gray-600">Breakfast on the beach at Onederz</figcaption>
                             </figure>
@@ -850,7 +787,7 @@ export default function Angkor() {
                                     src="travel/cambodia/kohrong/Lunch"
                                     alt="Lunch at Phorn's bar"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cambodia/kohrong/Lunch", "Lunch at Phorn's bar")}
+                                    lightbox
                                 />
                                 <figcaption className="text-center text-sm text-gray-600">Lunch at Phorn's bar</figcaption>
                             </figure>
@@ -868,7 +805,7 @@ export default function Angkor() {
                                     src="travel/cambodia/kohrong/Nestival"
                                     alt="Nestival"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cambodia/kohrong/Nestival", "Nestival")}
+                                    lightbox
                                 />
                                 <figcaption className="text-center text-sm text-gray-600">Nestival afternoon beach olympics</figcaption>
                             </figure>
@@ -877,7 +814,7 @@ export default function Angkor() {
                                     src="travel/cambodia/kohrong/Nestival2"
                                     alt="Nestival party"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cambodia/kohrong/Nestival2", "Nestival party")}
+                                    lightbox
                                 />
                                 <figcaption className="text-center text-sm text-gray-600">One of the stages at the Nestival</figcaption>
                             </figure>
@@ -900,7 +837,7 @@ export default function Angkor() {
                                     src="travel/cambodia/kohrong/SanloemSunset1"
                                     alt="Sanloem Sunset"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cambodia/kohrong/SanloemSunset1", "Sanloem Sunset")}
+                                    lightbox
                                 />
                             </figure>
                             <figure className="md:col-span-1">
@@ -908,7 +845,7 @@ export default function Angkor() {
                                     src="travel/cambodia/kohrong/SanloemSunset2"
                                     alt="Sanloem Sunset"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cambodia/kohrong/SanloemSunset2", "Sanloem Sunset")}
+                                    lightbox
                                 />
                             </figure>
                             <figure className="md:col-span-1">
@@ -916,7 +853,7 @@ export default function Angkor() {
                                     src="travel/cambodia/kohrong/SanloemSunset3"
                                     alt="Sanloem Sunset"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cambodia/kohrong/SanloemSunset3", "Sanloem Sunset")}
+                                    lightbox
                                 />
                             </figure>
                         </div>
@@ -931,7 +868,7 @@ export default function Angkor() {
                                     src="travel/cambodia/kohrong/DinnerOnTheBeach"
                                     alt="Dinner on the Beach"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cambodia/kohrong/DinnerOnTheBeach", "Dinner on the Beach")}
+                                    lightbox
                                 />
                                 <figcaption className="text-center text-sm text-gray-600">Enjoying dinner and drinks at the beach</figcaption>
                             </figure>
@@ -940,7 +877,7 @@ export default function Angkor() {
                                     src="travel/cambodia/kohrong/SunsetBeach"
                                     alt="Sunset at the Beach"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cambodia/kohrong/SunsetBeach", "Sunset at the Beach")}
+                                    lightbox
                                 />
                                 <figcaption className="text-center text-sm text-gray-600">Sunset fading over the water</figcaption>
                             </figure>
@@ -949,7 +886,7 @@ export default function Angkor() {
                                     src="travel/cambodia/kohrong/BeachByNight"
                                     alt="Beach by Night"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cambodia/kohrong/BeachByNight", "Beach by Night")}
+                                    lightbox
                                 />
                                 <figcaption className="text-center text-sm text-gray-600">The beach after nightfall</figcaption>
                             </figure>
@@ -980,7 +917,7 @@ export default function Angkor() {
                                 src="travel/cambodia/sanloem/Postcard"
                                 alt="Sanloem"
                                 className="w-full sm:w-[50%] rounded-lg shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                onClick={() => openLightbox("travel/cambodia/sanloem/Postcard", "Sanloem")}
+                                lightbox
                             />
                             <figcaption className="text-center text-sm text-gray-600">Koh Rong Sanloem</figcaption>
                         </figure>
@@ -1002,7 +939,7 @@ export default function Angkor() {
                                     src="travel/cambodia/sanloem/ArrivalRoad"
                                     alt="Arrival Road"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cambodia/sanloem/ArrivalRoad", "Arrival Road")}
+                                    lightbox
                                 />
                                 <figcaption className="text-center text-sm text-gray-600">The road from the pier to the hotel</figcaption>
                             </figure>
@@ -1011,7 +948,7 @@ export default function Angkor() {
                                     src="travel/cambodia/sanloem/ArrivalBed"
                                     alt="Arrival Bed"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cambodia/sanloem/ArrivalBed", "Arrival Bed")}
+                                    lightbox
                                 />
                                 <figcaption className="text-center text-sm text-gray-600">Our room at the hotel</figcaption>
                             </figure>
@@ -1020,7 +957,7 @@ export default function Angkor() {
                                     src="travel/cambodia/sanloem/ArrivalBath"
                                     alt="Arrival Bath"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cambodia/sanloem/ArrivalBath", "Arrival Bath")}
+                                    lightbox
                                 />
                                 <figcaption className="text-center text-sm text-gray-600">The bath on the terrace of our room</figcaption>
                             </figure>
@@ -1050,7 +987,7 @@ export default function Angkor() {
                                     src="travel/cambodia/sanloem/BeachVibes1"
                                     alt="Beach Vibes 1"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cambodia/sanloem/BeachVibes1", "Beach Vibes 1")}
+                                    lightbox
                                 />
                             </figure>
                             <figure className="md:col-span-1">
@@ -1058,7 +995,7 @@ export default function Angkor() {
                                     src="travel/cambodia/sanloem/BeachVibes2"
                                     alt="Beach Vibes 2"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cambodia/sanloem/BeachVibes2", "Beach Vibes 2")}
+                                    lightbox
                                 />
                             </figure>
                             <figure className="md:col-span-1">
@@ -1066,7 +1003,7 @@ export default function Angkor() {
                                     src="travel/cambodia/sanloem/BeachVibes3"
                                     alt="Beach Vibes 3"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cambodia/sanloem/BeachVibes3", "Beach Vibes 3")}
+                                    lightbox
                                 />
                             </figure>
                         </div>
@@ -1076,27 +1013,7 @@ export default function Angkor() {
                         The hotal provides some sunbeds for their guests, and we spent many, many hours reading, chatting, napping, sunbathing, and drinking cocktails here.
                         At some point, we became fully convinced that time flows differently on this island, as each day flew by, even though we spent the entire afternoon on these sunbeds.
                         <br /><br />
-                        <Carousel className="w-full">
-                            <CarouselContent className="-ml-1">
-                                {Array.from({ length: 6 }).map((_, index) => (
-                                <CarouselItem key={index} className="basis-[90%] pl-1 lg:basis-1/3">
-                                    <div className="p-1">
-                                    <Card>
-                                        <CardContent className="flex items-center justify-center p-0">
-                                        <Photo sizes="(min-width: 1024px) 40vw, 90vw" 
-                                            src={`travel/cambodia/sanloemcabane/Cabane${index+1}`} 
-                                            alt={`Cabane ${index+1}`} 
-                                            className="w-full h-full sm:h-80 md:h-96 object-cover rounded-lg cursor-pointer" 
-                                            onClick={() => openLightbox(`travel/cambodia/sanloemcabane/Cabane${index+1}`, `Cabane ${index+1}`)}/>
-                                        </CardContent>
-                                    </Card>
-                                    </div>
-                                </CarouselItem>
-                                ))}                                    
-                            </CarouselContent>
-                            <CarouselPrevious />
-                            <CarouselNext />
-                        </Carousel>
+                        <PhotoCarousel images={cabanePhotos} itemClassName="basis-[90%] pl-1 lg:basis-1/3" imageClassName="w-full h-full sm:h-80 md:h-96 object-cover rounded-lg cursor-pointer" />
                         <figcaption className="text-center text-sm text-gray-600">The sunbeds on the beach of Island Center Point</figcaption>
                         <br /><br />
                         As mentioned earlier, Island Center Point went above and beyond to provide us with an unforgettable stay on the island.
@@ -1127,7 +1044,7 @@ export default function Angkor() {
                                     src="travel/cambodia/sanloem/DinnerBeach1"
                                     alt="Dinner on the beach"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cambodia/sanloem/DinnerBeach1", "Dinner on the beach")}
+                                    lightbox
                                 />
                                 <figcaption className="text-center text-sm text-gray-600">The table that was constructed especially for our dinner</figcaption>
                             </figure>
@@ -1136,7 +1053,7 @@ export default function Angkor() {
                                     src="travel/cambodia/sanloem/DinnerBeach2"
                                     alt="Dinner on the beach"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cambodia/sanloem/DinnerBeach2", "Dinner on the beach")}
+                                    lightbox
                                 />
                                 <figcaption className="text-center text-sm text-gray-600">The fire show during our dinner (during our main course)</figcaption>
                             </figure>
@@ -1158,7 +1075,7 @@ export default function Angkor() {
                                 src="travel/cambodia/sanloem/Sihanoukville"
                                 alt="Sihanoukville"
                                 className="w-full sm:w-[50%] rounded-lg shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                onClick={() => openLightbox("travel/cambodia/sanloem/Sihanoukville", "Sihanoukville")}
+                                lightbox
                             />
                             <figcaption className="text-center text-sm text-gray-600">The view from our room at Onederz Sihanoukville</figcaption>
                         </figure>
@@ -1495,8 +1412,10 @@ export default function Angkor() {
                     </main>
 
                     <aside className="hidden md:block md:col-span-1">
+                        {/* One sticky block: the text-size picker always sits right under the contents, however long they get. */}
+                        <div className="sticky top-8">
                         
-                        <nav aria-label="Table of contents" className="sticky top-8 self-start bg-white/90 dark:bg-gray-900/80 text-right p-4 hover:scale-105 transition-transform duration-300 overflow-auto">
+                        <nav aria-label="Table of contents" className="bg-white/90 dark:bg-gray-900/80 text-right p-4 hover:scale-105 transition-transform duration-300 overflow-auto">
                             <h3 className="text-lg font-semibold mb-3">Contents</h3>
                             <ul className="space-y-2 text-sm text-gray-700">
                                 <li>
@@ -1538,7 +1457,7 @@ export default function Angkor() {
                             </ul>
                         </nav>
 
-                        <div className="sticky top-[435px] self-start flex items-center justify-end mb-4 hover:scale-105 transition-transform duration-300">
+                        <div className="flex items-center justify-end mb-4 hover:scale-105 transition-transform duration-300">
                             <label htmlFor="font-size-select" className="mr-2 text-sm text-gray-600">Text size</label>
                             <select
                                 id="font-size-select"
@@ -1552,25 +1471,13 @@ export default function Angkor() {
                                 <option value="text-2xl">Huge</option>
                             </select>
                         </div>
-
+                        </div>
                     </aside>
 
                 </div>
             
             </div>
 
-            {lightbox && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-75" role="dialog" aria-modal="true">
-                    <button
-                        onClick={() => setLightbox(null)}
-                        className="absolute top-6 right-6 text-white text-3xl font-bold"
-                        aria-label="Close"
-                    >
-                        &times;
-                    </button>
-                    <img src={photoUrl(lightbox.src)} alt={lightbox.alt} className="max-w-[90%] max-h-[90%] rounded-lg shadow-2xl" />
-                </div>
-            )}
 
         </div>
     )

@@ -1,4 +1,5 @@
 import type { MetaFunction } from "@remix-run/node";
+import { ogImage, pageMeta } from "~/lib/meta";
 import { useState, useEffect } from "react";
 import { Link } from "@remix-run/react";
 
@@ -14,17 +15,16 @@ import {
 } from "~/components/ui/carousel"
 
 import AnimatedWave from "~/components/AnimatedWave";
-import Photo, { photoUrl } from "~/components/Photo";
+import Photo from "~/components/Photo";
 import CollapsibleReview from '../components/ui/CollapsibleReview';
 import HotelReview from '../components/ui/HotelReview';
 
-export const meta: MetaFunction = () => {
-  return [
-    { title: "Destination Travel Blog" },
-    { name: "My personal website", content: "My Destination Travel Blog" },
-    { description: "Travel blog about destination." },
-  ];
-};
+export const meta: MetaFunction = (args) =>
+  pageMeta(args, {
+    title: "Destination Travel Blog",
+    description: "Travel blog about destination.",
+    image: ogImage("travel/laos/Laos"),
+  });
 
 export default function Destination() {
     // configurable font size class for paragraph content (Tailwind)
@@ -59,13 +59,8 @@ export default function Destination() {
     }
 
     // Lightbox state 
-    // Lightbox: holds the photo key and its description while open
-    const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(null);
 
     // Lightbox state and handler
-    function openLightbox(src: string, alt: string) {
-        setLightbox({ src, alt });
-    }
 
     return (
         <div className="min-h-screen bg-white">
@@ -201,8 +196,10 @@ export default function Destination() {
 
                     {/* Sidebar with TOC and font size selector */}
                     <aside className="hidden md:block md:col-span-1">
+                        {/* One sticky block: the text-size picker always sits right under the contents, however long they get. */}
+                        <div className="sticky top-8">
                         
-                        <nav aria-label="Table of contents" className="sticky top-8 self-start bg-white/90 dark:bg-gray-900/80 text-right p-4 hover:scale-105 transition-transform duration-300 overflow-auto">
+                        <nav aria-label="Table of contents" className="bg-white/90 dark:bg-gray-900/80 text-right p-4 hover:scale-105 transition-transform duration-300 overflow-auto">
                             <h3 className="text-lg font-semibold mb-3">Contents</h3>
                             <ul className="space-y-2 text-sm text-gray-700">
                                 <li>
@@ -217,7 +214,7 @@ export default function Destination() {
                             </ul>
                         </nav>
 
-                        <div className="sticky top-[435px] self-start flex items-center justify-end mb-4 hover:scale-105 transition-transform duration-300">
+                        <div className="flex items-center justify-end mb-4 hover:scale-105 transition-transform duration-300">
                             <label htmlFor="font-size-select" className="mr-2 text-sm text-gray-600">Text size</label>
                             <select
                                 id="font-size-select"
@@ -231,25 +228,13 @@ export default function Destination() {
                                 <option value="text-2xl">Huge</option>
                             </select>
                         </div>
-
+                        </div>
                     </aside>
 
                 </div>
 
             </div>
 
-            {lightbox && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-75" role="dialog" aria-modal="true">
-                    <button
-                        onClick={() => setLightbox(null)}
-                        className="absolute top-6 right-6 text-white text-3xl font-bold"
-                        aria-label="Close"
-                    >
-                        &times;
-                    </button>
-                    <img src={photoUrl(lightbox.src)} alt={lightbox.alt} className="max-w-[90%] max-h-[90%] rounded-lg shadow-2xl" />
-                </div>
-            )}
 
         </div>
     )

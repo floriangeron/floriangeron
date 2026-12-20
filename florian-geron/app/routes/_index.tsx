@@ -1,12 +1,12 @@
 import type { MetaFunction } from "@remix-run/node";
+import { ogImage, pageMeta } from "~/lib/meta";
 
-export const meta: MetaFunction = () => {
-    return [
-      { title: "Florian Géron" },
-      { name: "My personal website", content: "About Me" },
-      { description: "Learn more about me." },
-    ];
-  };
+export const meta: MetaFunction = (args) =>
+  pageMeta(args, {
+    title: "Florian Géron",
+    description: "Learn more about me.",
+    image: ogImage("/_DSC2733.jpg"),
+  });
 
 // The main component for the "About Me" page
 export default function AboutMe() {

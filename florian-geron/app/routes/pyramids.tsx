@@ -1,14 +1,14 @@
 import type { MetaFunction } from "@remix-run/node";
+import { ogImage, pageMeta } from "~/lib/meta";
 import { useState, useEffect } from "react";
 import Photo from "~/components/Photo";
 
-export const meta: MetaFunction = () => {
-  return [
-    { title: "Florian Géron" },
-    { name: "My personal website", content: "Pyramids" },
-    { description: "Me and my friends making pyramids in different places." },
-  ];
-};
+export const meta: MetaFunction = (args) =>
+  pageMeta(args, {
+    title: "Florian Géron",
+    description: "Me and my friends making pyramids in different places.",
+    image: ogImage("pyramids/2025 Pai"),
+  });
 
 const images = [
   {

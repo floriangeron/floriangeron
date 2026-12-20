@@ -1,30 +1,102 @@
 import type { MetaFunction } from "@remix-run/node";
+import { ogImage, pageMeta } from "~/lib/meta";
+import { trips } from "~/data/trips";
 import { useState, useEffect } from "react";
 import { Link } from "@remix-run/react";
 
 import { MapIcon, MapPinIcon, GlobeAltIcon, CurrencyDollarIcon, ClockIcon, CalendarIcon } from "@heroicons/react/24/outline";
 
-import { Card, CardContent } from "~/components/ui/card"
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "~/components/ui/carousel"
 
 import AnimatedWave from "~/components/AnimatedWave";
-import Photo, { photoUrl } from "~/components/Photo";
+import Photo from "~/components/Photo";
+import PhotoCarousel, { type CarouselPhoto } from "~/components/PhotoCarousel";
 import CollapsibleReview from '../components/ui/CollapsibleReview';
 import HotelReview from '../components/ui/HotelReview';
 
-export const meta: MetaFunction = () => {
-  return [
-    { title: "Thailand Travel Blog" },
-    { name: "My personal website", content: "My Thailand Travel Blog" },
-    { description: "Travel blog about Thailand." },
-  ];
-};
+export const meta: MetaFunction = (args) =>
+  pageMeta(args, {
+    title: "Thailand Travel Blog",
+    description: trips.find((t) => t.id === "thailand")!.content,
+    image: ogImage("travel/thailand/Thailand"),
+  });
+
+const crewPhotos: CarouselPhoto[] = [
+    { src: "travel/thailand/crew/Seba1", full: "travel/thailand/crew/Seba2", title: "Seba", text: "Everyone's favorite smile." },
+    { src: "travel/thailand/crew/William1", full: "travel/thailand/crew/William2", title: "William", text: "The bard of the group, singing tales of love and adventure." }, // nickname "Gaitok" stays hidden, as before
+    { src: "travel/thailand/crew/Dieter1", full: "travel/thailand/crew/Dieter2", title: "Dieter", text: "The lucky one." },
+    { src: "travel/thailand/crew/Emile1", full: "travel/thailand/crew/Emile2", title: "Emile", text: "The daredevil. Photographer extraordinaire. Crazy K." },
+    { src: "travel/thailand/crew/Jasper1", full: "travel/thailand/crew/Jasper2", title: "Jasper", text: "Friends with humans and animals alike." },
+    { src: "travel/thailand/crew/Vincent1", full: "travel/thailand/crew/Vincent2", title: "Vincent", text: "The fashionista." },
+    { src: "travel/thailand/crew/Sam1", full: "travel/thailand/crew/Sam2", title: "Sam", text: "His laugh can be heard from across the country." },
+    { src: "travel/thailand/crew/Florian1", full: "travel/thailand/crew/Florian2", title: "Florian", text: "Only got sick three times!" },
+];
+
+const templesPhotos: CarouselPhoto[] = [
+    { src: "travel/thailand/chiangmai/temples1", caption: "Wat Si Soda" },
+    { src: "travel/thailand/chiangmai/temples2", caption: "Wat Si Soda" },
+    { src: "travel/thailand/chiangmai/temples3", caption: "Wat Si Soda" },
+    { src: "travel/thailand/chiangmai/temples4", caption: "Wat Pha Lat" },
+    { src: "travel/thailand/chiangmai/temples5", caption: "Wat Pha Lat" },
+    { src: "travel/thailand/chiangmai/temples6", caption: "Wat Pha Lat" },
+    { src: "travel/thailand/chiangmai/temples7", caption: "Wat Pha Lat" },
+    { src: "travel/thailand/chiangmai/temples8", caption: "Wat Phra That Doi Suthep" },
+    { src: "travel/thailand/chiangmai/temples9", caption: "Wat Phra That Doi Suthep" },
+];
+
+const temples2Photos: CarouselPhoto[] = [
+    { src: "travel/thailand/chiangmai/templess1", caption: "Wat Lok Molee" },
+    { src: "travel/thailand/chiangmai/templess2", caption: "Bridge crossing the moat into the city" },
+    { src: "travel/thailand/chiangmai/templess3", caption: "Wat Rajamontean" },
+    { src: "travel/thailand/chiangmai/templess4", caption: "Wat Rajamontean" },
+    { src: "travel/thailand/chiangmai/templess5", caption: "Wat Phra Singh Waramahavihan" },
+    { src: "travel/thailand/chiangmai/templess6", caption: "Wat Phra Singh Waramahavihan" },
+    { src: "travel/thailand/chiangmai/templess7", caption: "Wat Phra Singh Waramahavihan" },
+    { src: "travel/thailand/chiangmai/templess8", caption: "Wat Chiang Man" },
+];
+
+const hike1Photos: CarouselPhoto[] = [
+    { src: "travel/thailand/pai/hikeday1v1", caption: "Passing through a village road" },
+    { src: "travel/thailand/pai/hikeday1v2", caption: "through the rice fields" },
+    { src: "travel/thailand/pai/hikeday1v3", caption: "past dangerous cliffs" },
+    { src: "travel/thailand/pai/hikeday1v4", caption: "and more rice fields" },
+    { src: "travel/thailand/pai/hikeday1v5", caption: "our guide Tiger leading the charge" },
+    { src: "travel/thailand/pai/hikeday1v6", caption: "taking in the views" },
+    { src: "travel/thailand/pai/hikeday1v7", caption: "taking a rest" },
+    { src: "travel/thailand/pai/hikeday1v8", caption: "up the mountain" },
+    { src: "travel/thailand/pai/hikeday1v9", caption: "Sam overlooking our homestay village" },
+    { src: "travel/thailand/pai/hikeday1v10", caption: "Tiger and John on top of the world" },
+];
+
+const hikeVillagePhotos: CarouselPhoto[] = [
+    { src: "travel/thailand/pai/hikevillage1", caption: "Entering our homestay village" },
+    { src: "travel/thailand/pai/hikevillage2", caption: "Thai mountain village" },
+    { src: "travel/thailand/pai/hikevillage3", caption: "Thai mountain village" },
+    { src: "travel/thailand/pai/hikevillage4", caption: "Thai mountain village" },
+    { src: "travel/thailand/pai/hikevillage5", caption: "Enjoying John's amazing massaman curry" },
+    { src: "travel/thailand/pai/hikevillage6", caption: "Dancing with the locals" },
+];
+
+const hike2Photos: CarouselPhoto[] = [
+    { src: "travel/thailand/pai/hikeday2v1", caption: "Starting our second day" },
+    { src: "travel/thailand/pai/hikeday2v2", caption: "through the jungle" },
+    { src: "travel/thailand/pai/hikeday2v3", caption: "past the rice fields" },
+    { src: "travel/thailand/pai/hikeday2v4", caption: "past dangerous cliffs" },
+    { src: "travel/thailand/pai/hikeday2v5", caption: "taking a rest" },
+    { src: "travel/thailand/pai/hikeday2v6", caption: "through the river" },
+    { src: "travel/thailand/pai/hikeday2v7", caption: "photoshoot under the waterfall" },
+    { src: "travel/thailand/pai/hikeday2v8", caption: "the views on our way home" },
+];
+
+const phiPhiPhotos: CarouselPhoto[] = [
+    { src: "travel/thailand/phiphi/PhiPhi1", alt: "Koh Phi Phi" },
+    { src: "travel/thailand/phiphi/PhiPhi2", alt: "Koh Phi Phi" },
+    { src: "travel/thailand/phiphi/PhiPhi3", alt: "Koh Phi Phi" },
+    { src: "travel/thailand/phiphi/PhiPhi4", alt: "Koh Phi Phi" },
+    { src: "travel/thailand/phiphi/PhiPhi5", alt: "Koh Phi Phi" },
+    { src: "travel/thailand/phiphi/PhiPhi6", alt: "Koh Phi Phi" },
+    { src: "travel/thailand/phiphi/PhiPhi7", alt: "Koh Phi Phi" },
+    { src: "travel/thailand/phiphi/PhiPhi8", alt: "Koh Phi Phi" },
+];
 
 export default function Thailand() {
     // configurable font size class for paragraph content (Tailwind)
@@ -58,69 +130,12 @@ export default function Thailand() {
         }
     }
 
-    // Lightbox: holds the photo key and its description while open
-    const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(null);
 
-    function openLightbox(src: string, alt: string) {
-        setLightbox({ src, alt });
-    }
 
-    // Captions for the carousel images
-    const imgCaptionTemples = [
-        "Wat Si Soda",
-        "Wat Si Soda",
-        "Wat Si Soda",
-        "Wat Pha Lat",
-        "Wat Pha Lat",
-        "Wat Pha Lat",
-        "Wat Pha Lat",
-        "Wat Phra That Doi Suthep",
-        "Wat Phra That Doi Suthep",
-    ]; 
 
-    const imgCaptionTemples2 = [
-        "Wat Lok Molee",
-        "Bridge crossing the moat into the city",
-        "Wat Rajamontean",
-        "Wat Rajamontean",
-        "Wat Phra Singh Waramahavihan",
-        "Wat Phra Singh Waramahavihan",
-        "Wat Phra Singh Waramahavihan",
-        "Wat Chiang Man",
-    ]; 
 
-    const imgCaptionHike1 = [
-        "Passing through a village road",
-        "through the rice fields",
-        "past dangerous cliffs",
-        "and more rice fields",
-        "our guide Tiger leading the charge",
-        "taking in the views",
-        "taking a rest",
-        "up the mountain",
-        "Sam overlooking our homestay village",
-        "Tiger and John on top of the world",
-    ]; 
 
-    const imgCaptionHikeVillage = [
-        "Entering our homestay village",
-        "Thai mountain village",
-        "Thai mountain village",
-        "Thai mountain village",
-        "Enjoying John's amazing massaman curry",
-        "Dancing with the locals",
-    ]; 
 
-    const imgCaptionHike2 = [
-        "Starting our second day",
-        "through the jungle",
-        "past the rice fields",
-        "past dangerous cliffs",
-        "taking a rest",
-        "through the river",
-        "photoshoot under the waterfall",
-        "the views on our way home",
-    ]; 
     
 
     return (
@@ -271,183 +286,7 @@ export default function Thailand() {
                         </ul>
                         <br /><br />
                         <h3 id="the-crew" className="text-2xl font-bold mb-4">The crew</h3>
-                        <Carousel className="w-full">
-                            <CarouselContent className="-ml-1">
-                                <CarouselItem key={1} className="basis-[80%] pl-1 lg:basis-[45%] min-w-0 shrink-0">
-                                    <div className="p-1">
-                                    <Card>
-                                        <CardContent className="p-0 overflow-hidden h-full flex flex-col w-full max-w-full min-w-0">
-                                        <Photo sizes="(min-width: 1024px) 45vw, 80vw" 
-                                            src="travel/thailand/crew/Seba1" 
-                                            alt={`Seba`} 
-                                            className="w-full h-[24rem] sm:h-[28rem] md:h-[40rem] object-cover rounded-lg cursor-pointer" 
-                                            onClick={() => openLightbox("travel/thailand/crew/Seba2", `Seba`)}/>
-                                            <div className="px-4 pt-3 pb-3 min-h-[8.5rem] flex flex-col overflow-hidden min-w-0 max-w-full">
-                                                <p className="pb-1 text-base sm:text-lg text-gray-700 font-bold text-center break-words min-w-0">
-                                                Seba
-                                                </p>
-                                                <p className="pt-1 text-sm sm:text-base text-gray-700 break-words min-w-0">
-                                                Everyone's favorite smile.
-                                                </p>
-                                            </div>
-                                        </CardContent>
-                                    </Card>
-                                    </div>
-                                </CarouselItem>
-                                <CarouselItem key={2} className="basis-[80%] pl-1 lg:basis-[45%] min-w-0 shrink-0">
-                                    <div className="p-1">
-                                    <Card>
-                                        <CardContent className="p-0 overflow-hidden h-full flex flex-col w-full max-w-full min-w-0">
-                                        <Photo sizes="(min-width: 1024px) 45vw, 80vw" 
-                                            src="travel/thailand/crew/William1" 
-                                            alt={`William`} 
-                                            className="w-full h-[24rem] sm:h-[28rem] md:h-[40rem] object-cover rounded-lg cursor-pointer" 
-                                            onClick={() => openLightbox("travel/thailand/crew/William2", `William`)}/>
-                                            <div className="px-4 pt-3 pb-3 min-h-[8.5rem] flex flex-col overflow-hidden min-w-0 max-w-full">
-                                                <p className="pb-1 text-base sm:text-lg text-gray-700 font-bold text-center break-words min-w-0">
-                                                William
-                                                </p>
-                                                {/* <p className="pb-1 text-xs sm:text-lg text-gray-700 italic text-center break-words min-w-0">
-                                                Gaitok
-                                                </p> */}
-                                                <p className="pt-1 text-sm sm:text-base text-gray-700 break-words min-w-0">
-                                                The bard of the group, singing tales of love and adventure.
-                                                </p>
-                                            </div>
-                                        </CardContent>
-                                    </Card>
-                                    </div>
-                                </CarouselItem>
-                                <CarouselItem key={3} className="basis-[80%] pl-1 lg:basis-[45%] min-w-0 shrink-0">
-                                    <div className="p-1">
-                                    <Card>
-                                        <CardContent className="p-0 overflow-hidden h-full flex flex-col w-full max-w-full min-w-0">
-                                        <Photo sizes="(min-width: 1024px) 45vw, 80vw" 
-                                            src="travel/thailand/crew/Dieter1" 
-                                            alt={`Dieter`} 
-                                            className="w-full h-[24rem] sm:h-[28rem] md:h-[40rem] object-cover rounded-lg cursor-pointer" 
-                                            onClick={() => openLightbox("travel/thailand/crew/Dieter2", `Dieter`)}/>
-                                            <div className="px-4 pt-3 pb-3 min-h-[8.5rem] flex flex-col overflow-hidden min-w-0 max-w-full">
-                                                <p className="pb-1 text-base sm:text-lg text-gray-700 font-bold text-center break-words min-w-0">
-                                                Dieter
-                                                </p>
-                                                <p className="pt-1 text-sm sm:text-base text-gray-700 break-words min-w-0">
-                                                The lucky one.
-                                                </p>
-                                            </div>
-                                        </CardContent>
-                                    </Card>
-                                    </div>
-                                </CarouselItem>   
-                                <CarouselItem key={4} className="basis-[80%] pl-1 lg:basis-[45%] min-w-0 shrink-0">
-                                    <div className="p-1">
-                                    <Card>
-                                        <CardContent className="p-0 overflow-hidden h-full flex flex-col w-full max-w-full min-w-0">
-                                        <Photo sizes="(min-width: 1024px) 45vw, 80vw" 
-                                            src="travel/thailand/crew/Emile1" 
-                                            alt={`Emile`} 
-                                            className="w-full h-[24rem] sm:h-[28rem] md:h-[40rem] object-cover rounded-lg cursor-pointer" 
-                                            onClick={() => openLightbox("travel/thailand/crew/Emile2", `Emile`)}/>
-                                            <div className="px-4 pt-3 pb-3 min-h-[8.5rem] flex flex-col overflow-hidden min-w-0 max-w-full">
-                                                <p className="pb-1 text-base sm:text-lg text-gray-700 font-bold text-center break-words min-w-0">
-                                                Emile
-                                                </p>
-                                                <p className="pt-1 text-sm sm:text-base text-gray-700 break-words min-w-0">
-                                                The daredevil. Photographer extraordinaire. Crazy K. 
-                                                </p>
-                                            </div>
-                                        </CardContent>
-                                    </Card>
-                                    </div>
-                                </CarouselItem>       
-                                <CarouselItem key={5} className="basis-[80%] pl-1 lg:basis-[45%] min-w-0 shrink-0">
-                                    <div className="p-1">
-                                    <Card>
-                                        <CardContent className="p-0 overflow-hidden h-full flex flex-col w-full max-w-full min-w-0">
-                                        <Photo sizes="(min-width: 1024px) 45vw, 80vw" 
-                                            src="travel/thailand/crew/Jasper1" 
-                                            alt={`Jasper`} 
-                                            className="w-full h-[24rem] sm:h-[28rem] md:h-[40rem] object-cover rounded-lg cursor-pointer" 
-                                            onClick={() => openLightbox("travel/thailand/crew/Jasper2", `Jasper`)}/>
-                                            <div className="px-4 pt-3 pb-3 min-h-[8.5rem] flex flex-col overflow-hidden min-w-0 max-w-full">
-                                                <p className="pb-1 text-base sm:text-lg text-gray-700 font-bold text-center break-words min-w-0">
-                                                Jasper
-                                                </p>
-                                                <p className="pt-1 text-sm sm:text-base text-gray-700 break-words min-w-0">
-                                                Friends with humans and animals alike.
-                                                </p>
-                                            </div>
-                                        </CardContent>
-                                    </Card>
-                                    </div>
-                                </CarouselItem>
-                                <CarouselItem key={6} className="basis-[80%] pl-1 lg:basis-[45%] min-w-0 shrink-0 ">
-                                    <div className="p-1">
-                                    <Card>
-                                        <CardContent className="p-0 overflow-hidden h-full flex flex-col w-full max-w-full min-w-0">
-                                        <Photo sizes="(min-width: 1024px) 45vw, 80vw" 
-                                            src="travel/thailand/crew/Vincent1" 
-                                            alt={`Vincent`} 
-                                            className="w-full h-[24rem] sm:h-[28rem] md:h-[40rem] object-cover rounded-lg cursor-pointer" 
-                                            onClick={() => openLightbox("travel/thailand/crew/Vincent2", `Vincent`)}/>
-                                            <div className="px-4 pt-3 pb-3 min-h-[8.5rem] flex flex-col overflow-hidden min-w-0 max-w-full">
-                                                <p className="pb-1 text-base sm:text-lg text-gray-700 font-bold text-center break-words min-w-0">
-                                                Vincent
-                                                </p>
-                                                <p className="pt-1 text-sm sm:text-base text-gray-700 break-words min-w-0">
-                                                The fashionista. 
-                                                </p>
-                                            </div>
-                                        </CardContent>
-                                    </Card>
-                                    </div>
-                                </CarouselItem>
-                                <CarouselItem key={7} className="basis-[80%] pl-1 lg:basis-[45%] min-w-0 shrink-0">
-                                    <div className="p-1">
-                                    <Card>
-                                        <CardContent className="p-0 overflow-hidden h-full flex flex-col w-full max-w-full min-w-0">
-                                        <Photo sizes="(min-width: 1024px) 45vw, 80vw" 
-                                            src="travel/thailand/crew/Sam1" 
-                                            alt={`Sam`} 
-                                            className="w-full h-[24rem] sm:h-[28rem] md:h-[40rem] object-cover rounded-lg cursor-pointer" 
-                                            onClick={() => openLightbox("travel/thailand/crew/Sam2", `Sam`)}/>
-                                            <div className="px-4 pt-3 pb-3 min-h-[8.5rem] flex flex-col overflow-hidden min-w-0 max-w-full">
-                                                <p className="pb-1 text-base sm:text-lg text-gray-700 font-bold text-center break-words min-w-0">
-                                                Sam
-                                                </p>
-                                                <p className="pt-1 text-sm sm:text-base text-gray-700 break-words min-w-0">
-                                                His laugh can be heard from across the country. 
-                                                </p>
-                                            </div>
-                                        </CardContent>
-                                    </Card>
-                                    </div>
-                                </CarouselItem>  
-                                <CarouselItem key={8} className="basis-[80%] pl-1 lg:basis-[45%] min-w-0 shrink-0">
-                                    <div className="p-1">
-                                    <Card>
-                                        <CardContent className="p-0 overflow-hidden h-full flex flex-col w-full max-w-full min-w-0">
-                                        <Photo sizes="(min-width: 1024px) 45vw, 80vw" 
-                                            src="travel/thailand/crew/Florian1" 
-                                            alt={`Florian`} 
-                                            className="w-full h-[24rem] sm:h-[28rem] md:h-[40rem] object-cover rounded-lg cursor-pointer" 
-                                            onClick={() => openLightbox("travel/thailand/crew/Florian2", `Florian`)}/>
-                                            <div className="px-4 pt-3 pb-3 min-h-[8.5rem] flex flex-col overflow-hidden min-w-0 max-w-full">
-                                                <p className="pb-1 text-base sm:text-lg text-gray-700 font-bold text-center break-words min-w-0">
-                                                Florian
-                                                </p>
-                                                <p className="pt-1 text-sm sm:text-base text-gray-700 break-words min-w-0">
-                                                Only got sick three times!
-                                                </p>
-                                            </div>
-                                        </CardContent>
-                                    </Card>
-                                    </div>
-                                </CarouselItem>                        
-                            </CarouselContent>
-                            <CarouselPrevious />
-                            <CarouselNext />
-                        </Carousel>
+                        <PhotoCarousel images={crewPhotos} variant="cards" imageClassName="w-full h-[24rem] sm:h-[28rem] md:h-[40rem] object-cover rounded-lg cursor-pointer" sizes="(min-width: 1024px) 45vw, 80vw" />
                         <br/><br/>
                         <h3 id="what-we-did" className="text-2xl font-bold mb-4">What we did</h3>
                         With only two weeks, building our itinerary was a challenge. The question was whether to follow a more completionist approach and try to see as much of the country as possible, or to focus on a few places and take a more relaxed approach. After some calls and discussions, we decided to have a more completionist itinerary, as many people weren't sure they would go back to Thailand anytime soon. <br/><br/>
@@ -457,7 +296,7 @@ export default function Thailand() {
                                 src="travel/thailand/ThailandRoute"
                                 alt="Route we traveled"
                                 className="w-full rounded-lg shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                onClick={() => openLightbox("travel/thailand/ThailandRoute", "Route we traveled")}
+                                lightbox
                             />
                             <figcaption className="text-center text-sm text-gray-600">Route we traveled — Thailand</figcaption>
                         </figure><br/>
@@ -497,28 +336,7 @@ export default function Thailand() {
                         We arrived in Chiang Mai at noon and left the next day in the late afternoon, which gave us some time to see the main highlights of the city.<br/><br/>
                         To immediately fight back against the jetlag, we started with an afternoon temple tour. This tour took us a couple of hours and brought us to some of the most impressive temples just outside of the city.<br/><br/>
 
-                        <Carousel className="w-full">
-                            <CarouselContent className="-ml-1">
-                                {Array.from({ length: 9 }).map((_, index) => (
-                                <CarouselItem key={index} className="basis-[90%] pl-1 lg:basis-[40%]">
-                                    <div className="p-1">
-                                    <Card>
-                                        <CardContent className="flex items-center justify-center p-0 overflow-hidden">
-                                        <Photo sizes="(min-width: 1024px) 40vw, 90vw" 
-                                            src={`travel/thailand/chiangmai/temples${index+1}`} 
-                                            alt={imgCaptionTemples[index]} 
-                                            className="w-full h-auto max-h-[24rem] sm:max-h-[28rem] md:max-h-[32rem] object-contain rounded-lg cursor-pointer" 
-                                            onClick={() => openLightbox(`travel/thailand/chiangmai/temples${index+1}`, imgCaptionTemples[index])}/>
-                                        </CardContent>
-                                    </Card>
-                                    <figcaption className="text-center text-sm text-gray-600">{imgCaptionTemples[index]}</figcaption>
-                                    </div>
-                                </CarouselItem>
-                                ))}                                    
-                            </CarouselContent>
-                            <CarouselPrevious />
-                            <CarouselNext />
-                        </Carousel><br/>
+                        <PhotoCarousel images={templesPhotos} itemClassName="basis-[90%] pl-1 lg:basis-[40%]" /><br/>
 
                         In the evening, we went to a small night market near our hotel for some food, before heading into the main night market for the classic tourist experience.<br/><br/>
                         <div className="grid md:grid-cols-2 gap-2">
@@ -527,7 +345,7 @@ export default function Thailand() {
                                     src="travel/thailand/chiangmai/Market1"
                                     alt="Chang Phuak Market"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/thailand/chiangmai/Market1", "Chang Phuak Market")}
+                                    lightbox
                                 />
                             </figure>
                             <figure className="md:col-span-1">
@@ -535,7 +353,7 @@ export default function Thailand() {
                                     src="travel/thailand/chiangmai/Market2"
                                     alt="Chang Phuak Market"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/thailand/chiangmai/Market2", "Chang Phuak Market")}
+                                    lightbox
                                 />
                                 
                             </figure>
@@ -545,28 +363,7 @@ export default function Thailand() {
 
                         The following day, we visited some more temples located within the city moat, which we explored by foot without a guide.<br/><br/>
 
-                        <Carousel className="w-full">
-                            <CarouselContent className="-ml-1">
-                                {Array.from({ length: 8 }).map((_, index) => (
-                                <CarouselItem key={index} className="basis-[90%] pl-1 lg:basis-[40%]">
-                                    <div className="p-1">
-                                    <Card>
-                                        <CardContent className="flex items-center justify-center p-0 overflow-hidden">
-                                        <Photo sizes="(min-width: 1024px) 40vw, 90vw" 
-                                            src={`travel/thailand/chiangmai/templess${index+1}`} 
-                                            alt={imgCaptionTemples2[index]} 
-                                            className="w-full h-auto max-h-[24rem] sm:max-h-[28rem] md:max-h-[32rem] object-contain rounded-lg cursor-pointer" 
-                                            onClick={() => openLightbox(`travel/thailand/chiangmai/templess${index+1}`, imgCaptionTemples2[index])}/>
-                                        </CardContent>
-                                    </Card>
-                                    <figcaption className="text-center text-sm text-gray-600">{imgCaptionTemples2[index]}</figcaption>
-                                    </div>
-                                </CarouselItem>
-                                ))}                                    
-                            </CarouselContent>
-                            <CarouselPrevious />
-                            <CarouselNext />
-                        </Carousel><br/>
+                        <PhotoCarousel images={temples2Photos} itemClassName="basis-[90%] pl-1 lg:basis-[40%]" /><br/>
 
                         At around 2PM, we got into a minivan for a four hour ride through the mountains to Pai.<br/><br/>
 
@@ -575,35 +372,14 @@ export default function Thailand() {
                         Pai is a small town in the mountains of northern Thailand. It is known to be a popular destination for backpackers looking for a bohemian vibe, as it is known as a bit of a psychedelic center. The reputation is well-deserved, as a guy in our minivan already started talking about the psychedelic experiences he'd had in Pai. The town itself is in fact very charming, with many hippie-style cafes and shops. The town is centered upon a main road with many establishments, but there are more hostels further out of the city center as well.<br/><br/>
 
                         We mainly visited Pai for the beautiful nature surrounding it. We slept in a hotel in the center of Pai upon arriving, and the next morning we departed bright and early for a two-day trek in the mountains. We had two local guides, John and Tiger, who drove us about an hour out of Pai to the starting point of the trek. <br/><br/>
-                        {/* <Carousel className="w-full">
-                            <CarouselContent className="-ml-1">
-                                {Array.from({ length: 10 }).map((_, index) => (
-                                <CarouselItem key={index} className="basis-[90%] pl-1 lg:basis-2/5">
-                                    <div className="p-1">
-                                    <Card>
-                                        <CardContent className="flex items-center justify-center p-0 overflow-hidden">
-                                        <Photo sizes="(min-width: 1024px) 40vw, 90vw" 
-                                            src={`travel/thailand/pai/hikeday1v${index+1}`} 
-                                            alt={imgCaptionHike1[index]} 
-                                            className="w-full h-auto max-h-[24rem] sm:max-h-[28rem] md:max-h-[32rem] object-contain rounded-lg cursor-pointer" 
-                                            onClick={() => openLightbox(`travel/thailand/pai/hikeday1v${index+1}`, imgCaptionHike1[index])}/>
-                                        </CardContent>
-                                    </Card>
-                                    <figcaption className="text-center text-sm text-gray-600">{imgCaptionHike1[index]}</figcaption>
-                                    </div>
-                                </CarouselItem>
-                                ))}                                    
-                            </CarouselContent>
-                            <CarouselPrevious />
-                            <CarouselNext />
-                        </Carousel><br/> */}
+                        {/* <PhotoCarousel images={hike1Photos} /><br/> */}
                         <div className="grid md:grid-cols-2 gap-2">
                             <figure>
                                 <Photo sizes="(min-width: 768px) 35vw, 100vw"
                                     src="travel/thailand/pai/hikeday1h1"
                                     alt="Hikeday1"
                                     className="w-full shadow-lg cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/thailand/pai/hikeday1h1", "Hikeday1")}
+                                    lightbox
                                 />
                             </figure>
                             <figure>
@@ -611,7 +387,7 @@ export default function Thailand() {
                                     src="travel/thailand/pai/hikeday1h2"
                                     alt="Hikeday1"
                                     className="w-full shadow-lg cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/thailand/pai/hikeday1h2", "Hikeday1")}
+                                    lightbox
                                 />
                             </figure>
                             <figure>
@@ -619,7 +395,7 @@ export default function Thailand() {
                                     src="travel/thailand/pai/hikeday1h3"
                                     alt="Hikeday1"
                                     className="w-full shadow-lg cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/thailand/pai/hikeday1h3", "Hikeday1")}
+                                    lightbox
                                 />
                             </figure>
                             <figure>
@@ -627,7 +403,7 @@ export default function Thailand() {
                                     src="travel/thailand/pai/hikeday1h4"
                                     alt="Hikeday1"
                                     className="w-full shadow-lg cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/thailand/pai/hikeday1h4", "Hikeday1")}
+                                    lightbox
                                 />
                             </figure>
                         </div>
@@ -635,53 +411,11 @@ export default function Thailand() {
                     
                         At the end of the first day, we arrived in a local village, Tiger's home village, where we had a homestay experience. Upon arriving in the village, we were greeted by a guy on a motorcycle carrying a pig's head on his back. We also started hearing many gunshots in the area at twilight. We were informed that these were the hunters hunting for monkeys in the area. John cooked some delicious massaman curry for us, which was better than any massaman curry I had in restaurants during the trip. After dinner, we wanted to check out the stars, so we walked a little outside of the village center, where we stumbled upon a local party with someone playing music on a guitar / banjo instrument while the others danced around in circles. We joined the locals for a short and sweet dance under the stars.<br/><br/>
 
-                        <Carousel className="w-full">
-                            <CarouselContent className="-ml-1">
-                                {Array.from({ length: 6 }).map((_, index) => (
-                                <CarouselItem key={index} className="basis-[90%] pl-1 lg:basis-[40%]">
-                                    <div className="p-1">
-                                    <Card>
-                                        <CardContent className="flex items-center justify-center p-0 overflow-hidden">
-                                        <Photo sizes="(min-width: 1024px) 40vw, 90vw" 
-                                            src={`travel/thailand/pai/hikevillage${index+1}`} 
-                                            alt={imgCaptionHikeVillage[index]} 
-                                            className="w-full h-auto max-h-[24rem] sm:max-h-[28rem] md:max-h-[32rem] object-contain rounded-lg cursor-pointer" 
-                                            onClick={() => openLightbox(`travel/thailand/pai/hikevillage${index+1}`, imgCaptionHikeVillage[index])}/>
-                                        </CardContent>
-                                    </Card>
-                                    <figcaption className="text-center text-sm text-gray-600">{imgCaptionHikeVillage[index]}</figcaption>
-                                    </div>
-                                </CarouselItem>
-                                ))}                                    
-                            </CarouselContent>
-                            <CarouselPrevious />
-                            <CarouselNext />
-                        </Carousel><br/>
+                        <PhotoCarousel images={hikeVillagePhotos} itemClassName="basis-[90%] pl-1 lg:basis-[40%]" /><br/>
             
                         The next day, we continued our trek through the mountains. I started getting ill during the second day of our trek, which heavily dampened my enjoyment of this experience. There was little to it except pushing through though. During this day's hike, we passed an area which was guarded by Thai soldiers. We supposed they were doing some training exercises in the area, and they told our guides we were not allowed to pass through. When John gestured that he would like to continue anyway, one of the soldiers gently but firmly took his arm and told him to find another way, which we did. We ended our hike by doing a river crossing. A little further downstream, we swam across the river again for some photos under a waterfall.<br/><br/>
 
-                        <Carousel className="w-full">
-                            <CarouselContent className="-ml-1">
-                                {Array.from({ length: 8 }).map((_, index) => (
-                                <CarouselItem key={index} className="basis-[90%] pl-1 lg:basis-[40%]">
-                                    <div className="p-1">
-                                    <Card>
-                                        <CardContent className="flex items-center justify-center p-0 overflow-hidden">
-                                        <Photo sizes="(min-width: 1024px) 40vw, 90vw" 
-                                            src={`travel/thailand/pai/hikeday2v${index+1}`} 
-                                            alt={imgCaptionHike2[index]} 
-                                            className="w-full h-auto max-h-[24rem] sm:max-h-[28rem] md:max-h-[32rem] object-contain rounded-lg cursor-pointer" 
-                                            onClick={() => openLightbox(`travel/thailand/pai/hikeday2v${index+1}`, imgCaptionHike2[index])}/>
-                                        </CardContent>
-                                    </Card>
-                                    <figcaption className="text-center text-sm text-gray-600">{imgCaptionHike2[index]}</figcaption>
-                                    </div>
-                                </CarouselItem>
-                                ))}                                    
-                            </CarouselContent>
-                            <CarouselPrevious />
-                            <CarouselNext />
-                        </Carousel><br/>
+                        <PhotoCarousel images={hike2Photos} itemClassName="basis-[90%] pl-1 lg:basis-[40%]" /><br/>
 
                         We drove back to Pai, where we spent one more night. The following morning, I spent some time resting while the rest of the group explored the nature around Pai by scooter, before driving back to Chiang Mai airport for the next leg of our trip.<br/><br/>
 
@@ -691,7 +425,7 @@ export default function Thailand() {
                                     src="travel/thailand/pai/PaiScooter1"
                                     alt="Exploring Pai by scooter"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/thailand/pai/PaiScooter1", "Exploring Pai by scooter")}
+                                    lightbox
                                 />
                             </figure>
                             <figure className="md:col-span-1">
@@ -699,7 +433,7 @@ export default function Thailand() {
                                     src="travel/thailand/pai/PaiScooter2"
                                     alt="Exploring Pai by scooter"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/thailand/pai/PaiScooter2", "Exploring Pai by scooter")}
+                                    lightbox
                                 />
                             </figure>
                             <figure className="md:col-span-1">
@@ -707,7 +441,7 @@ export default function Thailand() {
                                     src="travel/thailand/pai/PaiScooter3"
                                     alt="Exploring Pai by scooter"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/thailand/pai/PaiScooter3", "Exploring Pai by scooter")}
+                                    lightbox
                                 />
                             </figure>
                         </div>
@@ -725,7 +459,7 @@ export default function Thailand() {
                                     src="travel/thailand/chiangmai/Charmm"
                                     alt="Charmm"
                                     className="w-full sm:w-[90%] rounded-lg shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/thailand/chiangmai/Charmm", "Charmm")}
+                                    lightbox
                                 />
                                 <figcaption className="text-center text-sm text-gray-600">Enjoying our first Khao Soi</figcaption>
                             </figure>
@@ -741,7 +475,7 @@ export default function Thailand() {
                                         src="travel/thailand/chiangmai/Market3"
                                         alt="Chang Phuak Market"
                                         className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox("travel/thailand/chiangmai/Market3", "Chang Phuak Market")}
+                                        lightbox
                                     />
                                 </figure>
                                 <figure className="md:col-span-1">
@@ -749,7 +483,7 @@ export default function Thailand() {
                                         src="travel/thailand/chiangmai/Market4"
                                         alt="Chang Phuak Market"
                                         className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox("travel/thailand/chiangmai/Market4", "Chang Phuak Market")}
+                                        lightbox
                                     />
                                     
                                 </figure>
@@ -766,7 +500,7 @@ export default function Thailand() {
                                     src="travel/thailand/chiangmai/Resto"
                                     alt="Resto"
                                     className="w-[75%] rounded-lg shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/thailand/chiangmai/Resto", "Resto")}
+                                    lightbox
                                 />
                                 <figcaption className="text-center text-sm text-gray-600">Lunch at a local restaurant</figcaption>
                             </figure>
@@ -789,7 +523,7 @@ export default function Thailand() {
                                     src="travel/thailand/phuket/Dive1"
                                     alt="Dive1"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/thailand/phuket/Dive1", "Dive1")}
+                                    lightbox
                                 />
                             </figure>
                             <figure className="md:col-span-1">
@@ -797,7 +531,7 @@ export default function Thailand() {
                                     src="travel/thailand/phuket/Dive2"
                                     alt="Dive2"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/thailand/phuket/Dive2", "Dive2")}
+                                    lightbox
                                 />
                                 
                             </figure>
@@ -810,7 +544,7 @@ export default function Thailand() {
                                 src="travel/thailand/phuket/AoYon"
                                 alt="Ao Yon Beach"
                                 className="w-full sm:w-[90%] rounded-lg shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                onClick={() => openLightbox("travel/thailand/phuket/AoYon", "Ao Yon Beach")}
+                                lightbox
                             />
                             <figcaption className="text-center text-sm text-gray-600">Ao Yon Beach</figcaption>
                         </figure>
@@ -824,7 +558,7 @@ export default function Thailand() {
                                     src="travel/thailand/phuket/OldTown1"
                                     alt="Phuket Old Town"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/thailand/phuket/OldTown1", "Phuket Old Town")}
+                                    lightbox
                                 />
                             </figure>
                             <figure className="md:col-span-1">
@@ -832,7 +566,7 @@ export default function Thailand() {
                                     src="travel/thailand/phuket/OldTown2"
                                     alt="Phuket Old Town"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/thailand/phuket/OldTown2", "Phuket Old Town")}
+                                    lightbox
                                 />
                                 
                             </figure>
@@ -849,7 +583,7 @@ export default function Thailand() {
                                 src="travel/thailand/phiphi/PhiPhiView"
                                 alt="Phi Phi View"
                                 className="w-full sm:w-[90%] rounded-lg shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                onClick={() => openLightbox("travel/thailand/phiphi/PhiPhiView", "Phi Phi View")}
+                                lightbox
                             />
                             <figcaption className="text-center text-sm text-gray-600">View over Koh Phi Phi</figcaption>
                         </figure>
@@ -861,7 +595,7 @@ export default function Thailand() {
                                 src="travel/thailand/phiphi/PiLehBay"
                                 alt="Pi Leh Bay"
                                 className="w-full sm:w-[90%] rounded-lg shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                onClick={() => openLightbox("travel/thailand/phiphi/PiLehBay", "Pi Leh Bay")}
+                                lightbox
                             />
                             <figcaption className="text-center text-sm text-gray-600">The crew at Pi Leh Bay</figcaption>
                         </figure>
@@ -872,40 +606,20 @@ export default function Thailand() {
                                 src="travel/thailand/phiphi/MayaPyramid"
                                 alt="Maya Pyramid"
                                 className="w-full sm:w-[90%] rounded-lg shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                onClick={() => openLightbox("travel/thailand/phiphi/MayaPyramid", "Maya Pyramid")}
+                                lightbox
                             />
                             <figcaption className="text-center text-sm text-gray-600">Pyramid on Maya Bay</figcaption>
                         </figure>
                         <br/>
                         We ended the tour with a last snorkeling session during sunset, just outside of Maya Bay. This was a very fun experience, as it must've been one of the most beautiful settings for snorkeling I've experienced so far. The boat staff treated us to some fresh pineapple at this time, and overall it was a great ending to our trip.<br/><br/>
 
-                        <Carousel className="w-full">
-                            <CarouselContent className="-ml-1">
-                                {Array.from({ length: 8 }).map((_, index) => (
-                                <CarouselItem key={index} className="basis-[80%] pl-1 lg:basis-[39%]">
-                                    <div className="p-1">
-                                    <Card>
-                                        <CardContent className="flex items-center justify-center p-0 overflow-hidden">
-                                        <Photo sizes="(min-width: 1024px) 40vw, 90vw" 
-                                            src={`travel/thailand/phiphi/PhiPhi${index+1}`} 
-                                            alt={`Koh Phi Phi`} 
-                                            className="w-full h-auto max-h-[24rem] sm:max-h-[28rem] md:max-h-[32rem] object-contain rounded-lg cursor-pointer" 
-                                            onClick={() => openLightbox(`travel/thailand/phiphi/PhiPhi${index+1}`, `Koh Phi Phi`)}/>
-                                        </CardContent>
-                                    </Card>
-                                    </div>
-                                </CarouselItem>
-                                ))}                                    
-                            </CarouselContent>
-                            <CarouselPrevious />
-                            <CarouselNext />
-                        </Carousel>
+                        <PhotoCarousel images={phiPhiPhotos} itemClassName="basis-[80%] pl-1 lg:basis-[39%]" />
                         <figure className="flex flex-col items-center">
                             <Photo
                                 src="travel/thailand/Thailand"
                                 alt="Thailand"
                                 className="w-[100%] rounded-lg shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                onClick={() => openLightbox("travel/thailand/Thailand", "Thailand")}
+                                lightbox
                             />
                         </figure>
                         <figcaption className="text-center text-sm text-gray-600">Our excursion to Maya Bay</figcaption><br/><br/>
@@ -923,7 +637,7 @@ export default function Thailand() {
                                     src="travel/thailand/aonang/RailayMonkey1"
                                     alt="Railay Monkey"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/thailand/aonang/RailayMonkey1", "Railay Monkey")}
+                                    lightbox
                                 />
                             </figure>
                             <figure className="md:col-span-1">
@@ -931,7 +645,7 @@ export default function Thailand() {
                                     src="travel/thailand/aonang/RailayMonkey2"
                                     alt="Railay Monkey"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/thailand/aonang/RailayMonkey2", "Railay Monkey")}
+                                    lightbox
                                 />
                                 
                             </figure>
@@ -946,7 +660,7 @@ export default function Thailand() {
                                 src="travel/thailand/aonang/RailayBeach"
                                 alt="Railay Beach"
                                 className="w-full sm:w-[50%] rounded-lg shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                onClick={() => openLightbox("travel/thailand/aonang/RailayBeach", "Railay Beach")}
+                                lightbox
                             />
                             <figcaption className="text-center text-sm text-gray-600">Railay Beach</figcaption>
                         </figure>
@@ -969,7 +683,7 @@ export default function Thailand() {
                                         src="travel/thailand/phuket/LaeLay1"
                                         alt="Phuket Lae Lay"
                                         className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox("travel/thailand/phuket/LaeLay1", "Phuket Lae Lay")}
+                                        lightbox
                                     />
                                 </figure>
                                 <figure className="md:col-span-1">
@@ -977,7 +691,7 @@ export default function Thailand() {
                                         src="travel/thailand/phuket/LaeLay2"
                                         alt="Phuket Lae Lay"
                                         className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox("travel/thailand/phuket/LaeLay2", "Phuket Lae Lay")}
+                                        lightbox
                                     />
                                     
                                 </figure>
@@ -1008,7 +722,7 @@ export default function Thailand() {
                                 src="travel/thailand/aonang/AoNang"
                                 alt="Ao Nang Beach"
                                 className="w-[50%] rounded-lg shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                onClick={() => openLightbox("travel/thailand/aonang/AoNang", "Ao Nang Beach")}
+                                lightbox
                             />
                             <figcaption className="text-center text-sm text-gray-600">Drinks at Thai Thai Restaurant</figcaption>
                             </figure>
@@ -1027,7 +741,7 @@ export default function Thailand() {
                                     src="travel/thailand/khaosok/River1"
                                     alt="Khao Sok River"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/thailand/khaosok/River1", "Khao Sok River")}
+                                    lightbox
                                 />
                             </figure>
                             <figure className="md:col-span-1">
@@ -1035,7 +749,7 @@ export default function Thailand() {
                                     src="travel/thailand/khaosok/River2"
                                     alt="Khao Sok River"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/thailand/khaosok/River2", "Khao Sok River")}
+                                    lightbox
                                 />
                                 
                             </figure>
@@ -1048,7 +762,7 @@ export default function Thailand() {
                                 src="travel/thailand/khaosok/Snake"
                                 alt="Snake in Khao Sok"
                                 className="w-[100%] rounded-lg shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                onClick={() => openLightbox("travel/thailand/khaosok/Snake", "Snake in Khao Sok")}
+                                lightbox
                             />
                             <figcaption className="text-center text-sm text-gray-600">A snake spotted in the canopies above us</figcaption>
                         </figure>
@@ -1062,7 +776,7 @@ export default function Thailand() {
                                     src="travel/thailand/khaosok/KhaoSokMonkey1"
                                     alt="Khao Sok Monkey"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/thailand/khaosok/KhaoSokMonkey1", "Khao Sok Monkey")}
+                                    lightbox
                                 />
                             </figure>
                             <figure className="md:col-span-1">
@@ -1070,7 +784,7 @@ export default function Thailand() {
                                     src="travel/thailand/khaosok/KhaoSokMonkey2"
                                     alt="Khao Sok Monkey"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/thailand/khaosok/KhaoSokMonkey2", "Khao Sok Monkey")}
+                                    lightbox
                                 />
                                 
                             </figure>
@@ -1086,7 +800,7 @@ export default function Thailand() {
                                     src="travel/thailand/khaosok/NightSafari1"
                                     alt="Night Safari in Khao Sok"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/thailand/khaosok/NightSafari1", "Night Safari in Khao Sok")}
+                                    lightbox
                                 />
                             </figure>
                             <figure className="md:col-span-1">
@@ -1094,7 +808,7 @@ export default function Thailand() {
                                     src="travel/thailand/khaosok/NightSafari2"
                                     alt="Night Safari in Khao Sok"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/thailand/khaosok/NightSafari2", "Night Safari in Khao Sok")}
+                                    lightbox
                                 />
                             </figure>
                             <figure className="md:col-span-1">
@@ -1102,7 +816,7 @@ export default function Thailand() {
                                     src="travel/thailand/khaosok/NightSafari3"
                                     alt="Night Safari in Khao Sok"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/thailand/khaosok/NightSafari3", "Night Safari in Khao Sok")}
+                                    lightbox
                                 />
                             </figure>
                         </div>
@@ -1116,7 +830,7 @@ export default function Thailand() {
                                     src="travel/thailand/khaosok/KhaoSok1"
                                     alt="Khao Sok"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/thailand/khaosok/KhaoSok1", "Khao Sok")}
+                                    lightbox
                                 />
                             </figure>
                             <figure className="md:col-span-1">
@@ -1124,7 +838,7 @@ export default function Thailand() {
                                     src="travel/thailand/khaosok/KhaoSok2"
                                     alt="Khao Sok"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/thailand/khaosok/KhaoSok2", "Khao Sok")}
+                                    lightbox
                                 />
                             </figure>
                         </div>
@@ -1137,7 +851,7 @@ export default function Thailand() {
                                     src="travel/thailand/khaosok/KhaoSok3"
                                     alt="Khao Sok"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/thailand/khaosok/KhaoSok3", "Khao Sok")}
+                                    lightbox
                                 />
                             </figure>
                             <figure className="md:col-span-1">
@@ -1145,7 +859,7 @@ export default function Thailand() {
                                     src="travel/thailand/khaosok/KhaoSok4"
                                     alt="Khao Sok"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/thailand/khaosok/KhaoSok4", "Khao Sok")}
+                                    lightbox
                                 />
                             </figure>
                         </div>
@@ -1159,7 +873,7 @@ export default function Thailand() {
                                 src="travel/thailand/khaosok/KhaoSokOwl"
                                 alt="Khao Sok Owl"
                                 className="w-full sm:w-[50%] rounded-lg shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                onClick={() => openLightbox("travel/thailand/khaosok/KhaoSokOwl", "Khao Sok Owl")}
+                                lightbox
                             />
                             <figcaption className="text-center text-sm text-gray-600">The Owl on our bungalow in Khao Sok</figcaption>
                         </figure>
@@ -1176,7 +890,7 @@ export default function Thailand() {
                                     src="travel/thailand/khaosok/SuratThani1"
                                     alt="Surat Thani"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/thailand/khaosok/SuratThani1", "Surat Thani")}
+                                    lightbox
                                 />
                                 <figcaption className="text-center text-sm text-gray-600">The group frantically booking a flight to Bangkok</figcaption>
                             </figure>
@@ -1185,7 +899,7 @@ export default function Thailand() {
                                     src="travel/thailand/khaosok/SuratThani2"
                                     alt="Surat Thani"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/thailand/khaosok/SuratThani2", "Surat Thani")}
+                                    lightbox
                                 />
                                 <figcaption className="text-center text-sm text-gray-600">Enjoying some massage to unwind (and kill time in Surat Thani)</figcaption>
                             </figure>
@@ -1213,7 +927,7 @@ export default function Thailand() {
                                     src="travel/thailand/bangkok/RoyalPalace1"
                                     alt="Royal Palace"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/thailand/bangkok/RoyalPalace1", "Royal Palace")}
+                                    lightbox
                                 />
                             </figure>
                             <figure className="md:col-span-1">
@@ -1221,7 +935,7 @@ export default function Thailand() {
                                     src="travel/thailand/bangkok/RoyalPalace2"
                                     alt="Royal Palace"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/thailand/bangkok/RoyalPalace2", "Royal Palace")}
+                                    lightbox
                                 />
                             </figure>
                         </div>
@@ -1239,7 +953,7 @@ export default function Thailand() {
                                     src="travel/thailand/bangkok/WatArun1"
                                     alt="Wat Arun"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/thailand/bangkok/WatArun1", "Wat Arun")}
+                                    lightbox
                                 />
                             </figure>
                             <figure className="md:col-span-1">
@@ -1247,7 +961,7 @@ export default function Thailand() {
                                     src="travel/thailand/bangkok/WatArun2"
                                     alt="Wat Arun"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/thailand/bangkok/WatArun2", "Wat Arun")}
+                                    lightbox
                                 />
                             </figure>
                         </div>
@@ -1262,7 +976,7 @@ export default function Thailand() {
                                 src="travel/thailand/bangkok/MuayThai"
                                 alt="Muay Thai"
                                 className="w-full sm:w-[90%] rounded-lg shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                onClick={() => openLightbox("travel/thailand/bangkok/MuayThai", "Muay Thai")}
+                                lightbox
                             />
                             <figcaption className="text-center text-sm text-gray-600">Rajadamnern Stadium</figcaption>
                         </figure>
@@ -1275,7 +989,7 @@ export default function Thailand() {
                                 src="travel/thailand/bangkok/WeThemBoys"
                                 alt="ThemBoys"
                                 className="w-full sm:w-[50%] rounded-lg shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                onClick={() => openLightbox("travel/thailand/bangkok/WeThemBoys", "ThemBoys")}
+                                lightbox
                             />
                             <figcaption className="text-center text-sm text-gray-600">The Boys in Bangkok</figcaption>
                         </figure>
@@ -1290,7 +1004,7 @@ export default function Thailand() {
                                     src="travel/thailand/bangkok/Tailor2"
                                     alt="Tailor"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/thailand/bangkok/Tailor2", "Tailor")}
+                                    lightbox
                                 />
                                 <figcaption className="text-center text-sm text-gray-600">Picking the right fabric</figcaption>
                             </figure>
@@ -1299,7 +1013,7 @@ export default function Thailand() {
                                     src="travel/thailand/bangkok/Tailor1"
                                     alt="Tailor"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/thailand/bangkok/Tailor1", "Tailor")}
+                                    lightbox
                                 />
                                 <figcaption className="text-center text-sm text-gray-600">Helping ourselves to the bar cart</figcaption>
                             </figure>
@@ -1334,7 +1048,7 @@ export default function Thailand() {
                                     src="travel/thailand/bangkok/StickyMango"
                                     alt="Mango"
                                     className="w-[50%] rounded-lg shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/thailand/bangkok/StickyMango", "Mango")}
+                                    lightbox
                                 />
                                 <figcaption className="text-center text-sm text-gray-600">Trying Michelin-grade mango sticky rice</figcaption>
                             </figure>
@@ -1349,7 +1063,7 @@ export default function Thailand() {
                                     src="travel/thailand/bangkok/Rooftop1"
                                     alt="Rooftop"
                                     className="w-[75%] rounded-lg shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/thailand/bangkok/Rooftop1", "Rooftop")}
+                                    lightbox
                                 />
                                 <figcaption className="text-center text-sm text-gray-600">One night in Bangkok</figcaption>
                             </figure>
@@ -1428,7 +1142,7 @@ export default function Thailand() {
                                         src="travel/thailand/phuket/Namtok1"
                                         alt="Phuket Namtok"
                                         className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox("travel/thailand/phuket/Namtok1", "Phuket Namtok")}
+                                        lightbox
                                     />
                                 </figure>
                                 <figure className="md:col-span-1">
@@ -1436,7 +1150,7 @@ export default function Thailand() {
                                         src="travel/thailand/phuket/Namtok2"
                                         alt="Phuket Namtok"
                                         className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox("travel/thailand/phuket/Namtok2", "Phuket Namtok")}
+                                        lightbox
                                     />
                                 </figure>
                             </div>
@@ -1467,7 +1181,7 @@ export default function Thailand() {
                                         src="travel/thailand/phiphi/TheCove1"
                                         alt="Koh Phi Phi"
                                         className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox("travel/thailand/phiphi/TheCove1", "Koh Phi Phi")}
+                                        lightbox
                                     />
                                 </figure>
                                 <figure className="md:col-span-1">
@@ -1475,7 +1189,7 @@ export default function Thailand() {
                                         src="travel/thailand/phiphi/TheCove2"
                                         alt="Koh Phi Phi"
                                         className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox("travel/thailand/phiphi/TheCove2", "Koh Phi Phi")}
+                                        lightbox
                                     />
                                 </figure>
                             </div>
@@ -1525,7 +1239,7 @@ export default function Thailand() {
                                         src="travel/thailand/khaosok/KhaoSokHotel1"
                                         alt="Khao Sok"
                                         className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox("travel/thailand/khaosok/KhaoSokHotel1", "Khao Sok")}
+                                        lightbox
                                     />
                                 </figure>
                                 <figure className="md:col-span-1">
@@ -1533,7 +1247,7 @@ export default function Thailand() {
                                         src="travel/thailand/khaosok/KhaoSokHotel2"
                                         alt="Khao Sok"
                                         className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox("travel/thailand/khaosok/KhaoSokHotel2", "Khao Sok")}
+                                        lightbox
                                     />
                                 </figure>
                             </div>
@@ -1579,7 +1293,7 @@ export default function Thailand() {
                                     src="travel/thailand/khaosok/BaanUrtHotel"
                                     alt="Baan Urt Hotel"
                                     className="w-full sm:w-[75%] rounded-lg shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/thailand/khaosok/BaanUrtHotel", "Baan Urt Hotel")}
+                                    lightbox
                                 />
                                 <figcaption className="text-center text-sm text-gray-600">Baan Urt Hotel in Surat Thani</figcaption>
                             </figure>
@@ -1609,8 +1323,10 @@ export default function Thailand() {
 
                     {/* Sidebar with TOC and font size selector */}
                     <aside className="hidden md:block md:col-span-1">
+                        {/* One sticky block: the text-size picker always sits right under the contents, however long they get. */}
+                        <div className="sticky top-8">
                         
-                        <nav aria-label="Table of contents" className="sticky top-8 self-start bg-white/90 dark:bg-gray-900/80 text-right p-4 hover:scale-105 transition-transform duration-300 overflow-auto">
+                        <nav aria-label="Table of contents" className="bg-white/90 dark:bg-gray-900/80 text-right p-4 hover:scale-105 transition-transform duration-300 overflow-auto">
                             <h3 className="text-lg font-semibold mb-3">Contents</h3>
                             <ul className="space-y-2 text-sm text-gray-700">
                                 <li>
@@ -1667,7 +1383,7 @@ export default function Thailand() {
                             </ul>
                         </nav>
 
-                        <div className="sticky top-[575px] self-start flex items-center justify-end mb-4 hover:scale-105 transition-transform duration-300">
+                        <div className="flex items-center justify-end mb-4 hover:scale-105 transition-transform duration-300">
                             <label htmlFor="font-size-select" className="mr-2 text-sm text-gray-600">Text size</label>
                             <select
                                 id="font-size-select"
@@ -1681,25 +1397,13 @@ export default function Thailand() {
                                 <option value="text-2xl">Huge</option>
                             </select>
                         </div>
-
+                        </div>
                     </aside>
 
                 </div>
 
             </div>
 
-            {lightbox && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-75" role="dialog" aria-modal="true">
-                    <button
-                        onClick={() => setLightbox(null)}
-                        className="absolute top-6 right-6 text-white text-3xl font-bold"
-                        aria-label="Close"
-                    >
-                        &times;
-                    </button>
-                    <img src={photoUrl(lightbox.src)} alt={lightbox.alt} className="max-w-[90%] max-h-[90%] rounded-lg shadow-2xl" />
-                </div>
-            )}
 
         </div>
     )

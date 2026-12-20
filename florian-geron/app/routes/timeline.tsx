@@ -1,13 +1,13 @@
 import type { MetaFunction } from "@remix-run/node";
+import { ogImage, pageMeta } from "~/lib/meta";
 import Photo from "~/components/Photo";
 
-export const meta: MetaFunction = () => {
-  return [
-    { title: "Florian Géron" },
-    { name: "My personal website", content: "My Journey" },
-    { description: "Timeline of my life." },
-  ];
-};
+export const meta: MetaFunction = (args) =>
+  pageMeta(args, {
+    title: "Florian Géron",
+    description: "Timeline of my life.",
+    image: ogImage("timeline/Hackathon"),
+  });
 
 export default function Timeline() {
 

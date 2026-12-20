@@ -1,12 +1,12 @@
 import type { MetaFunction } from "@remix-run/node";
+import { ogImage, pageMeta } from "~/lib/meta";
 
-export const meta: MetaFunction = () => {
-  return [
-    { title: "Albania Travel Blog" },
-    { name: "My personal website", content: "My Albania Travel Blog" },
-    { description: "Travel blog about Albania." },
-  ];
-};
+export const meta: MetaFunction = (args) =>
+  pageMeta(args, {
+    title: "Albania Travel Blog",
+    description: "Travel blog about Albania.",
+    image: ogImage("travel/Albania"),
+  });
 
 export default function Angkor() {
     return (
