@@ -17,6 +17,7 @@ import HotelReview from '../components/ui/HotelReview';
  * 2. Convert the photos: put them in originals/travel/<trip>/ and run
  *    python3 scripts/optimize_images.py. Refer to a photo by its path without
  *    extension, e.g. "travel/laos/luangprabang/Phousi1".
+ *    Timelapses: put them in the same folder and run python3 scripts/optimize_videos.py.
  * 3. Set the link preview below, then run python3 scripts/make_og_images.py.
  */
 
@@ -247,6 +248,12 @@ export default function Destination() {
 
                         {/* A row of photos with captions (list at the top of this file). */}
                         <PhotoCarousel images={destination1Photos} />
+
+                        {/* A timelapse or short clip, shown like a photo that moves (see "Timelapses" in the README):
+                            convert it with python3 scripts/optimize_videos.py, import AnimatedPhoto from
+                            "~/components/AnimatedPhoto", then:
+                        <AnimatedPhoto src="travel/<trip>/<place>/<clip>" alt="What the clip shows" className="w-full h-auto rounded-lg my-6" />
+                        */}
                         <br/>
 
                         <h3 id="destination-1-food-drinks" className="text-2xl font-bold mb-4">Food & Drinks Reviews</h3>

@@ -90,6 +90,40 @@ Photos are served as resized WebP files from `public/img/`, never as camera orig
    `variant="cards"` shows a title and text inside each card instead (see the crew on
    the Thailand page); `full` opens a different photo in the lightbox.
 
+## Timelapses and short clips
+
+A timelapse (or any short, silent clip) can be shown like a photo that moves: it
+plays on a loop by itself once it scrolls into view, with a small pause button.
+
+1. Put the camera file (e.g. from a DJI Osmo) in `originals/`, next to the trip's photos,
+   e.g. `originals/travel/indonesia/rinjani/sunrise.MP4`. Trim it to the part you want
+   first: 10–30 seconds is plenty.
+2. Run the converter (needs [ffmpeg](https://ffmpeg.org/); on a Mac `brew install ffmpeg`):
+
+   ```sh
+   python3 scripts/optimize_videos.py
+   ```
+
+   It writes `public/video/<path>-1280.mp4` and `-1920.mp4` (longest edge in pixels) plus
+   a poster image of the first frame for each. The MP4s are H.264, which plays in every
+   browser, unlike the H.265 many cameras record. Sound and metadata, including GPS
+   location, are removed, and each clip is recorded in `app/data/videos.json`. A
+   20-second 1080p timelapse usually ends up at 3–8 MB. The script warns above 15 MB;
+   trim the clip or pass `--crf 30` for smaller files.
+3. Use it in a page by its path without extension:
+
+   ```tsx
+   import AnimatedPhoto from "~/components/AnimatedPhoto";
+
+   <AnimatedPhoto src="travel/indonesia/rinjani/sunrise" alt="Sunrise over the crater rim" className="w-full h-auto rounded-lg" />
+   ```
+
+   Nothing is downloaded until the clip is near the screen, and the page picks the
+   smaller file where it is shown small. It pauses while off screen, stays paused if the
+   reader pressed pause, and does not start by itself for readers who turned on
+   "reduce motion" in their system settings. Pass `priority` for a clip at the very top
+   of a page.
+
 ## Link previews
 
 Each page sets its title, description and preview image with `pageMeta` from
