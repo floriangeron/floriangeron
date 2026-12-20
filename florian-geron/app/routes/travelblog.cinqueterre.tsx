@@ -1,30 +1,30 @@
 import type { MetaFunction } from "@remix-run/node";
+import { ogImage, pageMeta } from "~/lib/meta";
+import { trips } from "~/data/trips";
 import { useState, useEffect } from "react";
 import { Link } from "@remix-run/react";
 
 import { MapIcon, MapPinIcon, GlobeAltIcon, CurrencyDollarIcon, ClockIcon, CalendarIcon } from "@heroicons/react/24/outline";
 
-import { Card, CardContent } from "~/components/ui/card"
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "~/components/ui/carousel"
 
 import AnimatedWave from "~/components/AnimatedWave";
-import Photo, { photoUrl } from "~/components/Photo";
+import Photo from "~/components/Photo";
+import PhotoCarousel, { type CarouselPhoto } from "~/components/PhotoCarousel";
 import CollapsibleReview from '../components/ui/CollapsibleReview';
 import HotelReview from '../components/ui/HotelReview';
 
-export const meta: MetaFunction = () => {
-  return [
-    { title: "Cinque Terre Travel Blog" },
-    { name: "My personal website", content: "My Cinque Terre Travel Blog" },
-    { description: "Travel blog about Cinque Terre." },
- ];
-};
+export const meta: MetaFunction = (args) =>
+  pageMeta(args, {
+    title: "Cinque Terre Travel Blog",
+    description: trips.find((t) => t.id === "cinqueterre")!.content,
+    image: ogImage("travel/CinqueTerre"),
+  });
+
+const crewPhotos: CarouselPhoto[] = [
+    { src: "travel/cinqueterre/people/Umnia", title: "Umnia", text: "Australia's napping queen. The photographer royale. Ensures everyone's well-being with snacks and yaps." },
+    { src: "travel/cinqueterre/people/Alexia", title: "Alexia", text: "Our German with well-trained hiking legs, living her best life in the Mediterranean sun." },
+    { src: "travel/cinqueterre/people/Flo", title: "Florian", text: "Hiking daddy, carrying around liters of hydration and sunscreen for the group." },
+];
 
 export default function CinqueTerre() {
     // configurable font size class for paragraph content (Tailwind)
@@ -59,13 +59,8 @@ export default function CinqueTerre() {
     }
 
     // Lightbox state 
-    // Lightbox: holds the photo key and its description while open
-    const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(null);
 
     // Lightbox state and handler
-    function openLightbox(src: string, alt: string) {
-        setLightbox({ src, alt });
-    }
 
     return (
         <div className="min-h-screen bg-white">
@@ -212,75 +207,7 @@ export default function CinqueTerre() {
                         </ul>
                         <br/><br/>
                         <h3 id="the-crew" className="text-2xl font-bold mb-4">The crew</h3>
-                        <Carousel className="w-full">
-                            <CarouselContent className="-ml-1">  
-                                <CarouselItem key={2} className="basis-[80%] pl-1 lg:basis-[45%] h-full">
-                                    <div className="p-1 h-full">
-                                    <Card className="h-full">
-                                        <CardContent className="p-0 overflow-hidden h-full flex flex-col">
-                                        <Photo sizes="(min-width: 1024px) 40vw, 90vw" 
-                                            src="travel/cinqueterre/people/Umnia" 
-                                            alt={`Cinque Terre`} 
-                                            className="w-full h-[24rem] sm:h-[28rem] md:h-[32rem] object-cover rounded-lg cursor-pointer" 
-                                            onClick={() => openLightbox("travel/cinqueterre/people/Umnia", `Cinque Terre`)}/>
-                                            <div className="px-4 pt-3 pb-3 min-h-[8.5rem] flex flex-col">
-                                                <p className="pb-1 text-base sm:text-lg text-gray-700 font-bold text-center">
-                                                Umnia
-                                                </p>
-                                                <p className="pt-1 text-sm sm:text-base text-gray-700">
-                                                    Australia's napping queen. The photographer royale. Ensures everyone's well-being with snacks and yaps.
-                                                </p>
-                                            </div>
-                                        </CardContent>
-                                    </Card>
-                                    </div>
-                                </CarouselItem>   
-                                <CarouselItem key={3} className="basis-[80%] pl-1 lg:basis-[45%] h-full">
-                                    <div className="p-1 h-full">
-                                    <Card className="h-full">
-                                        <CardContent className="p-0 overflow-hidden h-full flex flex-col">
-                                        <Photo sizes="(min-width: 1024px) 40vw, 90vw" 
-                                            src="travel/cinqueterre/people/Alexia" 
-                                            alt={`Cinque Terre`} 
-                                            className="w-full h-[24rem] sm:h-[28rem] md:h-[32rem] object-cover rounded-lg cursor-pointer" 
-                                            onClick={() => openLightbox("travel/cinqueterre/people/Alexia", `Cinque Terre`)}/>
-                                            <div className="px-4 pt-3 pb-3 min-h-[8.5rem] flex flex-col">
-                                                <p className="pb-1 text-base sm:text-lg text-gray-700 font-bold text-center">
-                                                Alexia
-                                                </p>
-                                                <p className="pt-1 text-sm sm:text-base text-gray-700">
-                                                    Our German with well-trained hiking legs, living her best life in the Mediterranean sun.
-                                                </p>
-                                            </div>
-                                        </CardContent>
-                                    </Card>
-                                    </div>
-                                </CarouselItem>       
-                                <CarouselItem key={1} className="basis-[80%] pl-1 lg:basis-[45%] h-full">
-                                    <div className="p-1 h-full">
-                                    <Card className="h-full">
-                                        <CardContent className="p-0 overflow-hidden h-full flex flex-col">
-                                        <Photo sizes="(min-width: 1024px) 40vw, 90vw" 
-                                            src="travel/cinqueterre/people/Flo" 
-                                            alt={`Cinque Terre`} 
-                                            className="w-full h-[24rem] sm:h-[28rem] md:h-[32rem] object-cover rounded-lg cursor-pointer" 
-                                            onClick={() => openLightbox("travel/cinqueterre/people/Flo", `Cinque Terre`)}/>
-                                            <div className="px-4 pt-3 pb-3 min-h-[8.5rem] flex flex-col">
-                                                <p className="pb-1 text-base sm:text-lg text-gray-700 font-bold text-center">
-                                                Florian
-                                                </p>
-                                                <p className="pt-1 text-sm sm:text-base text-gray-700">
-                                                Hiking daddy, carrying around liters of hydration and sunscreen for the group.
-                                                </p>
-                                            </div>
-                                        </CardContent>
-                                    </Card>
-                                    </div>
-                                </CarouselItem>                          
-                            </CarouselContent>
-                            <CarouselPrevious />
-                            <CarouselNext />
-                        </Carousel>
+                        <PhotoCarousel images={crewPhotos} variant="cards" />
                         <br/><br/>
                         <h3 id="what-we-did" className="text-2xl font-bold mb-4">What we did</h3>
                         Our trip focused on the Cinque Terre, which is a collection of five picturesque towns along the Italian Riviera, known for their colorful houses and hiking trails. We were based in La Spezia and also explored the beautiful town of Portofino.
@@ -320,7 +247,7 @@ export default function CinqueTerre() {
                                     src="travel/cinqueterre/spezia/blubistrot"
                                     alt="Resto"
                                     className="w-[75%] rounded-lg shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cinqueterre/spezia/blubistrot", "Resto")}
+                                    lightbox
                                 />
                                 <figcaption className="text-center text-sm text-gray-600">Dinner at Blu Bistrot</figcaption>
                             </figure>
@@ -345,7 +272,7 @@ export default function CinqueTerre() {
                                     src="travel/cinqueterre/cinqueterre/Corniglia2"
                                     alt="Corniglia"
                                     className="w-full shadow-lg cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cinqueterre/cinqueterre/Corniglia2", "Corniglia")}
+                                    lightbox
                                 />
                             </figure>
                             <figure className="md:col-span-1">
@@ -353,7 +280,7 @@ export default function CinqueTerre() {
                                     src="travel/cinqueterre/cinqueterre/Coastline"
                                     alt="Corniglia"
                                     className="w-full shadow-lg cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cinqueterre/cinqueterre/Coastline", "Corniglia")}
+                                    lightbox
                                 />
                             </figure>
                         </div>
@@ -362,7 +289,7 @@ export default function CinqueTerre() {
                                 src="travel/cinqueterre/cinqueterre/CoastlineHorizontal"
                                 alt="Coastline"
                                 className="w-[100%] rounded-lg shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                onClick={() => openLightbox("travel/cinqueterre/cinqueterre/CoastlineHorizontal", "Coastline")}
+                                lightbox
                             />
                         </figure>
                         <figcaption className="text-center text-sm text-gray-600">The hike from Corniglia to Vernazza</figcaption>
@@ -375,7 +302,7 @@ export default function CinqueTerre() {
                                 src="travel/cinqueterre/cinqueterre/VernazzaArrivalH"
                                 alt="Vernazza"
                                 className="w-[100%] rounded-lg shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                onClick={() => openLightbox("travel/cinqueterre/cinqueterre/VernazzaArrivalH", "Vernazza")}
+                                lightbox
                             />
                         </figure>
                         <figcaption className="text-center text-sm text-gray-600">The view upon arriving in Vernazza</figcaption>
@@ -387,7 +314,7 @@ export default function CinqueTerre() {
                                     src="travel/cinqueterre/cinqueterre/Swim1"
                                     alt="Swim"
                                     className="w-full shadow-lg cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cinqueterre/cinqueterre/Swim1", "Swim")}
+                                    lightbox
                                 />
                             </figure>
                             <figure className="md:col-span-1">
@@ -395,7 +322,7 @@ export default function CinqueTerre() {
                                     src="travel/cinqueterre/cinqueterre/Swim2"
                                     alt="Swim"
                                     className="w-full shadow-lg cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cinqueterre/cinqueterre/Swim2", "Swim")}
+                                    lightbox
                                 />
                             </figure>
                         </div>
@@ -404,7 +331,7 @@ export default function CinqueTerre() {
                                 src="travel/cinqueterre/cinqueterre/VernazzaSwimH"
                                 alt="Swim"
                                 className="w-[100%] rounded-lg shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                onClick={() => openLightbox("travel/cinqueterre/cinqueterre/VernazzaSwimH", "Swim")}
+                                lightbox
                             />
                         </figure>
                         <figcaption className="text-center text-sm text-gray-600">Swimming in Vernazza</figcaption>
@@ -419,7 +346,7 @@ export default function CinqueTerre() {
                                     src="travel/cinqueterre/cinqueterre/Riomaggiore1"
                                     alt="Riomaggiore"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cinqueterre/cinqueterre/Riomaggiore1", "Riomaggiore")}
+                                    lightbox
                                 />
                             </figure>
                             <figure className="md:col-span-1">
@@ -427,7 +354,7 @@ export default function CinqueTerre() {
                                     src="travel/cinqueterre/cinqueterre/Riomaggiore2"
                                     alt="Riomaggiore"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cinqueterre/cinqueterre/Riomaggiore2", "Riomaggiore")}
+                                    lightbox
                                 />
                             </figure>
                         </div>
@@ -438,7 +365,7 @@ export default function CinqueTerre() {
                                 src="travel/cinqueterre/cinqueterre/RiomaggioreDinner1"
                                 alt="Dinner in Riomaggiore"
                                 className="w-[100%] rounded-lg shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                onClick={() => openLightbox("travel/cinqueterre/cinqueterre/RiomaggioreDinner1", "Dinner in Riomaggiore")}
+                                lightbox
                             />
                         </figure>
                         <figcaption className="text-center text-sm text-gray-600">Dinner in Riomaggiore</figcaption>
@@ -453,7 +380,7 @@ export default function CinqueTerre() {
                                     src="travel/cinqueterre/cinqueterre/Ferry1"
                                     alt="Ferry"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cinqueterre/cinqueterre/Ferry1", "Ferry")}
+                                    lightbox
                                 />
                                 <figcaption className="text-center text-sm text-gray-600">Riomaggiore</figcaption>
                             </figure>
@@ -462,7 +389,7 @@ export default function CinqueTerre() {
                                     src="travel/cinqueterre/cinqueterre/Ferry2"
                                     alt="Ferry"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cinqueterre/cinqueterre/Ferry2", "Ferry")}
+                                    lightbox
                                 />
                                 <figcaption className="text-center text-sm text-gray-600">Corniglia</figcaption>
                             </figure>
@@ -477,7 +404,7 @@ export default function CinqueTerre() {
                                     src="travel/cinqueterre/cinqueterre/VernazzaPort1"
                                     alt="Ferry"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cinqueterre/cinqueterre/VernazzaPort1", "Ferry")}
+                                    lightbox
                                 />
                                 <figcaption className="text-center text-sm text-gray-600">Entering Vernazza by Ferry</figcaption>
                             </figure>
@@ -486,7 +413,7 @@ export default function CinqueTerre() {
                                     src="travel/cinqueterre/cinqueterre/VernazzaPort2"
                                     alt="Ferry"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cinqueterre/cinqueterre/VernazzaPort2", "Ferry")}
+                                    lightbox
                                 />
                                 <figcaption className="text-center text-sm text-gray-600">People enjoying the sea</figcaption>
                             </figure>
@@ -498,7 +425,7 @@ export default function CinqueTerre() {
                                 src="travel/cinqueterre/cinqueterre/VernazzaLeave"
                                 alt="Vernazza"
                                 className="w-[100%] rounded-lg shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                onClick={() => openLightbox("travel/cinqueterre/cinqueterre/VernazzaLeave", "Vernazza")}
+                                lightbox
                             />
                         </figure>
                         <figcaption className="text-center text-sm text-gray-600">Leaving Vernazza</figcaption>
@@ -512,7 +439,7 @@ export default function CinqueTerre() {
                                     src="travel/cinqueterre/cinqueterre/MonterossoArrival1"
                                     alt="Monterosso"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cinqueterre/cinqueterre/MonterossoArrival1", "Monterosso")}
+                                    lightbox
                                 />
                             </figure>
                             <figure className="md:col-span-1">
@@ -520,7 +447,7 @@ export default function CinqueTerre() {
                                     src="travel/cinqueterre/cinqueterre/MonterossoArrival2"
                                     alt="Monterosso"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cinqueterre/cinqueterre/MonterossoArrival2", "Monterosso")}
+                                    lightbox
                                 />
                             </figure>
                         </div>
@@ -533,7 +460,7 @@ export default function CinqueTerre() {
                                     src="travel/cinqueterre/cinqueterre/MonterossoBeach1"
                                     alt="Monterosso"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cinqueterre/cinqueterre/MonterossoBeach1", "Monterosso")}
+                                    lightbox
                                 />
                             </figure>
                             <figure className="md:col-span-1">
@@ -541,7 +468,7 @@ export default function CinqueTerre() {
                                     src="travel/cinqueterre/cinqueterre/MonterossoBeach2"
                                     alt="Monterosso"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cinqueterre/cinqueterre/MonterossoBeach2", "Monterosso")}
+                                    lightbox
                                 />
                             </figure>
                             <figure className="md:col-span-1">
@@ -549,7 +476,7 @@ export default function CinqueTerre() {
                                     src="travel/cinqueterre/cinqueterre/MonterossoBeach3"
                                     alt="Monterosso"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cinqueterre/cinqueterre/MonterossoBeach3", "Monterosso")}
+                                    lightbox
                                 />
                             </figure>
                         </div>
@@ -561,7 +488,7 @@ export default function CinqueTerre() {
                                 src="travel/cinqueterre/cinqueterre/MonterossoBeachCrew"
                                 alt="Monterosso"
                                 className="w-[100%] rounded-lg shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                onClick={() => openLightbox("travel/cinqueterre/cinqueterre/MonterossoBeachCrew", "Monterosso")}
+                                lightbox
                             />
                         </figure>
                         <figcaption className="text-center text-sm text-gray-600">The crew at the beach</figcaption>
@@ -578,7 +505,7 @@ export default function CinqueTerre() {
                                     src="travel/cinqueterre/cinqueterre/Sunset1"
                                     alt="Riomaggiore"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cinqueterre/cinqueterre/Sunset1", "Riomaggiore")}
+                                    lightbox
                                 />
                                 <figcaption className="text-center text-sm text-gray-600">The art</figcaption>
                             </figure>
@@ -587,7 +514,7 @@ export default function CinqueTerre() {
                                     src="travel/cinqueterre/cinqueterre/Sunset2"
                                     alt="Riomaggiore"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cinqueterre/cinqueterre/Sunset2", "Riomaggiore")}
+                                    lightbox
                                 />
                                 <figcaption className="text-center text-sm text-gray-600">The artist</figcaption>
                             </figure>
@@ -613,7 +540,7 @@ export default function CinqueTerre() {
                                     src="travel/cinqueterre/cinqueterre/MonterossoDinner"
                                     alt="Monterosso"
                                     className="w-full sm:w-[75%] rounded-lg shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cinqueterre/cinqueterre/MonterossoDinner", "Monterosso")}
+                                    lightbox
                                 />
                             </figure>
                             <figcaption className="text-center text-sm text-gray-600">Dinner at Monterosso</figcaption>
@@ -629,7 +556,7 @@ export default function CinqueTerre() {
                                         src="travel/cinqueterre/cinqueterre/IlGabiano1"
                                         alt="Blu Bistrot"
                                         className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox("travel/cinqueterre/cinqueterre/IlGabiano1", "Blu Bistrot")}
+                                        lightbox
                                     />
                                 </figure>
                                 <figure className="md:col-span-1">
@@ -637,7 +564,7 @@ export default function CinqueTerre() {
                                         src="travel/cinqueterre/cinqueterre/IlGabiano2"
                                         alt="Blu Bistrot"
                                         className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox("travel/cinqueterre/cinqueterre/IlGabiano2", "Blu Bistrot")}
+                                        lightbox
                                     />
                                     
                                 </figure>
@@ -656,7 +583,7 @@ export default function CinqueTerre() {
                                     src="travel/cinqueterre/portofino/Cannone1"
                                     alt="Cannone"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cinqueterre/portofino/Cannone1", "Cannone")}
+                                    lightbox
                                 />
                             </figure>
                             <figure className="md:col-span-1">
@@ -664,7 +591,7 @@ export default function CinqueTerre() {
                                     src="travel/cinqueterre/portofino/Cannone2"
                                     alt="Cannone"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cinqueterre/portofino/Cannone2", "Cannone")}
+                                    lightbox
                                 />
                             </figure>
                         </div>
@@ -679,7 +606,7 @@ export default function CinqueTerre() {
                                     src="travel/cinqueterre/portofino/Portofino1"
                                     alt="Portofino"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cinqueterre/portofino/Portofino1", "Portofino")}
+                                    lightbox
                                 />
                             </figure>
                             <figure className="md:col-span-1">
@@ -687,7 +614,7 @@ export default function CinqueTerre() {
                                     src="travel/cinqueterre/portofino/Portofino2"
                                     alt="Portofino"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cinqueterre/portofino/Portofino2", "Portofino")}
+                                    lightbox
                                 />
                             </figure>
                         </div>
@@ -698,7 +625,7 @@ export default function CinqueTerre() {
                                 src="travel/cinqueterre/portofino/Castello"
                                 alt="Castello"
                                 className="w-[100%] rounded-lg shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                onClick={() => openLightbox("travel/cinqueterre/portofino/Castello", "Castello")}
+                                lightbox
                             />
                         </figure>
                         <figcaption className="text-center text-sm text-gray-600">Chiesa di San Giorgio</figcaption>
@@ -711,7 +638,7 @@ export default function CinqueTerre() {
                                 src="travel/cinqueterre/portofino/Fruttuoso"
                                 alt="Fruttuoso"
                                 className="w-full sm:w-[65%] rounded-lg shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                onClick={() => openLightbox("travel/cinqueterre/portofino/Fruttuoso", "Fruttuoso")}
+                                lightbox
                             />
                         </figure>
                         <figcaption className="text-center text-sm text-gray-600">San Fruttuoso (this picture is not doing it justice)</figcaption>
@@ -725,7 +652,7 @@ export default function CinqueTerre() {
                                     src="travel/cinqueterre/portofino/Camogli1"
                                     alt="Camogli"
                                     className="w-full shadow-lg cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cinqueterre/portofino/Camogli1", "Camogli")}
+                                    lightbox
                                 />
                             </figure>
                             <figure className="md:col-span-1">
@@ -733,7 +660,7 @@ export default function CinqueTerre() {
                                     src="travel/cinqueterre/portofino/Camogli2"
                                     alt="Camogli"
                                     className="w-full shadow-lg cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cinqueterre/portofino/Camogli2", "Camogli")}
+                                    lightbox
                                 />
                             </figure>
                         </div>
@@ -743,7 +670,7 @@ export default function CinqueTerre() {
                                     src="travel/cinqueterre/portofino/Camogli3"
                                     alt="Camogli"
                                     className="w-full shadow-lg my-3 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cinqueterre/portofino/Camogli3", "Camogli")}
+                                    lightbox
                                 />
                             </figure>
                             <figure className="md:col-span-1">
@@ -751,7 +678,7 @@ export default function CinqueTerre() {
                                     src="travel/cinqueterre/portofino/Camogli4"
                                     alt="Camogli"
                                     className="w-full shadow-lg my-3 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cinqueterre/portofino/Camogli4", "Camogli")}
+                                    lightbox
                                 />
                             </figure>
                         </div>
@@ -764,7 +691,7 @@ export default function CinqueTerre() {
                                     src="travel/cinqueterre/portofino/Beach1"
                                     alt="Camogli Beach"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cinqueterre/portofino/Beach1", "Camogli Beach")}
+                                    lightbox
                                 />
                             </figure>
                             <figure className="md:col-span-1">
@@ -772,7 +699,7 @@ export default function CinqueTerre() {
                                     src="travel/cinqueterre/portofino/Beach3"
                                     alt="Camogli Beach"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("travel/cinqueterre/portofino/Beach3", "Camogli Beach")}
+                                    lightbox
                                 />
                             </figure>
                         </div>
@@ -784,7 +711,7 @@ export default function CinqueTerre() {
                                 src="travel/cinqueterre/portofino/CamogliNight"
                                 alt="Camogli at Night"
                                 className="w-full rounded-lg shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                onClick={() => openLightbox("travel/cinqueterre/portofino/CamogliNight", "Camogli at Night")}
+                                lightbox
                             />
                         </figure>
                         <figcaption className="text-center text-sm text-gray-600">Camogli at Night</figcaption>
@@ -806,7 +733,7 @@ export default function CinqueTerre() {
                                         src="travel/cinqueterre/portofino/Camogliese1"
                                         alt="Camogliese"
                                         className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox("travel/cinqueterre/portofino/Camogliese1", "Camogliese")}
+                                        lightbox
                                     />
                                 </figure>
                                 <figure className="md:col-span-1">
@@ -814,7 +741,7 @@ export default function CinqueTerre() {
                                         src="travel/cinqueterre/portofino/Camogliese2"
                                         alt="Camogliese"
                                         className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox("travel/cinqueterre/portofino/Camogliese2", "Camogliese")}
+                                        lightbox
                                     />
                                 </figure>
                             </div>
@@ -825,8 +752,10 @@ export default function CinqueTerre() {
 
                     {/* Sidebar with TOC and font size selector */}
                     <aside className="hidden md:block md:col-span-1">
+                        {/* One sticky block: the text-size picker always sits right under the contents, however long they get. */}
+                        <div className="sticky top-8">
                         
-                        <nav aria-label="Table of contents" className="sticky top-8 self-start bg-white/90 dark:bg-gray-900/80 text-right p-4 hover:scale-105 transition-transform duration-300 overflow-auto">
+                        <nav aria-label="Table of contents" className="bg-white/90 dark:bg-gray-900/80 text-right p-4 hover:scale-105 transition-transform duration-300 overflow-auto">
                             <h3 className="text-lg font-semibold mb-3">Contents</h3>
                             <ul className="space-y-2 text-sm text-gray-700">
                                 <li>
@@ -844,7 +773,7 @@ export default function CinqueTerre() {
                             </ul>
                         </nav>
 
-                        <div className="sticky top-[200px] self-start flex items-center justify-end mb-4 hover:scale-105 transition-transform duration-300">
+                        <div className="flex items-center justify-end mb-4 hover:scale-105 transition-transform duration-300">
                             <label htmlFor="font-size-select" className="mr-2 text-sm text-gray-600">Text size</label>
                             <select
                                 id="font-size-select"
@@ -858,25 +787,13 @@ export default function CinqueTerre() {
                                 <option value="text-2xl">Huge</option>
                             </select>
                         </div>
-
+                        </div>
                     </aside>
 
                 </div>
 
             </div>
 
-            {lightbox && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-75" role="dialog" aria-modal="true">
-                    <button
-                        onClick={() => setLightbox(null)}
-                        className="absolute top-6 right-6 text-white text-3xl font-bold"
-                        aria-label="Close"
-                    >
-                        &times;
-                    </button>
-                    <img src={photoUrl(lightbox.src)} alt={lightbox.alt} className="max-w-[90%] max-h-[90%] rounded-lg shadow-2xl" />
-                </div>
-            )}
 
         </div>
     )

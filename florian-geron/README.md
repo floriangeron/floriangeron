@@ -69,3 +69,34 @@ Photos are served as resized WebP files from `public/img/`, never as camera orig
 
    `<Photo>` adds `srcset`, lazy loading and width/height. Pass `priority` for the first
    big image on a page. `photoUrl(key)` gives the large version, e.g. for a lightbox.
+
+   Add `lightbox` to let readers click the photo to enlarge it:
+   `<Photo src="..." alt="..." lightbox />`. In the enlarged view, ← and → step
+   through all enlargeable photos on the page, and Esc or a click outside closes it.
+
+4. For a row of photos, use `<PhotoCarousel>` with one list per carousel:
+
+   ```tsx
+   import PhotoCarousel, { type CarouselPhoto } from "~/components/PhotoCarousel";
+
+   const templePhotos: CarouselPhoto[] = [
+     { src: "travel/thailand/chiangmai/temples1", caption: "Wat Si Soda" },
+     { src: "travel/thailand/chiangmai/temples4", caption: "Wat Pha Lat" },
+   ];
+
+   <PhotoCarousel images={templePhotos} />
+   ```
+
+   `variant="cards"` shows a title and text inside each card instead (see the crew on
+   the Thailand page); `full` opens a different photo in the lightbox.
+
+## Link previews
+
+Each page sets its title, description and preview image with `pageMeta` from
+`app/lib/meta.ts`, e.g. `image: ogImage("travel/thailand/Thailand")`. After adding
+or changing an `ogImage(...)`, create the 1200×630 preview JPEGs in `public/og/`:
+
+```sh
+python3 scripts/make_og_images.py
+```
+
