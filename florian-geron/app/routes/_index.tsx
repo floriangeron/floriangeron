@@ -1,12 +1,12 @@
 import type { MetaFunction } from "@remix-run/node";
+import { ogImage, pageMeta } from "~/lib/meta";
 
-export const meta: MetaFunction = () => {
-    return [
-      { title: "Florian Géron" },
-      { name: "My personal website", content: "About Me" },
-      { description: "Learn more about me." },
-    ];
-  };
+export const meta: MetaFunction = (args) =>
+  pageMeta(args, {
+    title: "Florian Géron",
+    description: "Learn more about me.",
+    image: ogImage("/_DSC2733.jpg"),
+  });
 
 // The main component for the "About Me" page
 export default function AboutMe() {
@@ -38,7 +38,7 @@ export default function AboutMe() {
             <h2 className="text-xl font-semibold text-gray-700 dark:text-gray-200">
                 Who I Am
             </h2>
-            <p className="text-gray-600 dark:text-gray-300 text-left">
+            <div className="text-gray-600 dark:text-gray-300 text-left">
                 <ul className="list-disc pl-5">
                     <li>I am a Manager in Data Science and AI at Deloitte. I divide my time between working on in-house AI development projects and client projects in data science and AI.</li>
                     <li>In my spare time, I go to the gym regularly and go for the occasional run. You can also find me reading a steady stream of non-fiction books and spending time with my friends and family.</li>
@@ -46,11 +46,11 @@ export default function AboutMe() {
                     <li>I grew up around Antwerp, Belgium, where I am currently living. I have also lived in Leuven, Vienna, and Sydney.</li>
                     <li>I have a Master's degree in Mechanical Engineering (KU Leuven) and a second Master's degree in Data Science (University of Sydney).</li>
                 </ul>
-            </p>
+            </div>
             <h2 className="text-xl font-semibold text-gray-700 dark:text-gray-200 pt-5">
                 What's on this site
             </h2>
-            <p className="text-gray-600 dark:text-gray-300 text-left">
+            <div className="text-gray-600 dark:text-gray-300 text-left">
               I made this website to play around with FE development, while sharing some parts of my life with the world. You can find the following pages on this site:
                 <ul className="list-disc pl-5 pt-3">
                     <li>A <a href="/timeline" className="text-blue-500 hover:underline">timeline</a> of some major events in my life over the past few years.</li>
@@ -60,7 +60,7 @@ export default function AboutMe() {
                     <li>A <a href="/travelblog" className="text-blue-500 hover:underline">travel journal</a> of the recent adventures of my girlfriend and me.</li>
                     <li>My <a href="/contact" className="text-blue-500 hover:underline">contact details</a>.</li>
                 </ul>
-            </p>
+            </div>
           </section>
 
         </div>

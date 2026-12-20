@@ -1,4 +1,6 @@
 import type { MetaFunction } from "@remix-run/node";
+import { ogImage, pageMeta } from "~/lib/meta";
+import { trips } from "~/data/trips";
 import { useState, useEffect } from "react";
 import { Link } from "@remix-run/react";
 
@@ -14,27 +16,31 @@ import {
 } from "~/components/ui/carousel"
 
 import AnimatedWave from "~/components/AnimatedWave";
+import Photo from "~/components/Photo";
 import { StarScale } from "~/components/ui/StarRating";
 import { StarLine } from '../components/ui/StarLine';
 import CollapsibleReview from '../components/ui/CollapsibleReview';
 
-export const meta: MetaFunction = () => {
-  return [
-    { title: "Laos Travel Blog" },
-    { name: "My personal website", content: "My Laos Travel Blog" },
-    { description: "Travel blog about Laos." },
-  ];
-};
+export const meta: MetaFunction = (args) =>
+  pageMeta(args, {
+    title: "Laos Travel Blog",
+    description: trips.find((t) => t.id === "laos")!.content,
+    image: ogImage("travel/laos/Laos"),
+  });
 
 export default function Laos() {
     // configurable font size class for paragraph content (Tailwind)
-    const [fontSizeClass, setFontSizeClass] = useState<string>(() => {
+    // Start with the default so the server and browser render the same HTML,
+    // then apply the saved size after hydration.
+    const [fontSizeClass, setFontSizeClass] = useState<string>('text-base');
+    useEffect(() => {
         try {
-            return localStorage.getItem('travelblog-font-size') || 'text-base';
+            const saved = localStorage.getItem('travelblog-font-size');
+            if (saved) setFontSizeClass(saved);
         } catch (e) {
-            return 'text-base';
+            // ignore
         }
-    });
+    }, []);
     useEffect(() => {
         try {
             localStorage.setItem('travelblog-font-size', fontSizeClass);
@@ -55,12 +61,8 @@ export default function Laos() {
     }
 
     // Lightbox state 
-    const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
 
     // Lightbox state and handler
-    function openLightbox(src: string) {
-        setLightboxSrc(src);
-    }
 
     return (
         <div className="min-h-screen bg-white">
@@ -115,8 +117,8 @@ export default function Laos() {
 
             {/* Title Card */}
             <div className="relative h-[350px] sm:h-[450px] md:h-[700px] w-full overflow-hidden">
-                <img
-                    src="/images/travel/laos/Laos.jpg"
+                <Photo priority sizes="100vw"
+                    src="travel/laos/Laos"
                     alt="Laos"
                     className="w-full h-full object-cover"
                 />
@@ -208,19 +210,19 @@ export default function Laos() {
                         <br/><br/>
                         <div className="grid md:grid-cols-2 gap-2">
                             <figure className="md:col-span-1">
-                                <img
-                                    src="/images/travel/laos/luangprabang/LP1.jpg"
+                                <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                    src="travel/laos/luangprabang/LP1"
                                     alt="Luang Prabang"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox('/images/travel/laos/luangprabang/LP1.jpg')}
+                                    lightbox
                                 />
                             </figure>
                             <figure className="md:col-span-1">
-                                <img
-                                    src="/images/travel/laos/luangprabang/LP2.jpg"
+                                <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                    src="travel/laos/luangprabang/LP2"
                                     alt="Luang Prabang"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox('/images/travel/laos/luangprabang/LP2.jpg')}
+                                    lightbox
                                 />
                             </figure>
                         </div>
@@ -231,19 +233,19 @@ export default function Laos() {
                         <br/><br/>
                         <div className="grid md:grid-cols-2 gap-2">
                             <figure className="md:col-span-1">
-                                <img
-                                    src="/images/travel/laos/vangvieng/scooter1.JPG"
+                                <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                    src="travel/laos/vangvieng/scooter1"
                                     alt="Vang Vieng"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox('/images/travel/laos/vangvieng/scooter1.JPG')}
+                                    lightbox
                                 />
                             </figure>
                             <figure className="md:col-span-1">
-                                <img
-                                    src="/images/travel/laos/vangvieng/scooter2.JPG"
+                                <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                    src="travel/laos/vangvieng/scooter2"
                                     alt="Vang Vieng"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox('/images/travel/laos/vangvieng/scooter2.JPG')}
+                                    lightbox
                                 />
                             </figure>
                         </div>
@@ -257,11 +259,11 @@ export default function Laos() {
                         We flew into and out of Luang Prabang, moving between the two cities by the high-speed train.
 
                         <figure>
-                            <img
-                                src={"/images/travel/laos/LaosRoute.png"}
+                            <Photo
+                                src="travel/laos/LaosRoute"
                                 alt="Route we traveled"
                                 className="w-full rounded-lg shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                onClick={() => openLightbox("/images/travel/laos/LaosRoute.png")}
+                                lightbox
                             />
                             <figcaption className="text-center text-sm text-gray-600">Route we traveled — Luang Prabang to Vang Vieng</figcaption>
                         </figure>
@@ -327,20 +329,20 @@ export default function Laos() {
                                     In the middle of the small city lies the old royal palace, which is now accompanied by a museum showcasing Laos' history and culture, with a focus on the royal family. The complex also contains a beautiful temple, Haw Phra Bang. This temple contains the Phra Bang, a Buddha statue which is the namesake of the city, as it is considered the palladium of Laos. Our favorite part of the museum was the stable building, which has been converted into a garage for the royal family's collection of vintage cars.
                                     <div className="grid md:grid-cols-2 gap-2">
                                         <figure className="md:col-span-1">
-                                            <img
-                                                src="/images/travel/laos/luangprabang/RoyalPalace.jpg"
+                                            <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                                src="travel/laos/luangprabang/RoyalPalace"
                                                 alt="Royal Palace"
                                                 className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                                onClick={() => openLightbox('/images/travel/laos/luangprabang/RoyalPalace.jpg')}
+                                                lightbox
                                             />
                                             <figcaption className="text-center text-sm text-gray-600">Royal Palace</figcaption>
                                         </figure>
                                         <figure className="md:col-span-1">
-                                            <img
-                                                src="/images/travel/laos/luangprabang/RoyalTemple.jpg"
+                                            <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                                src="travel/laos/luangprabang/RoyalTemple"
                                                 alt="Royal Temple"
                                                 className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                                onClick={() => openLightbox('/images/travel/laos/luangprabang/RoyalTemple.jpg')}
+                                                lightbox
                                             />
                                             <figcaption className="text-center text-sm text-gray-600">Haw Phra Bang (the city's namesake)</figcaption>
                                         </figure>
@@ -352,29 +354,29 @@ export default function Laos() {
 
                                     <div className="grid md:grid-cols-2 gap-2">
                                         <figure className="md:col-span-1">
-                                            <img
-                                                src="/images/travel/laos/luangprabang/Phousi1.jpg"
+                                            <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                                src="travel/laos/luangprabang/Phousi1"
                                                 alt="Phousi Hill"
                                                 className="w-full shadow-lg my-2 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                                onClick={() => openLightbox('/images/travel/laos/luangprabang/Phousi1.jpg')}
+                                                lightbox
                                             />
                                         </figure>
                                         <figure className="md:col-span-1">
-                                            <img
-                                                src="/images/travel/laos/luangprabang/Phousi3.JPG"
+                                            <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                                src="travel/laos/luangprabang/Phousi3"
                                                 alt="Phousi Hill"
                                                 className="w-full shadow-lg my-2 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                                onClick={() => openLightbox('/images/travel/laos/luangprabang/Phousi3.JPG')}
+                                                lightbox
                                             />
                                         </figure>
                                     </div>
                                     <div className="grid md:grid-cols-1 gap-2">
                                         <figure className="md:col-span-1">
-                                            <img
-                                                src="/images/travel/laos/luangprabang/PhousiLong.jpg"
+                                            <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                                src="travel/laos/luangprabang/PhousiLong"
                                                 alt="Phousi Hill"
                                                 className="w-full shadow-lg cursor-pointer hover:scale-105 transition-transform duration-300"
-                                                onClick={() => openLightbox('/images/travel/laos/luangprabang/PhousiLong.jpg')}
+                                                lightbox
                                             />
                                         </figure>
                                     </div>
@@ -390,20 +392,20 @@ export default function Laos() {
                                     You will find a beautiful temple around every corner in Luang Prabang, so wandering around and popping into temples is a great way to spend some time in the city. Just be sure to dress modestly when visiting temples.
                                     <div className="grid md:grid-cols-2 gap-2">
                                         <figure className="md:col-span-1">
-                                            <img
-                                                src="/images/travel/laos/luangprabang/LPTemple1.jpg"
+                                            <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                                src="travel/laos/luangprabang/LPTemple1"
                                                 alt="Temple 1"
                                                 className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                                onClick={() => openLightbox('/images/travel/laos/luangprabang/LPTemple1.jpg')}
+                                                lightbox
                                             />
                                             <figcaption className="text-center text-sm text-gray-600">Wat Mouanna Somphowaram</figcaption>
                                         </figure>
                                         <figure className="md:col-span-1">
-                                            <img
-                                                src="/images/travel/laos/luangprabang/LPTemple2.jpg"
+                                            <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                                src="travel/laos/luangprabang/LPTemple2"
                                                 alt="Temple 2"
                                                 className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                                onClick={() => openLightbox('/images/travel/laos/luangprabang/LPTemple2.jpg')}
+                                                lightbox
                                             />
                                             <figcaption className="text-center text-sm text-gray-600">Wat Wisunarat</figcaption>
                                         </figure>
@@ -420,35 +422,35 @@ export default function Laos() {
                                     <br /><br />
                                     <div className="grid md:grid-cols-2 gap-2">
                                         <figure>
-                                            <img
-                                                src="/images/travel/laos/luangprabang/Riverside1.jpg"
+                                            <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                                src="travel/laos/luangprabang/Riverside1"
                                                 alt="Luang Prabang Riverfront 1"
                                                 className="w-full shadow-lg cursor-pointer hover:scale-105 transition-transform duration-300"
-                                                onClick={() => openLightbox('/images/travel/laos/luangprabang/Riverfront1.JPG')}
+                                                lightbox
                                             />
                                         </figure>
                                         <figure>
-                                            <img
-                                                src="/images/travel/laos/luangprabang/Riverside2.jpg"
+                                            <Photo
+                                                src="travel/laos/luangprabang/Riverside2"
                                                 alt="Luang Prabang Riverfront 2"
                                                 className="w-full shadow-lg cursor-pointer hover:scale-105 transition-transform duration-300"
-                                                onClick={() => openLightbox('/images/travel/laos/luangprabang/Riverfront2.JPG')}
+                                                lightbox
                                             />
                                         </figure>
                                         <figure>
-                                            <img
-                                                src="/images/travel/laos/luangprabang/Riverside3.jpg"
+                                            <Photo
+                                                src="travel/laos/luangprabang/Riverside3"
                                                 alt="Luang Prabang Riverfront 3"
                                                 className="w-full shadow-lg cursor-pointer hover:scale-105 transition-transform duration-300"
-                                                onClick={() => openLightbox('/images/travel/laos/luangprabang/Riverfront3.JPG')}
+                                                lightbox
                                             />
                                         </figure>
                                         <figure>
-                                            <img
-                                                src="/images/travel/laos/luangprabang/Riverside4.jpg"
+                                            <Photo
+                                                src="travel/laos/luangprabang/Riverside4"
                                                 alt="Luang Prabang Riverfront 4"
                                                 className="w-full shadow-lg cursor-pointer hover:scale-105 transition-transform duration-300"
-                                                onClick={() => openLightbox('/images/travel/laos/luangprabang/Riverfront4.JPG')}
+                                                lightbox
                                             />
                                         </figure>
                                     </div>
@@ -471,20 +473,20 @@ export default function Laos() {
                         On the way back, we asked our driver to stop at a buffalo ice cream stand that we had seen on the way there. This ice cream stand is part of a farm, and in hindsight we would've liked to take a tour there as well. The ice cream itself was delicious; we took the caramel and mulberry flavors and really enjoyed them both. They were an unexpected delight in the Lao countryside.
                         <div className="grid md:grid-cols-2 gap-2">
                             <figure className="md:col-span-1">
-                                <img
-                                    src="/images/travel/laos/luangprabang/KuangSi1.jpg"
+                                <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                    src="travel/laos/luangprabang/KuangSi1"
                                     alt="Kuang Si Falls"
                                     className="w-full shadow-lg my-2 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox('/images/travel/laos/luangprabang/KuangSi1.jpg')}
+                                    lightbox
                                 />
                                 <figcaption className="text-center text-sm text-gray-600">The small falls leading to the main waterfall</figcaption>
                             </figure>
                             <figure className="md:col-span-1">
-                                <img
-                                    src="/images/travel/laos/luangprabang/KuangSi2.JPG"
+                                <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                    src="travel/laos/luangprabang/KuangSi2"
                                     alt="Kuang Si Falls"
                                     className="w-full shadow-lg my-2 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox('/images/travel/laos/luangprabang/KuangSi2.JPG')}
+                                    lightbox
                                 />
                                 <figcaption className="text-center text-sm text-gray-600">Main Kuang Si Waterfall</figcaption>
                             </figure>
@@ -494,27 +496,27 @@ export default function Laos() {
                         Located 25km upstream the Mekong River from Luang Prabang, the Pak Ou caves are a collection of caves that are used as a place of worship. The caves contain a thousand (small) Buddha statues, and people still come to the cave to pray and make offerings to this day. The caves are located on a cliff overlooking the Mekong River.<br/>
                         <div className="grid md:grid-cols-3 gap-2">
                             <figure className="md:col-span-1">
-                                <img
-                                    src="/images/travel/laos/luangprabang/PakOu1.jpg"
+                                <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                    src="travel/laos/luangprabang/PakOu1"
                                     alt="Pak Ou Caves"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox('/images/travel/laos/luangprabang/PakOu1.jpg')}
+                                    lightbox
                                 />
                             </figure>
                             <figure className="md:col-span-1">
-                                <img
-                                    src="/images/travel/laos/luangprabang/PakOu2.jpg"
+                                <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                    src="travel/laos/luangprabang/PakOu2"
                                     alt="Pak Ou Caves"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox('/images/travel/laos/luangprabang/PakOu2.jpg')}
+                                    lightbox
                                 />
                             </figure>
                             <figure className="md:col-span-1">
-                                <img
-                                    src="/images/travel/laos/luangprabang/PakOu3.jpg"
+                                <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                    src="travel/laos/luangprabang/PakOu3"
                                     alt="Pak Ou Caves"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox('/images/travel/laos/luangprabang/PakOu3.jpg')}
+                                    lightbox
                                 />
                             </figure>
                         </div>
@@ -524,28 +526,28 @@ export default function Laos() {
                         <div className="grid md:grid-cols-3 gap-2">
                             <figure className="md:col-span-2">
                                 <div className="grid grid-cols-2 gap-2">
-                                    <img
-                                        src="/images/travel/laos/luangprabang/Mekong1.jpg"
+                                    <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                        src="travel/laos/luangprabang/Mekong1"
                                         alt="Mekong River"
                                         className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox('/images/travel/laos/luangprabang/Mekong1.jpg')}
+                                        lightbox
                                     />
-                                    <img
-                                        src="/images/travel/laos/luangprabang/Mekong2.jpg"
+                                    <Photo
+                                        src="travel/laos/luangprabang/Mekong2"
                                         alt="Mekong River"
                                         className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox('/images/travel/laos/luangprabang/Mekong2.jpg')}
+                                        lightbox
                                     />
                                 </div>
                                 <figcaption className="text-center text-sm text-gray-600">Mekong River views</figcaption>
                             </figure>
 
                             <figure className="md:col-span-1">
-                                <img
-                                    src="/images/travel/laos/luangprabang/HappyWater.jpg"
+                                <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                    src="travel/laos/luangprabang/HappyWater"
                                     alt="Happy Water"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox('/images/travel/laos/luangprabang/HappyWater.jpg')}
+                                    lightbox
                                 />
                                 <figcaption className="text-center text-sm text-gray-600">Local happy water</figcaption>
                             </figure>
@@ -590,7 +592,7 @@ export default function Laos() {
                                     </div>
                                 </div>
 
-                                <p className="mb-6 leading-relaxed mt-2">
+                                <div className="mb-6 leading-relaxed mt-2">
                                     This delightful little hotel is located on the Nam Khan River, a short walk away from the city center.
                                     We really liked our stay at this hotel. The reception overlooks the river, where we really could come to rest upon arriving in Luang Prabang, as well as during our breakfasts at the hotel.
                                     The rooms are comfortable and well-maintained and the staff is very friendly and helpful. They were able to book some of our excursions for us, for example, and were always happy to help with any questions we had.
@@ -601,32 +603,32 @@ export default function Laos() {
 
                                     <div className="grid md:grid-cols-3 gap-2">
                                         <figure className="md:col-span-1">
-                                            <img
-                                                src="/images/travel/laos/luangprabang/LPHotel3.jpg"
+                                            <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                                src="travel/laos/luangprabang/LPHotel3"
                                                 alt="Moonlight Champa Riverview"
                                                 className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                                onClick={() => openLightbox('/images/travel/laos/luangprabang/LPHotel3.jpg')}
+                                                lightbox
                                             />
                                         </figure>
                                         <figure className="md:col-span-1">
-                                            <img
-                                                src="/images/travel/laos/luangprabang/LPHotel2.jpg"
+                                            <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                                src="travel/laos/luangprabang/LPHotel2"
                                                 alt="Moonlight Champa Riverview"
                                                 className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                                onClick={() => openLightbox('/images/travel/laos/luangprabang/LPHotel2.jpg')}
+                                                lightbox
                                             />
                                         </figure>
                                         <figure className="md:col-span-1">
-                                            <img
-                                                src="/images/travel/laos/luangprabang/LPHotel1.jpg"
+                                            <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                                src="travel/laos/luangprabang/LPHotel1"
                                                 alt="Moonlight Champa Riverview"
                                                 className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                                onClick={() => openLightbox('/images/travel/laos/luangprabang/LPHotel1.jpg')}
+                                                lightbox
                                             />
                                         </figure>
                                     </div>
                                     <figcaption className="text-center text-sm text-gray-600">Moonlight Champa Riverview</figcaption>
-                                </p>
+                                </div>
                             </div>
                         </details>
 
@@ -691,20 +693,20 @@ export default function Laos() {
                             Find it <a href="https://maps.app.goo.gl/DLiKwcG5D8hzPT4q9" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
                             <div className="grid md:grid-cols-2 gap-2">
                                 <figure className="md:col-span-1">
-                                    <img
-                                        src="/images/travel/laos/luangprabang/Manolo1.jpg"
+                                    <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                        src="travel/laos/luangprabang/Manolo1"
                                         alt="Manolo's Mexican Eatery"
                                         className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox('/images/travel/laos/luangprabang/Manolo1.jpg')}
+                                        lightbox
                                     />
                                     <figcaption className="text-center text-sm text-gray-600">First sip from the cocktail</figcaption>
                                 </figure>
                                 <figure className="md:col-span-1">
-                                    <img
-                                        src="/images/travel/laos/luangprabang/Manolo2.jpg"
+                                    <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                        src="travel/laos/luangprabang/Manolo2"
                                         alt="Manolo's Mexican Eatery"
                                         className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox('/images/travel/laos/luangprabang/Manolo2.jpg')}
+                                        lightbox
                                     />
                                     <figcaption className="text-center text-sm text-gray-600">Stronger than expected!</figcaption>
                                 </figure>
@@ -718,19 +720,19 @@ export default function Laos() {
                             Find it <a href="https://maps.app.goo.gl/wgdNbaKhChzUGVjJ9" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
                             <div className="grid md:grid-cols-2 gap-2">
                                 <figure className="md:col-span-1">
-                                    <img
-                                        src="/images/travel/laos/luangprabang/MandaLaos1.jpg"
+                                    <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                        src="travel/laos/luangprabang/MandaLaos1"
                                         alt="Manda de Laos"
                                         className="w-full shadow-lg my-2 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox('/images/travel/laos/luangprabang/MandaLaos1.jpg')}
+                                        lightbox
                                     />
                                 </figure>
                                 <figure className="md:col-span-1">
-                                    <img
-                                        src="/images/travel/laos/luangprabang/MandaLaos2.jpg"
+                                    <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                        src="travel/laos/luangprabang/MandaLaos2"
                                         alt="Manda de Laos"
                                         className="w-full shadow-lg my-2 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox('/images/travel/laos/luangprabang/MandaLaos2.jpg')}
+                                        lightbox
                                     />
                                 </figure>
                             </div>
@@ -738,19 +740,19 @@ export default function Laos() {
                             <br/>
                             <div className="grid md:grid-cols-2 gap-2">
                                 <figure className="md:col-span-1">
-                                    <img
-                                        src="/images/travel/laos/luangprabang/MandaLaos3.jpg"
+                                    <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                        src="travel/laos/luangprabang/MandaLaos3"
                                         alt="Manda de Laos"
                                         className="w-full shadow-lg my-2 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox('/images/travel/laos/luangprabang/MandaLaos3.jpg')}
+                                        lightbox
                                     />
                                 </figure>
                                 <figure className="md:col-span-1">
-                                    <img
-                                        src="/images/travel/laos/luangprabang/MandaLaos4.jpg"
+                                    <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                        src="travel/laos/luangprabang/MandaLaos4"
                                         alt="Manda de Laos"
                                         className="w-full shadow-lg my-2 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox('/images/travel/laos/luangprabang/MandaLaos4.jpg')}
+                                        lightbox
                                     />
                                 </figure>
                             </div>
@@ -762,11 +764,11 @@ export default function Laos() {
                             <br />
                             Find it <a href="https://maps.app.goo.gl/ULLJ4P1us2te5Nnc7" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
                             <figure className="flex flex-col items-center">
-                                <img
-                                    src={"/images/travel/laos/luangprabang/Jungala.jpg"}
+                                <Photo
+                                    src="travel/laos/luangprabang/Jungala"
                                     alt="Jungala Lounge Bar"
                                     className="w-[50%] rounded-lg shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("/images/travel/laos/luangprabang/Jungala.jpg")}
+                                    lightbox
                                 />
                                 <figcaption className="text-center text-sm text-gray-600">Jungala Lounge Bar</figcaption>
                             </figure>
@@ -810,20 +812,20 @@ export default function Laos() {
                         We did our photoshoot and hung around for a little while longer, but decided to start the descent before the sun had set, as we didn't want to descend in total darkness. That being said, we did notice that good artificial lighting is installed on our way down, so you could probably stay until after sunset without any issues.
                         <div className="grid md:grid-cols-2 gap-2">
                             <figure className="md:col-span-1">
-                                <img
-                                    src="/images/travel/laos/vangvieng/NamXay1.JPG"
+                                <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                    src="travel/laos/vangvieng/NamXay1"
                                     alt="Temple 1"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox('/images/travel/laos/vangvieng/NamXay1.JPG')}
+                                    lightbox
                                 />
                                 <figcaption className="text-center text-sm text-gray-600">Nam Xay Viewpoint 1</figcaption>
                             </figure>
                             <figure className="md:col-span-1">
-                                <img
-                                    src="/images/travel/laos/vangvieng/NamXay2.jpg"
+                                <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                    src="travel/laos/vangvieng/NamXay2"
                                     alt="Temple 2"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox('/images/travel/laos/vangvieng/NamXay2.jpg')}
+                                    lightbox
                                 />
                                 <figcaption className="text-center text-sm text-gray-600">Nam Xay Viewpoint 2 (golden hour!)</figcaption>
                             </figure>
@@ -834,20 +836,20 @@ export default function Laos() {
                         Before flying to Laos, we had heard a real horror story about ziplining in Laos. A Belgian father and son had been ziplining in Laos, and they both died during this activity. When walking between the ziplines, they passed close to a hornet's nest, and both father and son were stung to death by the hornets. This made us feel somewhat nervous about the experience, but happily everything went smoothly for us.<br/><br/>
                         <div className="grid md:grid-cols-2 gap-2">
                             <figure className="md:col-span-1">
-                                <img
-                                    src="/images/travel/laos/vangvieng/Zipline1.jpg"
+                                <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                    src="travel/laos/vangvieng/Zipline1"
                                     alt="Zipline 1"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox('/images/travel/laos/vangvieng/Zipline1.jpg')}
+                                    lightbox
                                 />
                                 <figcaption className="text-center text-sm text-gray-600">Walking towards the zipline</figcaption>
                             </figure>
                             <figure className="md:col-span-1">
-                                <img
-                                    src="/images/travel/laos/vangvieng/Zipline2.jpg"
+                                <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                    src="travel/laos/vangvieng/Zipline2"
                                     alt="Zipline 2"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox('/images/travel/laos/vangvieng/Zipline2.jpg')}
+                                    lightbox
                                 />
                                 <figcaption className="text-center text-sm text-gray-600">The first zipline</figcaption>
                             </figure>
@@ -855,19 +857,19 @@ export default function Laos() {
                         After the ziplining, the tour operators drove us to the river where we would do some kayaking. The kayaking was pretty fun, but the highlight was towards the end of the trip, as we made our way back into the city. As the sun was going down, the hot air balloons and paramotors were taking off all around us, making for an unforgettable view and experience.<br/><br/>
                         <div className="grid md:grid-cols-2 gap-2">
                             <figure className="md:col-span-1">
-                                <img
-                                    src="/images/travel/laos/vangvieng/Kajak1.JPG"
+                                <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                    src="travel/laos/vangvieng/Kajak1"
                                     alt="Kayak 1"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox('/images/travel/laos/vangvieng/Kajak1.JPG')}
+                                    lightbox
                                 />
                             </figure>
                             <figure className="md:col-span-1">
-                                <img
-                                    src="/images/travel/laos/vangvieng/Kajak2.JPG"
+                                <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                    src="travel/laos/vangvieng/Kajak2"
                                     alt="Kayak 2"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox('/images/travel/laos/vangvieng/Kajak2.JPG')}
+                                    lightbox
                                 />
                             </figure>
                         </div>
@@ -877,19 +879,19 @@ export default function Laos() {
                         Overall, we enjoyed the tour, but we were somewhat annoyed by the logistical management of the tour operator, as we spent a lot of time waiting around between the different activities and getting moved from one minivan into another, which felt sketchy.
                         <div className="grid md:grid-cols-2 gap-2">
                             <figure className="md:col-span-1">
-                                <img
-                                    src="/images/travel/laos/vangvieng/Doggo1.jpg"
+                                <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                    src="travel/laos/vangvieng/Doggo1"
                                     alt="Doggo 1"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox('/images/travel/laos/vangvieng/Doggo1.jpg')}
+                                    lightbox
                                 />
                             </figure>
                             <figure className="md:col-span-1">
-                                <img
-                                    src="/images/travel/laos/vangvieng/Doggo2.jpg"
+                                <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                    src="travel/laos/vangvieng/Doggo2"
                                     alt="Doggo 2"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox('/images/travel/laos/vangvieng/Doggo2.jpg')}
+                                    lightbox
                                 />
                             </figure>
                         </div>
@@ -899,19 +901,19 @@ export default function Laos() {
                         On our final day in Vang Vieng, we took the scooter out to Blue Lagoon 2, which was a lot more enjoyable than Blue Lagoon 1. With less crowds, it was a more relaxing experience. Though not crowded, it was pleasantly busy, with most tourists there for taking a swim and relaxing rather than taking pictures.
                         <div className="grid md:grid-cols-2 gap-2">
                             <figure className="md:col-span-1">
-                                <img
-                                    src="/images/travel/laos/vangvieng/BlueLagoon22.JPG"
+                                <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                    src="travel/laos/vangvieng/BlueLagoon22"
                                     alt="Blue Lagoon 2"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox('/images/travel/laos/vangvieng/BlueLagoon2.JPG')}
+                                    lightbox={{ src: "travel/laos/vangvieng/BlueLagoon2" }}
                                 />
                             </figure>
                             <figure className="md:col-span-1">
-                                <img
-                                    src="/images/travel/laos/vangvieng/BlueLagoon2.JPG"
+                                <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                    src="travel/laos/vangvieng/BlueLagoon2"
                                     alt="Blue Lagoon 2"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox('/images/travel/laos/vangvieng/BlueLagoon22.JPG')}
+                                    lightbox={{ src: "travel/laos/vangvieng/BlueLagoon22" }}
                                 />
                             </figure>
                         </div>
@@ -958,7 +960,7 @@ export default function Laos() {
                                     </div>
                                 </div>
 
-                                <p className="mb-6 leading-relaxed mt-2">
+                                <div className="mb-6 leading-relaxed mt-2">
                                     Our stay at this hotel was one of our weirdest during our trip throughout SEA. We had booked this hotel on Booking as we were enchanted by the views on the mountains from the room's bedroom and bathroom. In all fairness, the hotel does deliver on this promise, as the views from the room are stunning.<br/>
                                     Upon arrival, we wanted to take a bath in the bathroom to enjoy the view, but the water did not get hot. We called the reception and they sent someone to fix it, but after many attempts and an hour of lost time, they decided to switch our room. The new room's bath did have some hot water, but it ran out pretty quickly. It took us a lot of time to get enough hot water out for a comfortable bath, at which point our frustration had built up quite a bit. Sometime after nightfall, I made my way to the reception to ask for an additional towel. I entered the reception building which was across a lawn from the room, but I did not find the receptionist. Instead, there was a man lying on some rags on the floor of the reception. Not knowing whether this man was a homeless person, I got very uncomfortable and left the reception without asking for a towel. This entire interaction made us feel very uneasy. This feeling was compounded by the fact that two of the room's walls are made of glass. Normally, this would be a great feature of the room given its location amidst the mountains, but in this case, it made us feel very exposed and vulnerable. The next day, upon asking the receptionist about this interaction, we were informed that this man is the hotel's nighttime guard.<br/>
                                     Some other experiences with the hotel's staff showed us that they were well-meaning, but were not trained to work in the service industry. For example, there are some nice, expensive Italian coffee machines at the breakfast area. Upon asking for a coffee, the staff simply told us to use the water boiler and coffee powder in the room. The breakfast itself was quite nice and varied, though.<br/>
@@ -968,16 +970,16 @@ export default function Laos() {
                                     Find it <a href="https://maps.app.goo.gl/1Y8YqDRqkySURCtM9" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
 
                                     <figure className="flex flex-col items-center">
-                                        <img
-                                            src={"/images/travel/laos/vangvieng/VVHotel.JPG"}
+                                        <Photo
+                                            src="travel/laos/vangvieng/VVHotel"
                                             alt="Vang Vieng Hotel"
                                             className="w-[75%] rounded-lg shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                            onClick={() => openLightbox("/images/travel/laos/vangvieng/VVHotel.JPG")}
+                                            lightbox
                                         />
                                         <figcaption className="text-center text-sm text-gray-600">The bathroom view</figcaption>
                                     </figure>
                                     <br/>
-                                </p>
+                                </div>
                             </div>
                         </details>
 
@@ -993,11 +995,11 @@ export default function Laos() {
                             Find it <a href="https://maps.app.goo.gl/L9sX1FSprUf84Svu7" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
 
                             <figure className="flex flex-col items-center">
-                                <img
-                                    src={"/images/travel/laos/vangvieng/BaanLao.jpg"}
+                                <Photo
+                                    src="travel/laos/vangvieng/BaanLao"
                                     alt="BaanLao café"
                                     className="w-[50%] rounded-lg shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("/images/travel/laos/vangvieng/BaanLao.jpg")}
+                                    lightbox
                                 />
                                 <figcaption className="text-center text-sm text-gray-600">BaanLao Café</figcaption>
                             </figure>
@@ -1015,11 +1017,11 @@ export default function Laos() {
                             Find it <a href="https://maps.app.goo.gl/vBqiryqa39dYH3gk7" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
 
                             <figure className="flex flex-col items-center">
-                                <img
-                                    src={"/images/travel/laos/vangvieng/StreetMarket.jpg"}
+                                <Photo
+                                    src="travel/laos/vangvieng/StreetMarket"
                                     alt="Street market"
                                     className="w-[50%] rounded-lg shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("/images/travel/laos/vangvieng/StreetMarket.jpg")}
+                                    lightbox
                                 />
                                 <figcaption className="text-center text-sm text-gray-600">Vang Vieng Food Court</figcaption>
                             </figure>
@@ -1032,20 +1034,20 @@ export default function Laos() {
 
                             <div className="grid md:grid-cols-2 gap-2">
                                 <figure className="md:col-span-1">
-                                    <img
-                                        src="/images/travel/laos/vangvieng/MamaVeryBig.jpg"
+                                    <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                        src="travel/laos/vangvieng/MamaVeryBig"
                                         alt="Mama Very Big"
                                         className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox('/images/travel/laos/vangvieng/MamaVeryBig.jpg')}
+                                        lightbox
                                     />
                                     <figcaption className="text-center text-sm text-gray-600">Mama Very Big</figcaption><br/>
                                 </figure>
                                 <figure className="md:col-span-1">
-                                    <img
-                                        src="/images/travel/laos/vangvieng/MamaAtTheLake.JPG"
+                                    <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                        src="travel/laos/vangvieng/MamaAtTheLake"
                                         alt="Mama at the Lake"
                                         className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox('/images/travel/laos/vangvieng/MamaAtTheLake.JPG')}
+                                        lightbox
                                     />
                                     <figcaption className="text-center text-sm text-gray-600">Enjoying the sandwich at Blue Lagoon 2</figcaption><br/>
                                 </figure>
@@ -1064,27 +1066,27 @@ export default function Laos() {
 
                             <div className="grid md:grid-cols-3 gap-2">
                                         <figure className="md:col-span-1">
-                                            <img
-                                                src="/images/travel/laos/vangvieng/Elephant1.jpg"
+                                            <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                                src="travel/laos/vangvieng/Elephant1"
                                                 alt="Elephant Crossing Rooftop"
                                                 className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                                onClick={() => openLightbox('/images/travel/laos/vangvieng/Elephant1.jpg')}
+                                                lightbox
                                             />
                                         </figure>
                                         <figure className="md:col-span-1">
-                                            <img
-                                                src="/images/travel/laos/vangvieng/Elephant2.jpg"
+                                            <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                                src="travel/laos/vangvieng/Elephant2"
                                                 alt="Elephant Crossing Rooftop"
                                                 className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                                onClick={() => openLightbox('/images/travel/laos/vangvieng/Elephant2.jpg')}
+                                                lightbox
                                             />
                                         </figure>
                                         <figure className="md:col-span-1">
-                                            <img
-                                                src="/images/travel/laos/vangvieng/Elephant3.JPG"
+                                            <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                                src="travel/laos/vangvieng/Elephant3"
                                                 alt="Elephant Crossing Rooftop"
                                                 className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                                onClick={() => openLightbox('/images/travel/laos/vangvieng/Elephant3.JPG')}
+                                                lightbox
                                             />
                                         </figure>
                                     </div>
@@ -1112,8 +1114,10 @@ export default function Laos() {
 
                     {/* Sidebar with TOC and font size selector */}
                     <aside className="hidden md:block md:col-span-1">
+                        {/* One sticky block: the text-size picker always sits right under the contents, however long they get. */}
+                        <div className="sticky top-8">
                         
-                        <nav aria-label="Table of contents" className="sticky top-8 self-start bg-white/90 dark:bg-gray-900/80 text-right p-4 hover:scale-105 transition-transform duration-300 overflow-auto">
+                        <nav aria-label="Table of contents" className="bg-white/90 dark:bg-gray-900/80 text-right p-4 hover:scale-105 transition-transform duration-300 overflow-auto">
                             <h3 className="text-lg font-semibold mb-3">Contents</h3>
                             <ul className="space-y-2 text-sm text-gray-700">
                                 <li>
@@ -1152,7 +1156,7 @@ export default function Laos() {
                             </ul>
                         </nav>
 
-                        <div className="sticky top-[435px] self-start flex items-center justify-end mb-4 hover:scale-105 transition-transform duration-300">
+                        <div className="flex items-center justify-end mb-4 hover:scale-105 transition-transform duration-300">
                             <label htmlFor="font-size-select" className="mr-2 text-sm text-gray-600">Text size</label>
                             <select
                                 id="font-size-select"
@@ -1166,25 +1170,13 @@ export default function Laos() {
                                 <option value="text-2xl">Huge</option>
                             </select>
                         </div>
-
+                        </div>
                     </aside>
 
                 </div>
 
             </div>
 
-            {lightboxSrc && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-75" role="dialog" aria-modal="true">
-                    <button
-                        onClick={() => setLightboxSrc(null)}
-                        className="absolute top-6 right-6 text-white text-3xl font-bold"
-                        aria-label="Close"
-                    >
-                        &times;
-                    </button>
-                    <img src={lightboxSrc} alt="Image enlarged" className="max-w-[90%] max-h-[90%] rounded-lg shadow-2xl" />
-                </div>
-            )}
 
         </div>
     )

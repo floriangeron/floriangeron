@@ -7,13 +7,22 @@ import {
   Link,
   useLocation,
 } from "@remix-run/react";
-import type { LinksFunction } from "@remix-run/node";
+import type { LinksFunction, LoaderFunctionArgs } from "@remix-run/node";
 import { FaArrowRight, FaArrowLeft, FaHome } from 'react-icons/fa';
 
 import { useState } from "react";
 import "./tailwind.css";
+import { LightboxProvider } from "~/components/Lightbox";
 
 import { Analytics } from '@vercel/analytics/remix';
+
+// The site's own address (e.g. https://example.com), so pages can give
+// WhatsApp/LinkedIn the full URL of their preview image. It never changes
+// while browsing, so it is loaded once.
+export const loader = ({ request }: LoaderFunctionArgs) => ({
+  origin: new URL(request.url).origin,
+});
+export const shouldRevalidate = () => false;
 
 export const links: LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -96,7 +105,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             isSidebarOpen ? "ml-64" : "ml-0"
           }`}
         >
-          {children}
+          <LightboxProvider>{children}</LightboxProvider>
         </div>
 
         {/* Home Button */}
@@ -125,10 +134,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
   );
 }
 
+// Remix already wraps every page in the exported Layout above, so App must
+// not add it again (that rendered the whole document twice).
 export default function App() {
-  return (
-    <Layout>
-      <Outlet />
-    </Layout>
-  );
+  return <Outlet />;
 }

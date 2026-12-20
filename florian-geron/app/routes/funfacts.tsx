@@ -1,13 +1,13 @@
 import type { MetaFunction } from "@remix-run/node";
+import { ogImage, pageMeta } from "~/lib/meta";
 import { useState, useEffect } from "react";
 
-export const meta: MetaFunction = () => {
-  return [
-    { title: "Florian Géron" },
-    { name: "My personal website", content: "Fun Facts" },
-    { description: "A random collection of fun facts." },
-  ];
-};
+export const meta: MetaFunction = (args) =>
+  pageMeta(args, {
+    title: "Florian Géron",
+    description: "A random collection of fun facts.",
+    image: ogImage("/_DSC2733.jpg"),
+  });
 
 const funfacts = [
     // 0

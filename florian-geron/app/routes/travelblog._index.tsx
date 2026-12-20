@@ -1,15 +1,15 @@
 import { Link } from "@remix-run/react";
 import { useEffect, useState } from "react";
 import type { MetaFunction } from "@remix-run/node";
+import { ogImage, pageMeta } from "~/lib/meta";
 import { trips } from "~/data/trips";
 
-export const meta: MetaFunction = () => {
-  return [
-    { title: "Florian Géron" },
-    { name: "My personal website", content: "My Travel Journal" },
-    { description: "Collection of travel blogs." },
-  ];
-};
+export const meta: MetaFunction = (args) =>
+  pageMeta(args, {
+    title: "Florian Géron",
+    description: "Collection of travel blogs.",
+    image: ogImage("travel/thailand/Thailand"),
+  });
 
 export default function TravelBlog() {
     const blogPosts = trips;

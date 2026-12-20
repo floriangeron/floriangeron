@@ -1,66 +1,67 @@
 import type { MetaFunction } from "@remix-run/node";
+import { ogImage, pageMeta } from "~/lib/meta";
 import { useState, useEffect } from "react";
+import Photo from "~/components/Photo";
 
-export const meta: MetaFunction = () => {
-  return [
-    { title: "Florian Géron" },
-    { name: "My personal website", content: "Pyramids" },
-    { description: "Me and my friends making pyramids in different places." },
-  ];
-};
+export const meta: MetaFunction = (args) =>
+  pageMeta(args, {
+    title: "Florian Géron",
+    description: "Me and my friends making pyramids in different places.",
+    image: ogImage("pyramids/2025 Pai"),
+  });
 
 const images = [
   {
     title: "Nice, Sept 2016",
-    image: "/images/pyramids/2016 Nice.JPG",
+    image: "pyramids/2016 Nice",
   },
   {
     title: "Madrid, Feb 2017",
-    image: "/images/pyramids/2017 Madrid.JPG",
+    image: "pyramids/2017 Madrid",
   },
   {
     title: "Porto, Sept 2017",
-    image: "/images/pyramids/2017 Porto.JPG",
+    image: "pyramids/2017 Porto",
   },
   {
     title: "Barcelona, Feb 2018",
-    image: "/images/pyramids/2018 Barcelona.JPG",
+    image: "pyramids/2018 Barcelona",
   },
   {
     title: "Sweden, Jul 2018",
-    image: "/images/pyramids/2018 Zweden.JPG",
+    image: "pyramids/2018 Zweden",
   },
   {
     title: "Valencia, Feb 2019",
-    image: "/images/pyramids/2019 Valencia.JPG",
+    image: "pyramids/2019 Valencia",
   },
   {
     title: "Montpellier, Sept 2020",
-    image: "/images/pyramids/2020 Montpellier.jpg",
+    image: "pyramids/2020 Montpellier",
   },
   {
     title: "Berlin, May 2023",
-    image: "/images/pyramids/2023 Berlijn.jpg",
+    image: "pyramids/2023 Berlijn",
   },
   {
     title: "Albania, Sept 2023",
-    image: "/images/pyramids/2023 Albanie.jpg",
+    image: "pyramids/2023 Albanie",
   },
   {
     title: "Malta, May 2024",
-    image: "/images/pyramids/2024 Malta.JPG",
+    image: "pyramids/2024 Malta",
   },
   {
     title: "France, Sept 2024",
-    image: "/images/pyramids/2024 France.JPG",
+    image: "pyramids/2024 France",
   },
   {
     title: "Thailand (Pai), Nov 2025",
-    image: "/images/pyramids/2025 Pai.jpg",
+    image: "pyramids/2025 Pai",
   },
   {
     title: "Thailand (Maya Bay), Nov 2025",
-    image: "/images/pyramids/2025 Maya.JPG",
+    image: "pyramids/2025 Maya",
   },
 ];
 
@@ -128,9 +129,13 @@ export default function Pyramids() {
                 display: "inline-block",
               }}
             >
-              <img
+              <Photo
                 src={image.image}
-                alt={`Pyramid ${index + 1}`}
+                alt={`Pyramid in ${image.title}`}
+                // The frame sizes itself to the photo, so let the photo keep its
+                // natural size within maxWidth/maxHeight below.
+                width={undefined}
+                height={undefined}
                 className="block object-contain"
                 style={{
                   maxWidth: "100%",
