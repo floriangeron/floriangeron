@@ -3,6 +3,7 @@ import React from "react";
 import { Link } from "@remix-run/react";
 import { MapIcon, MapPinIcon, GlobeAltIcon, CurrencyDollarIcon, ClockIcon, CalendarIcon } from "@heroicons/react/24/outline";
 import AnimatedWave from "~/components/AnimatedWave";
+import Photo, { photoUrl } from "~/components/Photo";
 import { StarScale } from '../components/ui/StarRating';
 import CollapsibleReview from '../components/ui/CollapsibleReview';
 import { StarLine } from '../components/ui/StarLine';
@@ -25,15 +26,20 @@ export const meta: MetaFunction = () => {
 };
 
 export default function SouthernVietnam() {
-    const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
+    // Lightbox: holds the photo key and its description while open
+    const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(null);
     // configurable font size class for paragraph content (Tailwind)
-    const [fontSizeClass, setFontSizeClass] = useState<string>(() => {
+    // Start with the default so the server and browser render the same HTML,
+    // then apply the saved size after hydration.
+    const [fontSizeClass, setFontSizeClass] = useState<string>('text-base');
+    useEffect(() => {
         try {
-            return localStorage.getItem('travelblog-font-size') || 'text-base';
+            const saved = localStorage.getItem('travelblog-font-size');
+            if (saved) setFontSizeClass(saved);
         } catch (e) {
-            return 'text-base';
+            // ignore
         }
-    });
+    }, []);
 
     useEffect(() => {
         try {
@@ -43,7 +49,7 @@ export default function SouthernVietnam() {
         }
     }, [fontSizeClass]);
     
-    const routeImg = "/images/travel/vietnam/VietnamRoute.png";
+    const routeImg = "travel/vietnam/VietnamRoute";
     const imgCaption = [
         "Our guide holding a bee hive",
         "Our guide handling a python",
@@ -58,8 +64,8 @@ export default function SouthernVietnam() {
         "Vinh Trang Tall Buddha",
     ]; 
 
-    function openLightbox(src: string) {
-        setLightboxSrc(src);
+    function openLightbox(src: string, alt: string) {
+        setLightbox({ src, alt });
     }
 
     function handleTocClick(e: React.MouseEvent<HTMLAnchorElement>, id: string) {
@@ -124,8 +130,8 @@ export default function SouthernVietnam() {
             `}</style>
             {/* Title Card */}
             <div className="relative h-[350px] sm:h-[450px] md:h-[700px] w-full overflow-hidden">
-                <img
-                    src="/images/travel/vietnam/hochiminh.JPG"
+                <Photo priority sizes="100vw"
+                    src="travel/vietnam/hochiminh"
                     alt="Southern Vietnam"
                     className="w-full h-full object-cover"
                 />
@@ -191,11 +197,11 @@ export default function SouthernVietnam() {
                             <br />
 
                             <figure>
-                                <img
+                                <Photo
                                     src={routeImg}
                                     alt="Route we travelled"
                                     className="w-full rounded-lg shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox(routeImg)}
+                                    onClick={() => openLightbox(routeImg, "Route we travelled")}
                                 />
                                 <figcaption className="text-center text-sm text-gray-600">Route we travelled — Ho Chi Minh City to the Mekong Delta</figcaption>
                             </figure>
@@ -246,20 +252,20 @@ export default function SouthernVietnam() {
 
                             <div className="grid md:grid-cols-2 gap-2">
                                 <figure className="md:col-span-1">
-                                    <img
-                                        src="/images/travel/vietnam/CafeApartment.jpg"
+                                    <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                        src="travel/vietnam/CafeApartment"
                                         alt="The Cafe Apartment on Nguyen Hue Street"
                                         className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox('/images/travel/vietnam/CafeApartment.jpg')}
+                                        onClick={() => openLightbox("travel/vietnam/CafeApartment", "The Cafe Apartment on Nguyen Hue Street")}
                                     />
                                     <figcaption className="text-center text-sm text-gray-600">The Cafe Apartment on Nguyen Hue Street</figcaption>
                                 </figure>
                                 <figure className="md:col-span-1">
-                                    <img
-                                        src="/images/travel/vietnam/BuiVien.jpg"
+                                    <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                        src="travel/vietnam/BuiVien"
                                         alt="Bui Vien Walking Street at night"
                                         className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox('/images/travel/vietnam/BuiVien.jpg')}
+                                        onClick={() => openLightbox("travel/vietnam/BuiVien", "Bui Vien Walking Street at night")}
                                     />
                                     <figcaption className="text-center text-sm text-gray-600">Bui Vien Walking Street at night</figcaption>
                                 </figure>
@@ -293,20 +299,20 @@ export default function SouthernVietnam() {
 
                             <div className="grid md:grid-cols-2 gap-2">
                                 <figure className="md:col-span-1">
-                                    <img
-                                        src="/images/travel/vietnam/BenNghe.jpg"
+                                    <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                        src="travel/vietnam/BenNghe"
                                         alt="The Ben Nghe Street Food Market"
                                         className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox('/images/travel/vietnam/BenNghe.jpg')}
+                                        onClick={() => openLightbox("travel/vietnam/BenNghe", "The Ben Nghe Street Food Market")}
                                     />
                                     <figcaption className="text-center text-sm text-gray-600">The Ben Nghe Street Food Market</figcaption>
                                 </figure>
                                 <figure className="md:col-span-1">
-                                    <img
-                                        src="/images/travel/vietnam/NotreDame.jpg"
+                                    <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                        src="travel/vietnam/NotreDame"
                                         alt="Notre Dame Cathedral at night"
                                         className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox('/images/travel/vietnam/NotreDame.jpg')}
+                                        onClick={() => openLightbox("travel/vietnam/NotreDame", "Notre Dame Cathedral at night")}
                                     />
                                     <figcaption className="text-center text-sm text-gray-600">Notre Dame Cathedral at night</figcaption>
                                 </figure>
@@ -334,20 +340,20 @@ export default function SouthernVietnam() {
 
                             <div className="grid md:grid-cols-2 gap-2">
                                 <figure className="md:col-span-1">
-                                    <img
-                                        src="/images/travel/vietnam/CuChi.jpg"
+                                    <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                        src="travel/vietnam/CuChi"
                                         alt="The Cu Chi Tunnels"
                                         className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox('/images/travel/vietnam/CuChi.jpg')}
+                                        onClick={() => openLightbox("travel/vietnam/CuChi", "The Cu Chi Tunnels")}
                                     />
                                     <figcaption className="text-center text-sm text-gray-600">A tank greeting you as you enter the Cu Chi site</figcaption>
                                 </figure>
                                 <figure className="md:col-span-1">
-                                    <img
-                                        src="/images/travel/vietnam/Pizza.jpg"
+                                    <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                        src="travel/vietnam/Pizza"
                                         alt="Pizza 4P's"
                                         className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox('/images/travel/vietnam/Pizza.jpg')}
+                                        onClick={() => openLightbox("travel/vietnam/Pizza", "Pizza 4P's")}
                                     />
                                     <figcaption className="text-center text-sm text-gray-600">Pizza 4P's Half and Half Pizza</figcaption>
                                 </figure>
@@ -373,20 +379,20 @@ export default function SouthernVietnam() {
 
                             <div className="grid md:grid-cols-2 gap-2">
                                 <figure className="md:col-span-1">
-                                    <img
-                                        src="/images/travel/vietnam/Propaganda.jpg"
+                                    <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                        src="travel/vietnam/Propaganda"
                                         alt="The Propaganda Restaurant"
                                         className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox('/images/travel/vietnam/Propaganda.jpg')}
+                                        onClick={() => openLightbox("travel/vietnam/Propaganda", "The Propaganda Restaurant")}
                                     />
                                     <figcaption className="text-center text-sm text-gray-600">The Propaganda Restaurant</figcaption>
                                 </figure>
                                 <figure className="md:col-span-1">
-                                    <img
-                                        src="/images/travel/vietnam/MaryJane.JPG"
+                                    <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                        src="travel/vietnam/MaryJane"
                                         alt="Mary Jane's Rooftop Bar"
                                         className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox('/images/travel/vietnam/MaryJane.JPG')}
+                                        onClick={() => openLightbox("travel/vietnam/MaryJane", "Mary Jane's Rooftop Bar")}
                                     />
                                     <figcaption className="text-center text-sm text-gray-600">Mary Jane's Rooftop Bar</figcaption>
                                 </figure>
@@ -415,19 +421,19 @@ export default function SouthernVietnam() {
                             
                             <div className="grid md:grid-cols-2 gap-2">
                                 <figure className="md:col-span-1">
-                                    <img
-                                        src="/images/travel/vietnam/TAK1.JPG"
+                                    <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                        src="travel/vietnam/TAK1"
                                         alt="TAK Speakeasy"
                                         className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox('/images/travel/vietnam/TAK1.jpg')}
+                                        onClick={() => openLightbox("travel/vietnam/TAK1", "TAK Speakeasy")}
                                     />
                                 </figure>
                                 <figure className="md:col-span-1">
-                                    <img
-                                        src="/images/travel/vietnam/TAK2.jpg"
+                                    <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                        src="travel/vietnam/TAK2"
                                         alt="TAK Speakeasy"
                                         className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox('/images/travel/vietnam/TAK2.jpg')}
+                                        onClick={() => openLightbox("travel/vietnam/TAK2", "TAK Speakeasy")}
                                     />
                                 </figure>
                                 
@@ -448,20 +454,20 @@ export default function SouthernVietnam() {
                             
                             <div className="grid md:grid-cols-2 gap-2">
                                 <figure className="md:col-span-1">
-                                    <img
-                                        src="/images/travel/vietnam/PhatGiao.jpg"
+                                    <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                        src="travel/vietnam/PhatGiao"
                                         alt="The Phat Giao Temple"
                                         className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox('/images/travel/vietnam/PhatGiao.jpg')}
+                                        onClick={() => openLightbox("travel/vietnam/PhatGiao", "The Phat Giao Temple")}
                                     />
                                     <figcaption className="text-center text-sm text-gray-600">The Phat Giao Temple</figcaption>
                                 </figure>
                                 <figure className="md:col-span-1">
-                                    <img
-                                        src="/images/travel/vietnam/Muniransay.jpg"
+                                    <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                        src="travel/vietnam/Muniransay"
                                         alt="The Muniransay Khmer Buddhist Temple"
                                         className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox('/images/travel/vietnam/Muniransay.jpg')}
+                                        onClick={() => openLightbox("travel/vietnam/Muniransay", "The Muniransay Khmer Buddhist Temple")}
                                     />
                                     <figcaption className="text-center text-sm text-gray-600">The Muniransay Khmer Buddhist Temple</figcaption>
                                 </figure>
@@ -485,20 +491,20 @@ export default function SouthernVietnam() {
 
                             <div className="grid md:grid-cols-2 gap-2">
                                 <figure className="md:col-span-1">
-                                    <img
-                                        src="/images/travel/vietnam/Escale.jpg"
+                                    <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                        src="travel/vietnam/Escale"
                                         alt="The Escale Restaurant"
                                         className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox('/images/travel/vietnam/Escale.jpg')}
+                                        onClick={() => openLightbox("travel/vietnam/Escale", "The Escale Restaurant")}
                                     />
                                     <figcaption className="text-center text-sm text-gray-600">The view from L'Escale Restaurant</figcaption>
                                 </figure>
                                 <figure className="md:col-span-1">
-                                    <img
-                                        src="/images/travel/vietnam/Hotpot.jpg"
+                                    <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                        src="travel/vietnam/Hotpot"
                                         alt="The Hotpot Dinner"
                                         className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox('/images/travel/vietnam/Hotpot.JPG')}
+                                        onClick={() => openLightbox("travel/vietnam/Hotpot", "The Hotpot Dinner")}
                                     />
                                     <figcaption className="text-center text-sm text-gray-600">The Hot Pot Dinner at Com O 68 Can Tho</figcaption>
                                 </figure>
@@ -516,20 +522,20 @@ export default function SouthernVietnam() {
                             
                             <div className="grid md:grid-cols-2 gap-2">
                                 <figure className="md:col-span-1">
-                                    <img
-                                        src="/images/travel/vietnam/CaiRang.jpg"
+                                    <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                        src="travel/vietnam/CaiRang"
                                         alt="The Cai Rang Floating Market"
                                         className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox('/images/travel/vietnam/CaiRang.jpg')}
+                                        onClick={() => openLightbox("travel/vietnam/CaiRang", "The Cai Rang Floating Market")}
                                     />
                                     <figcaption className="text-center text-sm text-gray-600">Vendors at Cai Rang displaying their produce</figcaption>
                                 </figure>
                                 <figure className="md:col-span-1">
-                                    <img
-                                        src="/images/travel/vietnam/CaiRangCoffee.jpg"
+                                    <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                        src="travel/vietnam/CaiRangCoffee"
                                         alt="The Coffee at Cai Rang"
                                         className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox('/images/travel/vietnam/CaiRangCoffee.jpg')}
+                                        onClick={() => openLightbox("travel/vietnam/CaiRangCoffee", "The Coffee at Cai Rang")}
                                     />
                                     <figcaption className="text-center text-sm text-gray-600">Getting some coffee at Cai Rang</figcaption>
                                 </figure>
@@ -541,20 +547,20 @@ export default function SouthernVietnam() {
 
                             <div className="grid md:grid-cols-2 gap-2">
                                 <figure className="md:col-span-1">
-                                    <img
-                                        src="/images/travel/vietnam/CaiRangNoodles.jpg"
+                                    <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                        src="travel/vietnam/CaiRangNoodles"
                                         alt="Cai Rang Noodles"
                                         className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox('/images/travel/vietnam/CaiRangNoodles.jpg')}
+                                        onClick={() => openLightbox("travel/vietnam/CaiRangNoodles", "Cai Rang Noodles")}
                                     />
                                     <figcaption className="text-center text-sm text-gray-600">Rice noodles at Cai Rang</figcaption>
                                 </figure>
                                 <figure className="md:col-span-1">
-                                    <img
-                                        src="/images/travel/vietnam/CaiRangFarm.jpg"
+                                    <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                        src="travel/vietnam/CaiRangFarm"
                                         alt="The Cai Rang Farm"
                                         className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox('/images/travel/vietnam/CaiRangFarm.jpg')}
+                                        onClick={() => openLightbox("travel/vietnam/CaiRangFarm", "The Cai Rang Farm")}
                                     />
                                     <figcaption className="text-center text-sm text-gray-600">The floating farm at Cai Rang</figcaption>
                                 </figure>
@@ -580,11 +586,11 @@ export default function SouthernVietnam() {
                                         <div className="p-1">
                                         <Card>
                                             <CardContent className="flex items-center justify-center p-0">
-                                            <img 
-                                                src={`/images/travel/vietnam/mytho/MyTho${index+1}.jpg`} 
-                                                alt={`My Tho ${index+1}`} 
+                                            <Photo sizes="(min-width: 1024px) 40vw, 90vw" 
+                                                src={`travel/vietnam/mytho/MyTho${index+1}`} 
+                                                alt={imgCaption[index]} 
                                                 className="w-full h-auto max-h-[24rem] sm:max-h-[28rem] md:max-h-[32rem] object-contain rounded-lg cursor-pointer" 
-                                                onClick={() => openLightbox(`/images/travel/vietnam/mytho/MyTho${index+1}.jpg`)}/>
+                                                onClick={() => openLightbox(`travel/vietnam/mytho/MyTho${index+1}`, imgCaption[index])}/>
                                             </CardContent>
                                         </Card>
                                         <figcaption className="text-center text-sm text-gray-600">{imgCaption[index]}</figcaption>
@@ -628,20 +634,20 @@ export default function SouthernVietnam() {
 
                             <div className="grid md:grid-cols-2 gap-2">
                                 <figure className="md:col-span-1">
-                                    <img
-                                        src="/images/travel/vietnam/BookSt.jpg"
+                                    <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                        src="travel/vietnam/BookSt"
                                         alt="Ho Chi Minh Book Street"
                                         className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox('/images/travel/vietnam/BookSt.jpg')}
+                                        onClick={() => openLightbox("travel/vietnam/BookSt", "Ho Chi Minh Book Street")}
                                     />
                                     <figcaption className="text-center text-sm text-gray-600">Ho Chi Minh Book Street</figcaption>
                                 </figure>
                                 <figure className="md:col-span-1">
-                                    <img
-                                        src="/images/travel/vietnam/CafeApt.jpg"
+                                    <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                        src="travel/vietnam/CafeApt"
                                         alt="Good Day Cafe in the Cafe Apartment"
                                         className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox('/images/travel/vietnam/CafeApt.jpg')}
+                                        onClick={() => openLightbox("travel/vietnam/CafeApt", "Good Day Cafe in the Cafe Apartment")}
                                     />
                                     <figcaption className="text-center text-sm text-gray-600">Good Day Cafe in the Cafe Apartment</figcaption>
                                 </figure>
@@ -846,20 +852,20 @@ export default function SouthernVietnam() {
                             
                                 <div className="grid md:grid-cols-2 gap-2">
                                     <figure className="md:col-span-1">
-                                        <img
-                                            src="/images/travel/vietnam/Pizza2.jpg"
+                                        <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                            src="travel/vietnam/Pizza2"
                                             alt="Pizza 4P's"
                                             className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                            onClick={() => openLightbox('/images/travel/vietnam/Pizza2.jpg')}
+                                            onClick={() => openLightbox("travel/vietnam/Pizza2", "Pizza 4P's")}
                                         />
                                         <figcaption className="text-center text-sm text-gray-600">Our Starter - Mango wrapped in Italian prosciutto</figcaption>
                                     </figure>
                                     <figure className="md:col-span-1">
-                                        <img
-                                            src="/images/travel/vietnam/Pizza.jpg"
+                                        <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                            src="travel/vietnam/Pizza"
                                             alt="Pizza 4P's"
                                             className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                            onClick={() => openLightbox('/images/travel/vietnam/Pizza.jpg')}
+                                            onClick={() => openLightbox("travel/vietnam/Pizza", "Pizza 4P's")}
                                         />
                                         <figcaption className="text-center text-sm text-gray-600">Pizza 4P's Half and Half Pizza - Tom Yum x Scallops</figcaption>
                                     </figure>
@@ -875,11 +881,11 @@ export default function SouthernVietnam() {
                                 Find it <a href="https://maps.app.goo.gl/VPZwEKFDvqWb3KsR6" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
                             
                                 <figure className="md:col-span-1 w-[50%] mx-auto">
-                                    <img
-                                        src="/images/travel/vietnam/Propaganda.jpg"
+                                    <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                        src="travel/vietnam/Propaganda"
                                         alt="Propaganda Restaurant"
                                         className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox('/images/travel/vietnam/Propaganda.jpg')}
+                                        onClick={() => openLightbox("travel/vietnam/Propaganda", "Propaganda Restaurant")}
                                     />
                                 </figure>
                                 <figcaption className="text-center text-sm text-gray-600">Propaganda Restaurant</figcaption>
@@ -905,19 +911,19 @@ export default function SouthernVietnam() {
                             
                                 <div className="grid md:grid-cols-2 gap-2">
                                     <figure className="md:col-span-1">
-                                        <img
-                                            src="/images/travel/vietnam/ManMoi1.JPG"
+                                        <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                            src="travel/vietnam/ManMoi1"
                                             alt="Mặn Mòi, Tao Đàn"
                                             className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                            onClick={() => openLightbox('/images/travel/vietnam/ManMoi1.JPG')}
+                                            onClick={() => openLightbox("travel/vietnam/ManMoi1", "Mặn Mòi, Tao Đàn")}
                                         />       
                                     </figure>
                                     <figure className="md:col-span-1">
-                                        <img
-                                            src="/images/travel/vietnam/ManMoi2.jpg"
+                                        <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                            src="travel/vietnam/ManMoi2"
                                             alt="Mặn Mòi, Tao Đàn"
                                             className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                            onClick={() => openLightbox('/images/travel/vietnam/ManMoi2.jpg')}
+                                            onClick={() => openLightbox("travel/vietnam/ManMoi2", "Mặn Mòi, Tao Đàn")}
                                         />
                                     </figure>
                                 </div>
@@ -976,19 +982,19 @@ export default function SouthernVietnam() {
                             
                                 <div className="grid md:grid-cols-2 gap-2">
                                     <figure className="md:col-span-1">
-                                        <img
-                                            src="/images/travel/vietnam/CafeApt.jpg"
+                                        <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                            src="travel/vietnam/CafeApt"
                                             alt="Good Day Cafe in the Cafe Apartment"
                                             className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                            onClick={() => openLightbox('/images/travel/vietnam/CafeApt.jpg')}
+                                            onClick={() => openLightbox("travel/vietnam/CafeApt", "Good Day Cafe in the Cafe Apartment")}
                                         />       
                                     </figure>
                                     <figure className="md:col-span-1">
-                                        <img
-                                            src="/images/travel/vietnam/CafeApt2.JPG"
+                                        <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                            src="travel/vietnam/CafeApt2"
                                             alt="Good Day Cafe in the Cafe Apartment"
                                             className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                            onClick={() => openLightbox('/images/travel/vietnam/CafeApt2.JPG')}
+                                            onClick={() => openLightbox("travel/vietnam/CafeApt2", "Good Day Cafe in the Cafe Apartment")}
                                         />
                                     </figure>
                                 </div>
@@ -1015,19 +1021,19 @@ export default function SouthernVietnam() {
                             
                                 <div className="grid md:grid-cols-2 gap-2">
                                     <figure className="md:col-span-1">
-                                        <img
-                                            src="/images/travel/vietnam/hochiminh.JPG"
+                                        <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                            src="travel/vietnam/hochiminh"
                                             alt="The View Rooftop Bar"
                                             className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                            onClick={() => openLightbox('/images/travel/vietnam/hochiminh.JPG')}
+                                            onClick={() => openLightbox("travel/vietnam/hochiminh", "The View Rooftop Bar")}
                                         />       
                                     </figure>
                                     <figure className="md:col-span-1">
-                                        <img
-                                            src="/images/travel/vietnam/TheView2.jpg"
+                                        <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                            src="travel/vietnam/TheView2"
                                             alt="The View Rooftop Bar"
                                             className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                            onClick={() => openLightbox('/images/travel/vietnam/TheView2.jpg')}
+                                            onClick={() => openLightbox("travel/vietnam/TheView2", "The View Rooftop Bar")}
                                         />
                                     </figure>
                                 </div>
@@ -1043,11 +1049,11 @@ export default function SouthernVietnam() {
                                 Find it <a href="https://maps.app.goo.gl/25VKrHqTTRdr134Z9" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
                             
                                 <figure className="md:col-span-1 w-[100%] mx-auto">
-                                    <img
-                                        src="/images/travel/vietnam/MaryJane2.JPG"
+                                    <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                        src="travel/vietnam/MaryJane2"
                                         alt="Mary Jane's The Bar View"
                                         className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox('/images/travel/vietnam/MaryJane2.JPG')}
+                                        onClick={() => openLightbox("travel/vietnam/MaryJane2", "Mary Jane's The Bar View")}
                                     />
                                 </figure>
                                 <figcaption className="text-center text-sm text-gray-600">The View from Mary Jane's The Bar</figcaption>
@@ -1071,11 +1077,11 @@ export default function SouthernVietnam() {
                                 Find it <a href="https://maps.app.goo.gl/PuwWzwRafbiyTs4Y6" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
                             
                                 <figure className="md:col-span-1 w-[50%] mx-auto">
-                                    <img
-                                        src="/images/travel/vietnam/Lulu.jpg"
+                                    <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                        src="travel/vietnam/Lulu"
                                         alt="The Lulu Bar & Eatery"
                                         className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox('/images/travel/vietnam/Lulu.jpg')}
+                                        onClick={() => openLightbox("travel/vietnam/Lulu", "The Lulu Bar & Eatery")}
                                     />
                                 </figure>
                                 <figcaption className="text-center text-sm text-gray-600">A corn-based cocktail at Lulu Bar & Eatery</figcaption>
@@ -1089,11 +1095,11 @@ export default function SouthernVietnam() {
                                 Find it <a href="https://maps.app.goo.gl/Dsjhiqu38wYs1LD48" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
                             
                                 <figure className="md:col-span-1 w-[100%] mx-auto">
-                                    <img
-                                        src="/images/travel/vietnam/IMCView.JPG"
+                                    <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                        src="travel/vietnam/IMCView"
                                         alt="The IMC Rooftop Bar View"
                                         className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox('/images/travel/vietnam/IMCView.JPG')}
+                                        onClick={() => openLightbox("travel/vietnam/IMCView", "The IMC Rooftop Bar View")}
                                     />
                                 </figure>
                                 <figcaption className="text-center text-sm text-gray-600">IMC Rooftop Bar View</figcaption>
@@ -1110,11 +1116,11 @@ export default function SouthernVietnam() {
                                 Find it <a href="https://maps.app.goo.gl/L1ugUxKGUyu7c9oGA" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
                             
                                 <figure className="md:col-span-1 w-[50%] mx-auto">
-                                    <img
-                                        src="/images/travel/vietnam/BenNghe.jpg"
+                                    <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                        src="travel/vietnam/BenNghe"
                                         alt="The Ben Nghe Market"
                                         className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox('/images/travel/vietnam/BenNghe.jpg')}
+                                        onClick={() => openLightbox("travel/vietnam/BenNghe", "The Ben Nghe Market")}
                                     />
                                 </figure>
                                 <figcaption className="text-center text-sm text-gray-600">Ben Nghe Street Food Market</figcaption>
@@ -1144,19 +1150,19 @@ export default function SouthernVietnam() {
                                 
                                 <div className="grid md:grid-cols-2 gap-2">
                                     <figure className="md:col-span-1">
-                                        <img
-                                            src="/images/travel/vietnam/Escale.jpg"
+                                        <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                            src="travel/vietnam/Escale"
                                             alt="The Escale Restaurant"
                                             className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                            onClick={() => openLightbox('/images/travel/vietnam/Escale.jpg')}
+                                            onClick={() => openLightbox("travel/vietnam/Escale", "The Escale Restaurant")}
                                         />       
                                     </figure>
                                     <figure className="md:col-span-1">
-                                        <img
-                                            src="/images/travel/vietnam/Escale2.JPG"
+                                        <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                            src="travel/vietnam/Escale2"
                                             alt="The Escale Restaurant"
                                             className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                            onClick={() => openLightbox('/images/travel/vietnam/Escale2.JPG')}
+                                            onClick={() => openLightbox("travel/vietnam/Escale2", "The Escale Restaurant")}
                                         />
                                     </figure>
                                 </div>
@@ -1176,19 +1182,19 @@ export default function SouthernVietnam() {
                             
                                 <div className="grid md:grid-cols-2 gap-2">
                                     <figure className="md:col-span-1">
-                                        <img
-                                            src="/images/travel/vietnam/Hotpot.jpg"
+                                        <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                            src="travel/vietnam/Hotpot"
                                             alt="The Hotpot Dinner"
                                             className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                            onClick={() => openLightbox('/images/travel/vietnam/Hotpot.jpg')}
+                                            onClick={() => openLightbox("travel/vietnam/Hotpot", "The Hotpot Dinner")}
                                         />
                                     </figure>
                                     <figure className="md:col-span-1">
-                                        <img
-                                            src="/images/travel/vietnam/HotPot2.JPG"
+                                        <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                            src="travel/vietnam/HotPot2"
                                             alt="The Hotpot Dinner"
                                             className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                            onClick={() => openLightbox('/images/travel/vietnam/HotPot2.JPG')}
+                                            onClick={() => openLightbox("travel/vietnam/HotPot2", "The Hotpot Dinner")}
                                         />
                                         
                                     </figure>
@@ -1230,19 +1236,19 @@ export default function SouthernVietnam() {
 
                                 <div className="grid md:grid-cols-2 gap-2">
                                     <figure className="md:col-span-1">
-                                        <img
-                                            src="/images/travel/vietnam/TAK1.JPG"
+                                        <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                            src="travel/vietnam/TAK1"
                                             alt="TAK Speakeasy"
                                             className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                            onClick={() => openLightbox('/images/travel/vietnam/TAK1.jpg')}
+                                            onClick={() => openLightbox("travel/vietnam/TAK1", "TAK Speakeasy")}
                                         />
                                     </figure>
                                     <figure className="md:col-span-1">
-                                        <img
-                                            src="/images/travel/vietnam/TAK2.jpg"
+                                        <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                            src="travel/vietnam/TAK2"
                                             alt="TAK Speakeasy"
                                             className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                            onClick={() => openLightbox('/images/travel/vietnam/TAK2.jpg')}
+                                            onClick={() => openLightbox("travel/vietnam/TAK2", "TAK Speakeasy")}
                                         />
                                     </figure>
                                     
@@ -1307,16 +1313,16 @@ export default function SouthernVietnam() {
                 <MapIcon className="w-5 h-5" />
             </Link>
 
-            {lightboxSrc && (
+            {lightbox && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-75" role="dialog" aria-modal="true">
                     <button
-                        onClick={() => setLightboxSrc(null)}
+                        onClick={() => setLightbox(null)}
                         className="absolute top-6 right-6 text-white text-3xl font-bold"
                         aria-label="Close"
                     >
                         &times;
                     </button>
-                    <img src={lightboxSrc} alt="Image enlarged" className="max-w-[90%] max-h-[90%] rounded-lg shadow-2xl" />
+                    <img src={photoUrl(lightbox.src)} alt={lightbox.alt} className="max-w-[90%] max-h-[90%] rounded-lg shadow-2xl" />
                 </div>
             )}
         </div>

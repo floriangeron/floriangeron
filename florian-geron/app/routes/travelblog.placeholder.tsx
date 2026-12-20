@@ -14,6 +14,7 @@ import {
 } from "~/components/ui/carousel"
 
 import AnimatedWave from "~/components/AnimatedWave";
+import Photo, { photoUrl } from "~/components/Photo";
 import CollapsibleReview from '../components/ui/CollapsibleReview';
 import HotelReview from '../components/ui/HotelReview';
 
@@ -27,13 +28,17 @@ export const meta: MetaFunction = () => {
 
 export default function Destination() {
     // configurable font size class for paragraph content (Tailwind)
-    const [fontSizeClass, setFontSizeClass] = useState<string>(() => {
+    // Start with the default so the server and browser render the same HTML,
+    // then apply the saved size after hydration.
+    const [fontSizeClass, setFontSizeClass] = useState<string>('text-base');
+    useEffect(() => {
         try {
-            return localStorage.getItem('travelblog-font-size') || 'text-lg';
+            const saved = localStorage.getItem('travelblog-font-size');
+            if (saved) setFontSizeClass(saved);
         } catch (e) {
-            return 'text-xl';
+            // ignore
         }
-    });
+    }, []);
     useEffect(() => {
         try {
             localStorage.setItem('travelblog-font-size', fontSizeClass);
@@ -54,11 +59,12 @@ export default function Destination() {
     }
 
     // Lightbox state 
-    const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
+    // Lightbox: holds the photo key and its description while open
+    const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(null);
 
     // Lightbox state and handler
-    function openLightbox(src: string) {
-        setLightboxSrc(src);
+    function openLightbox(src: string, alt: string) {
+        setLightbox({ src, alt });
     }
 
     return (
@@ -114,8 +120,8 @@ export default function Destination() {
 
             {/* Title Card */}
             <div className="relative h-[350px] sm:h-[450px] md:h-[700px] w-full overflow-hidden">
-                <img
-                    src="/images/travel/laos/Laos.jpeg"
+                <Photo priority sizes="100vw"
+                    src="travel/laos/Laos"
                     alt="Laos"
                     className="w-full h-full object-cover"
                 />
@@ -232,16 +238,16 @@ export default function Destination() {
 
             </div>
 
-            {lightboxSrc && (
+            {lightbox && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-75" role="dialog" aria-modal="true">
                     <button
-                        onClick={() => setLightboxSrc(null)}
+                        onClick={() => setLightbox(null)}
                         className="absolute top-6 right-6 text-white text-3xl font-bold"
                         aria-label="Close"
                     >
                         &times;
                     </button>
-                    <img src={lightboxSrc} alt="Image enlarged" className="max-w-[90%] max-h-[90%] rounded-lg shadow-2xl" />
+                    <img src={photoUrl(lightbox.src)} alt={lightbox.alt} className="max-w-[90%] max-h-[90%] rounded-lg shadow-2xl" />
                 </div>
             )}
 
