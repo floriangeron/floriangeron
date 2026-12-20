@@ -1333,7 +1333,63 @@
    "1800": 1800
   }
  },
+ "travel/indonesia/gili/Francescos": {
+  "w": 1350,
+  "h": 1800,
+  "v": {
+   "800": 600,
+   "1800": 1350
+  }
+ },
  "travel/indonesia/gili/JaliKitchen": {
+  "w": 1350,
+  "h": 1800,
+  "v": {
+   "800": 600,
+   "1800": 1350
+  }
+ },
+ "travel/indonesia/gili/Lumi2": {
+  "w": 1350,
+  "h": 1800,
+  "v": {
+   "800": 600,
+   "1800": 1350
+  }
+ },
+ "travel/indonesia/gili/Lumi3": {
+  "w": 1350,
+  "h": 1800,
+  "v": {
+   "800": 600,
+   "1800": 1350
+  }
+ },
+ "travel/indonesia/gili/Lumi4": {
+  "w": 1350,
+  "h": 1800,
+  "v": {
+   "800": 600,
+   "1800": 1350
+  }
+ },
+ "travel/indonesia/gili/Lumi5": {
+  "w": 1350,
+  "h": 1800,
+  "v": {
+   "800": 600,
+   "1800": 1350
+  }
+ },
+ "travel/indonesia/gili/Lumi6": {
+  "w": 1350,
+  "h": 1800,
+  "v": {
+   "800": 600,
+   "1800": 1350
+  }
+ },
+ "travel/indonesia/gili/Lumi7": {
   "w": 1350,
   "h": 1800,
   "v": {

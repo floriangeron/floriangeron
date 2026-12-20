@@ -9,6 +9,7 @@ import { MapIcon, MapPinIcon, GlobeAltIcon, CurrencyDollarIcon, ClockIcon, Calen
 
 import AnimatedWave from "~/components/AnimatedWave";
 import Photo from "~/components/Photo";
+import AnimatedPhoto from "~/components/AnimatedPhoto";
 import PhotoCarousel, { type CarouselPhoto } from "~/components/PhotoCarousel";
 import CollapsibleReview from '../components/ui/CollapsibleReview';
 import HotelReview from '../components/ui/HotelReview';
@@ -34,6 +35,15 @@ const pinkCocoBeach: CarouselPhoto[] = [
     { src: "travel/indonesia/gili/PinkCocoBeach4", caption: "Beach at PinkCoco, Gili Trawangan" },
     { src: "travel/indonesia/gili/PinkCocoBeach5", caption: "Beach at PinkCoco, Gili Trawangan" },
     { src: "travel/indonesia/gili/PinkCocoBeach6", caption: "Beach at PinkCoco, Gili Trawangan" },
+];
+
+const lumiDinnerImages: CarouselPhoto[] = [
+    { src: "travel/indonesia/gili/Lumi2", caption: "Lumi, Gili Trawangan" },
+    { src: "travel/indonesia/gili/Lumi3", caption: "Lumi, Gili Trawangan" },
+    { src: "travel/indonesia/gili/Lumi4", caption: "Lumi, Gili Trawangan" },
+    { src: "travel/indonesia/gili/Lumi5", caption: "Lumi, Gili Trawangan" },
+    { src: "travel/indonesia/gili/Lumi6", caption: "Lumi, Gili Trawangan" },
+    { src: "travel/indonesia/gili/Lumi7", caption: "Lumi, Gili Trawangan" },
 ];
 
 export default function Indonesia() {
@@ -521,7 +531,7 @@ export default function Indonesia() {
 
                         We decided to stay at PinkCoco for our time on Gili Trawangan. We booked this hotel as it sits inbetween the liverly party scene on the East of the island and the calmer West side of the island. We were very happy with our choice, as we could enjoy the party scene when we wanted to, but also retreat to a quiet and relaxing hotel when we wanted to. The only downside was that the beach area at the hotel is not swimmable.<br/><br/>
 
-                        PinkCoco is a bit of a concept hotel, with a focus on design and aesthetics. We had a comfortable stay there (more information <a href="#hotel-3" className="text-blue-600 hover:underline">below</a>). Upon arrival, we found that the staff had decorated our room with an anniversary cake and some decorations to celebrate our anniversary.<br/><br/>
+                        PinkCoco is a bit of a concept hotel, with a focus on design and aesthetics. We had a comfortable stay there (more information <a href="#hotel-3" onClick={(e) => handleTocClick(e, 'hotel-3')} className="text-blue-600 hover:underline">below</a>). Upon arrival, we found that the staff had decorated our room with an anniversary cake and some decorations to celebrate our anniversary.<br/><br/>
 
                         <div className="grid md:grid-cols-2 gap-2">
                             <figure className="md:col-span-1">
@@ -600,7 +610,9 @@ export default function Indonesia() {
                         <figcaption className="text-center text-sm text-gray-600">The beach, Gili Trawangan</figcaption>
                         <br/>
 
-                        We ended our first day with a romantic dinner on the beach. We had booked a special arrangement at Lumi Resort, which included a private table on the beach and a three-course meal. The food was excellent, and the sunset on the beach made for a beautiful setting.<br/><br/>
+                        We ended our first day with a romantic dinner on the beach, which has become a yearly tradition for us. We had booked a special arrangement at Lumi Resort, which included a private table on the beach and a three-course meal. The food was excellent, and the sunset on the beach made for a beautiful setting. Find more information about our dinner at Lumi <a href="#lumi-dinner" onClick={(e) => handleTocClick(e, 'lumi-dinner')} className="text-blue-600 hover:underline">below</a>.<br/><br/>
+
+                        <AnimatedPhoto src="travel/indonesia/gili/Timelapse" alt="Timelapse of the sunset" className="w-full h-auto rounded-lg" /><br/>
 
                         We spent our second day doing a snorkling trip around the Gili islands. We booked a tour with a local operator, which took us to three snorkling spots around the islands, as well as a stop on Gili Meno for lunch.<br/><br/>
 
@@ -624,16 +636,27 @@ export default function Indonesia() {
                             </figure>
                         </CollapsibleReview>
 
-                        <CollapsibleReview title="Gili Trawangan - Lumi Resort" rating={4.5} scale="food">
-                            xxx.
+                        <CollapsibleReview id="lumi-dinner" title="Gili Trawangan - Lumi Resort" rating={4.5} scale="food">
+                            We booked a special arrangement at Lumi Resort, consisting of a private table on the beach and a three-course meal during sunset. The food was excellent and the sunset on the beach made for a beautiful setting. Perhaps the most memorable part of the dinner was the service; We were served by a very friendly waiter, who made a point of being rather chummy with us. He took a very informal approach to the service, which made for a very relaxed dinner, albeit a bit unconventional for a romantic dinner on the beach. At the end, he insisted on taking a picture with us and adding us on Instagram.
                             <br />
-                            Find it <a href="xxx" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
+                            Find it <a href="https://maps.app.goo.gl/TxvVXfJpA2GaHS347" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
+                            <PhotoCarousel images={lumiDinnerImages} itemClassName="basis-[90%] pl-1 lg:basis-[40%]" /><br/>
                         </CollapsibleReview>
 
                         <CollapsibleReview title="Gili Trawangan - Francesco's Pizza" rating={4.5} scale="food">
-                            xxx.
+                            We had dinner here twice during our stay on Gili Trawangan. It is one of the few places serving good Italian food, so we were happy to go twice. The second time, we sat on the first floor overlooking the ground floor, which was a nice experience, as the main hall on the ground floor can be quite loud and lively. We liked the food, and the service was friendly and attentive.
                             <br />
-                            Find it <a href="xxx" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
+                            Find it <a href="https://maps.app.goo.gl/STMXxhRgyF8qSaQT9" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
+                            <br />
+                            <figure className="flex flex-col items-center">
+                                <Photo
+                                    src="travel/indonesia/gili/Francescos"
+                                    alt="Francesco's Pizza, Gili Trawangan"
+                                    className="w-full sm:w-[50%] rounded-lg shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
+                                    lightbox
+                                />
+                                <figcaption className="text-center text-sm text-gray-600">Francesco's Pizza, Gili Trawangan</figcaption>
+                            </figure>
                         </CollapsibleReview>
 
                         <CollapsibleReview title="Gili Meno - Zaya Warung" rating={4.5} scale="food">
