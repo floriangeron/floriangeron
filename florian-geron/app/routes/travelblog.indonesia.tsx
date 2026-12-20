@@ -27,6 +27,15 @@ const seminyakSunset: CarouselPhoto[] = [
     { src: "travel/indonesia/seminyak/SeminyakSunset4", caption: "Sunset on Seminyak Beach" },
 ];
 
+const pinkCocoBeach: CarouselPhoto[] = [
+    { src: "travel/indonesia/gili/PinkCocoBeach1", caption: "Beach at PinkCoco, Gili Trawangan" },
+    { src: "travel/indonesia/gili/PinkCocoBeach2", caption: "Beach at PinkCoco, Gili Trawangan" },
+    { src: "travel/indonesia/gili/PinkCocoBeach3", caption: "Beach at PinkCoco, Gili Trawangan" },
+    { src: "travel/indonesia/gili/PinkCocoBeach4", caption: "Beach at PinkCoco, Gili Trawangan" },
+    { src: "travel/indonesia/gili/PinkCocoBeach5", caption: "Beach at PinkCoco, Gili Trawangan" },
+    { src: "travel/indonesia/gili/PinkCocoBeach6", caption: "Beach at PinkCoco, Gili Trawangan" },
+];
+
 export default function Indonesia() {
     // configurable font size class for paragraph content (Tailwind)
     // Start at the default so server and browser render the same HTML, then apply the saved choice.
@@ -508,12 +517,111 @@ export default function Indonesia() {
                         {/* Gili Islands */}
                         <h2 id="gili-islands" className="text-4xl font-bold mb-4">Gili Islands</h2>
 
+                        After a smooth boat ride from Padangbai, we arrived at Gili Trawangan. The boat ride was exactly one Shrek long: The movie Shrek was shown on the boat's TV screens. We took the ferry by XXX and can highly recommend them. The boat was clean, the organization was smooth, and Shrek is always a good decision.<br/><br/>
+
+                        We decided to stay at PinkCoco for our time on Gili Trawangan. We booked this hotel as it sits inbetween the liverly party scene on the East of the island and the calmer West side of the island. We were very happy with our choice, as we could enjoy the party scene when we wanted to, but also retreat to a quiet and relaxing hotel when we wanted to. The only downside was that the beach area at the hotel is not swimmable.<br/><br/>
+
+                        PinkCoco is a bit of a concept hotel, with a focus on design and aesthetics. We had a comfortable stay there (more information <a href="#hotel-3" className="text-blue-600 hover:underline">below</a>). Upon arrival, we found that the staff had decorated our room with an anniversary cake and some decorations to celebrate our anniversary.<br/><br/>
+
+                        <div className="grid md:grid-cols-2 gap-2">
+                            <figure className="md:col-span-1">
+                                <Photo
+                                    src="travel/indonesia/gili/PinkCocoAnniversary1"
+                                    alt="Anniversary cake at PinkCoco, Gili Trawangan"
+                                    sizes="(min-width: 768px) 35vw, 100vw"
+                                    lightbox
+                                    className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
+                                />
+                            </figure>
+                            <figure className="md:col-span-1">
+                                <Photo
+                                    src="travel/indonesia/gili/PinkCocoAnniversary2"
+                                    alt="Anniversary decorations at PinkCoco, Gili Trawangan"
+                                    sizes="(min-width: 768px) 35vw, 100vw"
+                                    lightbox
+                                    className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
+                                />
+                            </figure>
+                        </div>
+                        <figcaption className="text-center text-sm text-gray-600">Anniversary celebration at PinkCoco, Gili Trawangan</figcaption>
+                        <br/>
+
+                        On Friday, Satuday, and Sunday evenings, PinkCoco organizes a show with a saxophone performance, a fire show, fireworks, and a DJ set. The hotel reserved some front row seats for us. The saxophone performance was particularly fun. We didn't go every night, as the show is always the same. It attracts a lot of people every evening it is held.<br/><br/>
+
+                        <div className="grid md:grid-cols-2 gap-2">
+                            <figure className="md:col-span-1">
+                                <Photo
+                                    src="travel/indonesia/gili/PinkCocoShow1"
+                                    alt="Evening show at PinkCoco, Gili Trawangan"
+                                    sizes="(min-width: 768px) 35vw, 100vw"
+                                    lightbox
+                                    className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
+                                />
+                            </figure>
+                            <figure className="md:col-span-1">
+                                <Photo
+                                    src="travel/indonesia/gili/PinkCocoShow2"
+                                    alt="Evening show at PinkCoco, Gili Trawangan"
+                                    sizes="(min-width: 768px) 35vw, 100vw"
+                                    lightbox
+                                    className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
+                                />
+                            </figure>
+                        </div>
+                        <figcaption className="text-center text-sm text-gray-600">Evening show at PinkCoco, Gili Trawangan</figcaption>
+                        <br/>
+
+                        The beach area in front of PinkCoco is not swimmable, but it still has some nice beach chairs and a serviced bar with bean bags. We spent some time here relaxing over our six nights on Gili Trawangan.<br/><br/>
+
+                        <PhotoCarousel images={pinkCocoBeach} itemClassName="basis-[90%] pl-1 lg:basis-[40%]" /><br/>
+
+                        We spent our first day on Gili Trawangan enjoying the hotel and the beach area, followed by a cycle tour around the island. The island is only ~7km in circumference, so it is a fun and easy ride around the island. We stopped at a few places along the way to enjoy the views and the beach.<br/><br/>
+
+                        <div className="grid md:grid-cols-2 gap-2">
+                            <figure className="md:col-span-1">
+                                <Photo
+                                    src="travel/indonesia/gili/BeachDay1"
+                                    alt="The beach, Gili Trawangan"
+                                    sizes="(min-width: 768px) 35vw, 100vw"
+                                    lightbox
+                                    className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
+                                />
+                            </figure>
+                            <figure className="md:col-span-1">
+                                <Photo
+                                    src="travel/indonesia/gili/BeachDay2"
+                                    alt="The beach, Gili Trawangan"
+                                    sizes="(min-width: 768px) 35vw, 100vw"
+                                    lightbox
+                                    className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
+                                />
+                            </figure>
+                        </div>
+                        <figcaption className="text-center text-sm text-gray-600">The beach, Gili Trawangan</figcaption>
+                        <br/>
+
+                        We ended our first day with a romantic dinner on the beach. We had booked a special arrangement at Lumi Resort, which included a private table on the beach and a three-course meal. The food was excellent, and the sunset on the beach made for a beautiful setting.<br/><br/>
+
+                        We spent our second day doing a snorkling trip around the Gili islands. We booked a tour with a local operator, which took us to three snorkling spots around the islands, as well as a stop on Gili Meno for lunch.<br/><br/>
+
+
+
                         <h3 id="gili-food-drinks" className="text-2xl font-bold mb-4">Food & Drinks Reviews</h3>
 
                         <CollapsibleReview title="Gili Trawangan - Jali Kitchen" rating={4.5} scale="food">
-                            xxx.
+                            We had our first dinner on the island at Jali Kitchen. The restaurant is located a little off the main street, but it's worth checking out as the food was excellent with a lively vibe.
                             <br />
-                            Find it <a href="xxx" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
+                            Find it <a href="https://maps.app.goo.gl/zgibFJ1jJ14eJkkS9" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
+                            <br />
+                            <figure className="flex flex-col items-center">
+                                <Photo
+                                    src="travel/indonesia/gili/JaliKitchen"
+                                    alt="Jali Kitchen, Gili Trawangan"
+                                    className="w-full sm:w-[50%] rounded-lg shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
+                                    lightbox
+                                />
+                                <figcaption className="text-center text-sm text-gray-600">Jali Kitchen, Gili Trawangan</figcaption>
+                            </figure>
                         </CollapsibleReview>
 
                         <CollapsibleReview title="Gili Trawangan - Lumi Resort" rating={4.5} scale="food">
@@ -526,6 +634,12 @@ export default function Indonesia() {
                             xxx.
                             <br />
                             Find it <a href="xxx" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
+                        </CollapsibleReview>
+
+                        <CollapsibleReview title="Gili Meno - Zaya Warung" rating={4.5} scale="food">
+                            xxx.
+                            <br />
+                            Find it <a href="https://maps.app.goo.gl/2QG8dEg7fXrb7wiT8" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
                         </CollapsibleReview>
 
                         <CollapsibleReview title="Gili Trawangan - Wajan Warung Sister Cafe" rating={4} scale="food">
@@ -607,7 +721,7 @@ export default function Indonesia() {
                         </HotelReview>
 
                         <HotelReview
-                            headingId="hotel-1"
+                            headingId="hotel-2"
                             title="Bali: Happy Together by Kresna Hospitality"
                             overallRating={4.5}
                             categories={[
@@ -635,7 +749,7 @@ export default function Indonesia() {
                         </HotelReview>
 
                         <HotelReview
-                            headingId="hotel-1"
+                            headingId="hotel-3"
                             title="Gili Trawangan: PinkCoco"
                             overallRating={4.5}
                             categories={[
@@ -648,11 +762,67 @@ export default function Indonesia() {
                             ]}
                         >
                             PinkCoco is a instagram-friendly hotel, with a vibrant decor centering around the color pink. The hotel markets itself as a hotel "for Cool Adults only". I had some reservations about the concept initially, mainly fearing that it would be overrun by the cringe instagram crowd, but it turned out to be a laid-back and calm place to stay when we were there. We would even go so far as to say that it was a bit too quiet while we were there, with no lively atmosphere inside the hotel to speak of, though this didn't bother us as we enjoyed having peace and quiet in the hotel. The rooms are spacious and comfortable, and the hotel goes the extra mile to ensure a memorable experience, for example by providing matching pink pyjamas for the guests. The staff also leaves a little surprise in the room every day, ranging from some snacks to a turtle plushie.<br/>
+
+                            <div className="grid md:grid-cols-3 gap-2">
+                                <figure className="md:col-span-1">
+                                    <Photo
+                                        src="travel/indonesia/gili/PinkCoco1"
+                                        alt="PinkCoco, Gili Trawangan"
+                                        sizes="(min-width: 768px) 35vw, 100vw"
+                                        lightbox
+                                        className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
+                                    />
+                                </figure>
+                                <figure className="md:col-span-1">
+                                    <Photo
+                                        src="travel/indonesia/gili/PinkCoco2"
+                                        alt="PinkCoco, Gili Trawangan"
+                                        sizes="(min-width: 768px) 35vw, 100vw"
+                                        lightbox
+                                        className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
+                                    />
+                                </figure>
+                                <figure className="md:col-span-1">
+                                    <Photo
+                                        src="travel/indonesia/gili/PinkCoco3"
+                                        alt="PinkCoco, Gili Trawangan"
+                                        sizes="(min-width: 768px) 35vw, 100vw"
+                                        lightbox
+                                        className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
+                                    />
+                                </figure>
+                            </div>
+                            <figcaption className="text-center text-sm text-gray-600">PinkCoco, Gili Trawangan</figcaption>
+                            <br/>
+
                             Every Friday to Monday night, the hotel organizes entertainment on the beach, where a DJ plays music with some live saxophone performances, as well as a fire dance and fireworks. This event attracts visitors from all over the island, as it is the picture perfect spot for sunset on Gili Trawangan.<br/>
                             The hotel is located on the southern coast of Gili Trawangan. We chose this location so that we could enjoy a quieter and more relaxed atmosphere, away from the busier eastern part of the island, while still being close enough the cycle there if we wanted a night out. Overall, this formula worked well for us. The only downside of the location of this hotel is that its beach is not meant for swimming, meaning you have to cycle to other parts of the island if you want to take a dip in the sea. It is one of the only spots of the island where the sea is not easily accessible for a swim.<br/>
                             Overall, PinkCoco offers a unique and memorable experience, but we feel like it's instagrammability inflates the price a bit compared to other hotels on the island. That being said, the hotel provides excellent service.<br/>
                             Find it <a href="https://maps.app.goo.gl/DkP78pCAEowyfUe78" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
                             <br />
+                            <div className="grid md:grid-cols-2 gap-2">
+                                <figure className="md:col-span-1">
+                                    <Photo
+                                        src="travel/indonesia/gili/PinkCocoBreakfast"
+                                        alt="Breakfast at PinkCoco, Gili Trawangan"
+                                        sizes="(min-width: 768px) 35vw, 100vw"
+                                        lightbox
+                                        className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
+                                    />
+                                <figcaption className="text-center text-sm text-gray-600">Breakfast at PinkCoco, Gili Trawangan</figcaption>
+                                </figure>
+                                <figure className="md:col-span-1">
+                                    <Photo
+                                        src="travel/indonesia/gili/PinkCocoPyjama"
+                                        alt="Pyjamas found in the rooms at PinkCoco, Gili Trawangan"
+                                        sizes="(min-width: 768px) 35vw, 100vw"
+                                        lightbox
+                                        className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
+                                    />
+                                <figcaption className="text-center text-sm text-gray-600">Pyjamas found in the rooms at PinkCoco, Gili Trawangan</figcaption>
+                                </figure>
+                            </div>
+                            <br/>
                         </HotelReview>
 
                         <HotelReview

@@ -1317,6 +1317,150 @@
    "1800": 1024
   }
  },
+ "travel/indonesia/gili/BeachDay1": {
+  "w": 1800,
+  "h": 1015,
+  "v": {
+   "800": 800,
+   "1800": 1800
+  }
+ },
+ "travel/indonesia/gili/BeachDay2": {
+  "w": 1800,
+  "h": 1015,
+  "v": {
+   "800": 800,
+   "1800": 1800
+  }
+ },
+ "travel/indonesia/gili/JaliKitchen": {
+  "w": 1350,
+  "h": 1800,
+  "v": {
+   "800": 600,
+   "1800": 1350
+  }
+ },
+ "travel/indonesia/gili/PinkCoco1": {
+  "w": 1350,
+  "h": 1800,
+  "v": {
+   "800": 600,
+   "1800": 1350
+  }
+ },
+ "travel/indonesia/gili/PinkCoco2": {
+  "w": 1350,
+  "h": 1800,
+  "v": {
+   "800": 600,
+   "1800": 1350
+  }
+ },
+ "travel/indonesia/gili/PinkCoco3": {
+  "w": 1350,
+  "h": 1800,
+  "v": {
+   "800": 600,
+   "1800": 1350
+  }
+ },
+ "travel/indonesia/gili/PinkCocoAnniversary1": {
+  "w": 1350,
+  "h": 1800,
+  "v": {
+   "800": 600,
+   "1800": 1350
+  }
+ },
+ "travel/indonesia/gili/PinkCocoAnniversary2": {
+  "w": 1350,
+  "h": 1800,
+  "v": {
+   "800": 600,
+   "1800": 1350
+  }
+ },
+ "travel/indonesia/gili/PinkCocoBeach1": {
+  "w": 1350,
+  "h": 1800,
+  "v": {
+   "800": 600,
+   "1800": 1350
+  }
+ },
+ "travel/indonesia/gili/PinkCocoBeach2": {
+  "w": 1350,
+  "h": 1800,
+  "v": {
+   "800": 600,
+   "1800": 1350
+  }
+ },
+ "travel/indonesia/gili/PinkCocoBeach3": {
+  "w": 1350,
+  "h": 1800,
+  "v": {
+   "800": 600,
+   "1800": 1350
+  }
+ },
+ "travel/indonesia/gili/PinkCocoBeach4": {
+  "w": 1350,
+  "h": 1800,
+  "v": {
+   "800": 600,
+   "1800": 1350
+  }
+ },
+ "travel/indonesia/gili/PinkCocoBeach5": {
+  "w": 1350,
+  "h": 1800,
+  "v": {
+   "800": 600,
+   "1800": 1350
+  }
+ },
+ "travel/indonesia/gili/PinkCocoBeach6": {
+  "w": 1350,
+  "h": 1800,
+  "v": {
+   "800": 600,
+   "1800": 1350
+  }
+ },
+ "travel/indonesia/gili/PinkCocoBreakfast": {
+  "w": 1350,
+  "h": 1800,
+  "v": {
+   "800": 600,
+   "1800": 1350
+  }
+ },
+ "travel/indonesia/gili/PinkCocoPyjama": {
+  "w": 1350,
+  "h": 1800,
+  "v": {
+   "800": 600,
+   "1800": 1350
+  }
+ },
+ "travel/indonesia/gili/PinkCocoShow1": {
+  "w": 1350,
+  "h": 1800,
+  "v": {
+   "800": 600,
+   "1800": 1350
+  }
+ },
+ "travel/indonesia/gili/PinkCocoShow2": {
+  "w": 1350,
+  "h": 1800,
+  "v": {
+   "800": 600,
+   "1800": 1350
+  }
+ },
  "travel/indonesia/seminyak/CocoBistro1": {
   "w": 768,
   "h": 1024,
@@ -1341,7 +1485,7 @@
    "1800": 1350
   }
  },
- "travel/indonesia/seminyak/IMG_4237": {
+ "travel/indonesia/seminyak/Nakama1": {
   "w": 1350,
   "h": 1800,
   "v": {
@@ -1349,7 +1493,7 @@
    "1800": 1350
   }
  },
- "travel/indonesia/seminyak/IMG_4244": {
+ "travel/indonesia/seminyak/Nakama2": {
   "w": 1350,
   "h": 1800,
   "v": {
