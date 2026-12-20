@@ -6,7 +6,7 @@ export const trips = [
         excerpt: "Exploring Indonesia's natural beauty and beach destinations",
         content:
             "Join me on our exploration of Indonesia's diverse islands, from Bali to Lombok to the islands in Komodo National Park.",
-        imageUrl: "/images/travel/indonesia/Padar.jpeg",
+        imageUrl: "/img/travel/indonesia/Padar-1800.webp",
         coordinates: [-0.789275, 113.921327],
     },
     {

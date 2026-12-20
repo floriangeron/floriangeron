@@ -1,19 +1,15 @@
 import type { MetaFunction } from "@remix-run/node";
+import { ogImage, pageMeta } from "~/lib/meta";
+import { trips } from "~/data/trips";
 import { useState, useEffect } from "react";
 import { Link } from "@remix-run/react";
 
 import { MapIcon, MapPinIcon, GlobeAltIcon, CurrencyDollarIcon, ClockIcon, CalendarIcon } from "@heroicons/react/24/outline";
 
-import { Card, CardContent } from "~/components/ui/card"
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "~/components/ui/carousel"
 
 import AnimatedWave from "~/components/AnimatedWave";
+import Photo from "~/components/Photo";
+import PhotoCarousel, { type CarouselPhoto } from "~/components/PhotoCarousel";
 import CollapsibleReview from '../components/ui/CollapsibleReview';
 import HotelReview from '../components/ui/HotelReview';
 
@@ -114,8 +110,8 @@ export default function Indonesia() {
 
             {/* Title Card */}
             <div className="relative h-[350px] sm:h-[450px] md:h-[700px] w-full overflow-hidden">
-                <img
-                    src="/images/travel/indonesia/Padar.jpeg"
+                <Photo priority sizes="100vw"
+                    src="travel/indonesia/Padar"
                     alt="Padar"
                     className="w-full h-full object-cover"
                 />
@@ -224,11 +220,11 @@ export default function Indonesia() {
                         <h3 id="what-we-did" className="text-2xl font-bold mb-4">What we did</h3>
                         We found affordable flight tickets from Brussels to Bali, so we started our journey in Bali. After seeing some of our friends exploring the Komodo National Park, we decided this would be the centerpoint of our journey. With three weeks at our disposal, we decided to fill up the remaining time by visiting Lombok, the Gili Islands, and Nusa Penida.
                         <figure>
-                            <img
-                                src={"/images/travel/indonesia/IndonesiaRoute.png"}
-                                alt="Route we traveled"
+                            <Photo
+                                src="travel/indonesia/IndonesiaRoute"
+                                alt="Route we traveled — Bali to Lombok to Komodo"
                                 className="w-full rounded-lg shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                onClick={() => openLightbox("/images/travel/indonesia/IndonesiaRoute.png")}
+                                lightbox
                             />
                             <figcaption className="text-center text-sm text-gray-600">Route we traveled — Bali to Lombok to Komodo</figcaption>
                         </figure><br/>
@@ -289,11 +285,11 @@ export default function Indonesia() {
                         Canggu is known as a laid-back surf town, attracting many digital nomads. Although we found the overall vibe to be very welcoming, we didn't find it a particularly relaxing place to stay, due to the busy streets and constant traffic noise, as well as the large number of nightlife venues. We would recommend staying in quieter areas if relaxation is a priority. That being said, we had booked a nice and quiet hotel where we could retreat to. <br/>
 
                         <figure className="flex flex-col items-center">
-                            <img
-                                src={"/images/travel/indonesia/canggu/SurfLodgeHor.jpeg"}
-                                alt="Hotel"
+                            <Photo
+                                src="travel/indonesia/canggu/SurfLodgeHor"
+                                alt="Surf Lodge, Canggu"
                                 className="w-full md:w-[75%] rounded-lg shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                onClick={() => openLightbox("/images/travel/indonesia/canggu/SurfLodgeHor.jpeg")}
+                                lightbox
                             />
                         </figure>
                         <figcaption className="text-center text-sm text-gray-600">Surf Lodge, Canggu</figcaption>
@@ -302,11 +298,11 @@ export default function Indonesia() {
                         We had one full day to spend in Canggu before heading to the Gili Islands. We spent our day getting a massage at the hotel (for a <b>very</b> reasonable price), and then exploring the area, visiting the nearby shops and boutiques, before ending up at the beach.<br/>
 
                         <figure className="flex flex-col items-center">
-                            <img
-                                src={"/images/travel/indonesia/canggu/Bazaar.jpeg"}
-                                alt="Hotel"
+                            <Photo
+                                src="travel/indonesia/canggu/Bazaar"
+                                alt="Local Bazaar, Canggu"
                                 className="w-full md:w-[50%] rounded-lg shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                onClick={() => openLightbox("/images/travel/indonesia/canggu/Bazaar.jpeg")}
+                                lightbox
                             />
                         </figure>
                         <figcaption className="text-center text-sm text-gray-600">A local bazaar in Canggu</figcaption>
@@ -316,27 +312,27 @@ export default function Indonesia() {
 
                         <div className="grid md:grid-cols-3 gap-2">
                             <figure className="md:col-span-1">
-                                <img
-                                    src="/images/travel/indonesia/canggu/Beach1.jpeg"
-                                    alt="beach"
+                                <Photo
+                                    src="travel/indonesia/canggu/Beach1"
+                                    alt="Canggu beach"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox('/images/travel/indonesia/canggu/Beach1.jpeg')}
+                                    lightbox
                                 />
                             </figure>
                             <figure className="md:col-span-1">
-                                <img
-                                    src="/images/travel/indonesia/canggu/Beach2.jpeg"
-                                    alt="beach"
+                                <Photo
+                                    src="travel/indonesia/canggu/Beach2"
+                                    alt="Canggu beach"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox('/images/travel/indonesia/canggu/Beach2.jpeg')}
+                                    lightbox
                                 />
                             </figure>
                             <figure className="md:col-span-1">
-                                <img
-                                    src="/images/travel/indonesia/canggu/Beach3.jpeg"
-                                    alt="beach"
+                                <Photo
+                                    src="travel/indonesia/canggu/Beach3"
+                                    alt="Canggu beach"
                                     className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox('/images/travel/indonesia/canggu/Beach3.jpeg')}
+                                    lightbox
                                 />
                             </figure>
                         </div>
@@ -364,11 +360,11 @@ export default function Indonesia() {
                             <br />
                             Find it <a href="https://maps.app.goo.gl/xAvzMPLj9SfeqYqf6" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
                             <figure className="flex flex-col items-center">
-                                <img
-                                    src={"/images/travel/indonesia/canggu/HappyPlace.jpeg"}
-                                    alt="Hotel"
+                                <Photo
+                                    src="travel/indonesia/canggu/HappyPlace"
+                                    alt="Two smiles at Happy Place"
                                     className="w-full md:w-[50%] rounded-lg shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                    onClick={() => openLightbox("/images/travel/indonesia/canggu/HappyPlace.jpeg")}
+                                    lightbox
                                 />
                             </figure>
                             <figcaption className="text-center text-sm text-gray-600">Two smiles at Happy Place</figcaption>
@@ -394,19 +390,19 @@ export default function Indonesia() {
                             Find it <a href="https://maps.app.goo.gl/8PDG75nUruedTvEy8" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.<br/>
                             <div className="grid md:grid-cols-2 gap-2">
                                 <figure className="md:col-span-1">
-                                    <img
-                                        src="/images/travel/indonesia/canggu/LaBrisa1.jpeg"
+                                    <Photo
+                                        src="travel/indonesia/canggu/LaBrisa1"
                                         alt="La Brisa, Canggu"
                                         className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox('/images/travel/indonesia/canggu/LaBrisa1.jpeg')}
+                                        lightbox
                                     />
                                 </figure>
                                 <figure className="md:col-span-1">
-                                    <img
-                                        src="/images/travel/indonesia/canggu/LaBrisa2.jpeg"
+                                    <Photo
+                                        src="travel/indonesia/canggu/LaBrisa2"
                                         alt="La Brisa, Canggu"
                                         className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox('/images/travel/indonesia/canggu/LaBrisa2.jpeg')}
+                                        lightbox
                                     />
                                 </figure>
                             </div>
@@ -427,19 +423,19 @@ export default function Indonesia() {
                             Find it <a href="https://maps.app.goo.gl/S3skihaxGgBJFZB68" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
                             <div className="grid md:grid-cols-2 gap-2">
                                 <figure className="md:col-span-1">
-                                    <img
-                                        src="/images/travel/indonesia/seminyak/CocoBistro1.jpeg"
+                                    <Photo
+                                        src="travel/indonesia/seminyak/CocoBistro1"
                                         alt="Coco Bistro, Sanur"
                                         className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox('/images/travel/indonesia/seminyak/CocoBistro1.jpeg')}
+                                        lightbox
                                     />
                                 </figure>
                                 <figure className="md:col-span-1">
-                                    <img
-                                        src="/images/travel/indonesia/seminyak/CocoBistro2.jpeg"
+                                    <Photo
+                                        src="travel/indonesia/seminyak/CocoBistro2"
                                         alt="Coco Bistro, Sanur"
                                         className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                        onClick={() => openLightbox('/images/travel/indonesia/seminyak/CocoBistro2.jpeg')}
+                                        lightbox
                                     />
                                 </figure>
                             </div>

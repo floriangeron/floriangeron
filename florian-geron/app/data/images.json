@@ -1221,6 +1221,118 @@
    "1800": 1350
   }
  },
+ "travel/indonesia/IndonesiaRoute": {
+  "w": 1800,
+  "h": 1181,
+  "v": {
+   "800": 800,
+   "1800": 1800
+  }
+ },
+ "travel/indonesia/Padar": {
+  "w": 1350,
+  "h": 1800,
+  "v": {
+   "800": 600,
+   "1800": 1350
+  }
+ },
+ "travel/indonesia/canggu/Bazaar": {
+  "w": 768,
+  "h": 1024,
+  "v": {
+   "800": 600,
+   "1800": 768
+  }
+ },
+ "travel/indonesia/canggu/Beach1": {
+  "w": 768,
+  "h": 1024,
+  "v": {
+   "800": 600,
+   "1800": 768
+  }
+ },
+ "travel/indonesia/canggu/Beach2": {
+  "w": 768,
+  "h": 1024,
+  "v": {
+   "800": 600,
+   "1800": 768
+  }
+ },
+ "travel/indonesia/canggu/Beach3": {
+  "w": 1350,
+  "h": 1800,
+  "v": {
+   "800": 600,
+   "1800": 1350
+  }
+ },
+ "travel/indonesia/canggu/HappyPlace": {
+  "w": 768,
+  "h": 1024,
+  "v": {
+   "800": 600,
+   "1800": 768
+  }
+ },
+ "travel/indonesia/canggu/LaBrisa1": {
+  "w": 768,
+  "h": 1024,
+  "v": {
+   "800": 600,
+   "1800": 768
+  }
+ },
+ "travel/indonesia/canggu/LaBrisa2": {
+  "w": 768,
+  "h": 1024,
+  "v": {
+   "800": 600,
+   "1800": 768
+  }
+ },
+ "travel/indonesia/canggu/SurfLodge1": {
+  "w": 768,
+  "h": 1024,
+  "v": {
+   "800": 600,
+   "1800": 768
+  }
+ },
+ "travel/indonesia/canggu/SurfLodge2": {
+  "w": 768,
+  "h": 1024,
+  "v": {
+   "800": 600,
+   "1800": 768
+  }
+ },
+ "travel/indonesia/canggu/SurfLodgeHor": {
+  "w": 1024,
+  "h": 768,
+  "v": {
+   "800": 800,
+   "1800": 1024
+  }
+ },
+ "travel/indonesia/seminyak/CocoBistro1": {
+  "w": 768,
+  "h": 1024,
+  "v": {
+   "800": 600,
+   "1800": 768
+  }
+ },
+ "travel/indonesia/seminyak/CocoBistro2": {
+  "w": 768,
+  "h": 1024,
+  "v": {
+   "800": 600,
+   "1800": 768
+  }
+ },
  "travel/laos/Laos": {
   "w": 1350,
   "h": 1800,
