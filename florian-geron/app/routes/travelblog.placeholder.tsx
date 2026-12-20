@@ -5,26 +5,46 @@ import { Link } from "@remix-run/react";
 
 import { MapIcon, MapPinIcon, GlobeAltIcon, CurrencyDollarIcon, ClockIcon, CalendarIcon } from "@heroicons/react/24/outline";
 
-import { Card, CardContent } from "~/components/ui/card"
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "~/components/ui/carousel"
-
 import AnimatedWave from "~/components/AnimatedWave";
 import Photo from "~/components/Photo";
+import PhotoCarousel, { type CarouselPhoto } from "~/components/PhotoCarousel";
 import CollapsibleReview from '../components/ui/CollapsibleReview';
 import HotelReview from '../components/ui/HotelReview';
 
+/*
+ * TEMPLATE FOR A NEW TRAVEL POST
+ * 1. Copy this file to travelblog.<trip>.tsx and add the trip to app/data/trips.ts.
+ * 2. Convert the photos: put them in originals/travel/<trip>/ and run
+ *    python3 scripts/optimize_images.py. Refer to a photo by its path without
+ *    extension, e.g. "travel/laos/luangprabang/Phousi1".
+ * 3. Set the link preview below, then run python3 scripts/make_og_images.py.
+ */
+
+// Title, description and the preview shown when the link is shared (WhatsApp, LinkedIn, ...).
+// For a real post, reuse the text from trips.ts:
+//   description: trips.find((t) => t.id === "<trip>")!.content,
 export const meta: MetaFunction = (args) =>
   pageMeta(args, {
     title: "Destination Travel Blog",
     description: "Travel blog about destination.",
     image: ogImage("travel/laos/Laos"),
   });
+
+// One list per carousel. `caption` is shown under the photo and used as its
+// description; `full` (optional) opens a different photo when clicked.
+const destination1Photos: CarouselPhoto[] = [
+    { src: "travel/laos/luangprabang/Phousi1", caption: "Caption for photo 1" },
+    { src: "travel/laos/luangprabang/Phousi2", caption: "Caption for photo 2" },
+    { src: "travel/laos/luangprabang/Phousi3", caption: "Caption for photo 3" },
+    { src: "travel/laos/luangprabang/LPTemple1", caption: "Caption for photo 4" },
+];
+
+// Cards: a cropped photo with a title and a short text, e.g. the people on the trip.
+const crewPhotos: CarouselPhoto[] = [
+    { src: "travel/laos/luangprabang/KuangSi1", title: "Person 1", text: "One line about this person." },
+    { src: "travel/laos/luangprabang/KuangSi2", title: "Person 2", text: "One line about this person." },
+    { src: "travel/laos/vangvieng/Doggo1", title: "Person 3", text: "One line about this person." },
+];
 
 export default function Destination() {
     // configurable font size class for paragraph content (Tailwind)
@@ -57,10 +77,6 @@ export default function Destination() {
             history.replaceState(null, '', `#${id}`);
         }
     }
-
-    // Lightbox state 
-
-    // Lightbox state and handler
 
     return (
         <div className="min-h-screen bg-white">
@@ -183,14 +199,110 @@ export default function Destination() {
                         {/* Our Journey */}
                         <h2 id="our-journey" className="text-4xl font-bold mb-4">Our Journey</h2>
                         <h3 id="background" className="text-2xl font-bold mb-4">Background</h3>
+                        Why we went, and with whom.<br/><br/>
+
+                        {/* One photo. `lightbox` lets readers click it to enlarge; arrow keys then step through all enlargeable photos on the page. */}
+                        <figure className="flex flex-col items-center">
+                            <Photo
+                                src="travel/laos/LaosRoute"
+                                alt="Route we travelled"
+                                className="w-full rounded-lg shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
+                                lightbox
+                            />
+                            <figcaption className="text-center text-sm text-gray-600">Route we travelled</figcaption>
+                        </figure>
+                        <br/>
+
                         <h3 id="what-we-did" className="text-2xl font-bold mb-4">What we did</h3>
+                        The highlights of the trip.<br/><br/>
                         <h3 id="what-we-skipped" className="text-2xl font-bold mb-4">What we skipped</h3>
+                        What we would do with more time.<br/><br/>
 
-                        {/* Luang Prabang */}
+                        {/* Destination 1 */}
                         <h2 id="destination-1" className="text-4xl font-bold mb-4">Destination 1</h2>
+                        <h3 id="destination-1-sights" className="text-2xl font-bold mb-4">Sights</h3>
+                        Text about this place.<br/><br/>
 
-                        {/* Vang Vieng */}
+                        {/* Two photos side by side, with one caption. Use <div>, not <p>, around photos and lists. */}
+                        <div className="grid md:grid-cols-2 gap-2">
+                            <figure className="md:col-span-1">
+                                <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                    src="travel/laos/luangprabang/Mekong1"
+                                    alt="The Mekong river"
+                                    className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
+                                    lightbox
+                                />
+                            </figure>
+                            <figure className="md:col-span-1">
+                                <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                    src="travel/laos/luangprabang/Mekong2"
+                                    alt="The Mekong river"
+                                    className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
+                                    lightbox
+                                />
+                            </figure>
+                        </div>
+                        <figcaption className="text-center text-sm text-gray-600">Caption for both photos</figcaption>
+                        <br/>
+
+                        {/* A row of photos with captions (list at the top of this file). */}
+                        <PhotoCarousel images={destination1Photos} />
+                        <br/>
+
+                        <h3 id="destination-1-food-drinks" className="text-2xl font-bold mb-4">Food & Drinks Reviews</h3>
+                        {/* scale: 'star' | 'coffee' | 'hotdog' | 'food' | 'drink' */}
+                        <CollapsibleReview title="Restaurant name" rating={4} scale="food">
+                            What we ate and what we thought of it.
+                            <br />
+                            Find it <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
+                        </CollapsibleReview>
+                        <br/>
+
+                        {/* Destination 2 */}
                         <h2 id="destination-2" className="text-4xl font-bold mb-4">Destination 2</h2>
+                        <h3 id="the-crew" className="text-2xl font-bold mb-4">The crew</h3>
+                        {/* Cards with a title and text (list at the top of this file). */}
+                        <PhotoCarousel images={crewPhotos} variant="cards" />
+                        <br/>
+
+                        {/* Hotel Reviews */}
+                        <h2 id="hotel-reviews" className="text-4xl font-bold mb-4">Hotel Reviews</h2>
+                        {/* Ratings out of 10; overallRating in stars (halves allowed); null hides a category's score. */}
+                        <HotelReview
+                            headingId="hotel-1"
+                            title="Destination 1: Hotel name"
+                            overallRating={4}
+                            categories={[
+                                { title: 'Staff', rating: 8 },
+                                { title: 'Facilities', rating: 7 },
+                                { title: 'Cleanliness', rating: 8 },
+                                { title: 'Comfort', rating: 8 },
+                                { title: 'Location', rating: 9 },
+                                { title: 'Value for Money', rating: 8 },
+                            ]}
+                        >
+                            What the stay was like.
+                            <div className="grid md:grid-cols-2 gap-2">
+                                <figure className="md:col-span-1">
+                                    <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                        src="travel/laos/luangprabang/LPHotel1"
+                                        alt="Hotel name"
+                                        className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
+                                        lightbox
+                                    />
+                                </figure>
+                                <figure className="md:col-span-1">
+                                    <Photo sizes="(min-width: 768px) 35vw, 100vw"
+                                        src="travel/laos/luangprabang/LPHotel2"
+                                        alt="Hotel name"
+                                        className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
+                                        lightbox
+                                    />
+                                </figure>
+                            </div>
+                            Find it <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
+                            <br />
+                        </HotelReview>
 
                     </main>
 
@@ -198,7 +310,6 @@ export default function Destination() {
                     <aside className="hidden md:block md:col-span-1">
                         {/* One sticky block: the text-size picker always sits right under the contents, however long they get. */}
                         <div className="sticky top-8">
-                        
                         <nav aria-label="Table of contents" className="bg-white/90 dark:bg-gray-900/80 text-right p-4 hover:scale-105 transition-transform duration-300 overflow-auto">
                             <h3 className="text-lg font-semibold mb-3">Contents</h3>
                             <ul className="space-y-2 text-sm text-gray-700">
@@ -208,8 +319,20 @@ export default function Destination() {
                                 <li>
                                     <a href="#destination-1" onClick={(e) => handleTocClick(e, 'destination-1')} className="block w-full text-left pl-20 font-bold hover:underline">Destination 1</a>
                                 </li>
+                                    <li>
+                                        <a href="#destination-1-sights" onClick={(e) => handleTocClick(e, 'destination-1-sights')} className="block w-full text-right hover:underline">Sights</a>
+                                    </li>
+                                    <li>
+                                        <a href="#destination-1-food-drinks" onClick={(e) => handleTocClick(e, 'destination-1-food-drinks')} className="block w-full text-right hover:underline">Food & Drinks Reviews</a>
+                                    </li>
                                 <li>
                                     <a href="#destination-2" onClick={(e) => handleTocClick(e, 'destination-2')} className="block w-full text-left pl-20 font-bold hover:underline">Destination 2</a>
+                                </li>
+                                    <li>
+                                        <a href="#the-crew" onClick={(e) => handleTocClick(e, 'the-crew')} className="block w-full text-right hover:underline">The crew</a>
+                                    </li>
+                                <li>
+                                    <a href="#hotel-reviews" onClick={(e) => handleTocClick(e, 'hotel-reviews')} className="block w-full text-left pl-20 font-bold hover:underline">Hotel Reviews</a>
                                 </li>
                             </ul>
                         </nav>
