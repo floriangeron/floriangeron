@@ -446,6 +446,32 @@ export default function Indonesia() {
                             <br/>
                         </CollapsibleReview>
 
+                        <CollapsibleReview title="Seminyak - Nakama Warung" rating={4} scale="drink">
+                            We had a drink at this beach bar on Seminyak beach. The service was friendly, the drinks were good, and the vibe & view was excellent. A nice place to hang out and enjoy the sunset in a bean bag.
+                            <br />
+                            Find it <a href="https://maps.app.goo.gl/PidosFDeUxZZ9Axv7" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
+                            <div className="grid md:grid-cols-2 gap-2">
+                                <figure className="md:col-span-1">
+                                    <Photo
+                                        src="travel/indonesia/seminyak/Nakama1"
+                                        alt="Nakama Warung, Seminyak"
+                                        className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
+                                        lightbox
+                                    />
+                                </figure>
+                                <figure className="md:col-span-1">
+                                    <Photo
+                                        src="travel/indonesia/seminyak/Nakama2"
+                                        alt="Nakama Warung, Seminyak"
+                                        className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
+                                        lightbox
+                                    />
+                                </figure>
+                            </div>
+                            <figcaption className="text-center text-sm text-gray-600">Drinks at Nakama Warung on Seminyak Beach</figcaption>
+                            <br/>
+                        </CollapsibleReview>
+
                         <CollapsibleReview title="Seminyak - Bangkok Kitchen" rating={4} scale="food">
                             As we were sick of the usual Indonesian nasi or mie dishes, we decided to get some Thai food (our favorite) instead. This Thai place was very peaceful and the food was good, though it didn't hit the same spot as we expected from Thai food.
                             <br />
