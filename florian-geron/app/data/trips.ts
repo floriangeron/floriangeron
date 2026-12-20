@@ -6,7 +6,7 @@ export const trips = [
         excerpt: "Exploring the main sights of Vietnam's southern region...",
         content:
             "Join me on our exploration of Ho Chi Minh City and some of its surrounding natural beauty. With only one week to spend here, we explored the city itself and the impressive Mekong Delta to its South.",
-        imageUrl: "/img/travel/vietnam/hochiminh-800.webp",
+        imageUrl: "/img/travel/vietnam/hochiminh-1800.webp",
         coordinates: [10.77490095095088, 106.70232940425227],
     },
     {
@@ -16,7 +16,7 @@ export const trips = [
         excerpt: "A journey through time and history...",
         content:
             "Join me on a journey through the ancient temples around Angkor Wat, the world's largest collection of ancient temples, hidden in the jungles of Cambodia. After, we head to the Koh Rong islands for some well-deserved beach time.",
-        imageUrl: "/img/travel/cambodia/angkor/Angkor-800.webp",
+        imageUrl: "/img/travel/cambodia/angkor/Angkor-1800.webp",
         coordinates: [13.412458850733435, 103.86843408922304],
     },
     {
@@ -26,7 +26,7 @@ export const trips = [
         excerpt: "Climbing many a mountain for a sunset...",
         content:
             "Join me on our one-week journey through Laos, exploring some of the beautiful landscapes and towns of this hidden gem in Southeast Asia.",
-        imageUrl: "/img/travel/laos/Laos-800.webp",
+        imageUrl: "/img/travel/laos/Laos-1800.webp",
     },
     {
         id: "thailand",
@@ -35,7 +35,7 @@ export const trips = [
         excerpt: "How much of Thailand can one see in two weeks?",
         content:
             "Join me to find out how much of Thailand we can cover in two weeks. We'll visit the mountains of the North, the beaches of the South, and the capital of Bangkok.",
-        imageUrl: "/img/travel/thailand/Thailand-800.webp",
+        imageUrl: "/img/travel/thailand/Thailand-1800.webp",
     },
     // {
     //     id: "vienna",
@@ -53,7 +53,7 @@ export const trips = [
         excerpt: "Ligurian coast in blistering summer heat",
         content:
             "Join me on a quick tour through the Ligurian coast's most picturesque cities, the Cinque Terre.",
-        imageUrl: "/img/travel/CinqueTerre-800.webp",
+        imageUrl: "/img/travel/CinqueTerre-1800.webp",
     },
     {
         id: "malta",
@@ -62,7 +62,7 @@ export const trips = [
         excerpt: "Exploring Malta",
         content:
             "Join me in exploring Malta, the EU's smallest Member State located in the middle of the Mediterranean.",
-        imageUrl: "/img/travel/Malta-800.webp",
+        imageUrl: "/img/travel/Malta-1800.webp",
     },
     {
         id: "albania",
@@ -71,7 +71,7 @@ export const trips = [
         excerpt: "Albania",
         content:
             "Join me on our one-week journey through Albania, where we tried to cover as much of this country as we could.",
-        imageUrl: "/img/travel/Albania-800.webp",
+        imageUrl: "/img/travel/Albania-1800.webp",
     },
     {
         id: "fiji",
@@ -80,6 +80,6 @@ export const trips = [
         excerpt: "Fiji",
         content:
             "Join me on a five-day tour to some of Fiji's tropical little islands.",
-        imageUrl: "/img/travel/Fiji-800.webp",
+        imageUrl: "/img/travel/Fiji-1800.webp",
     },
 ];
