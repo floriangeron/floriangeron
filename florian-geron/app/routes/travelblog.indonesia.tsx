@@ -660,6 +660,31 @@ export default function Indonesia() {
                         <figcaption className="text-center text-sm text-gray-600">Snorkling, Gili Trawangan</figcaption>
                         <br/><br/>
 
+                        After this snorkling trip, we decided to see for ourselves how easy it would be to spot turtles on our own. We rented some snorkling gear and went to the East side of Gili Trawangan. We were very happy to find that we could easily spot turtles who were grazing on the coral just off the coastline. We didn't bring our action camera with us for this, so you will have to take our word for it.<br/><br/>
+
+                        <div className="grid grid-cols-1 md:grid-cols-5 gap-2 my-6">
+                            <figure className="md:col-span-3">
+                                <Photo
+                                    src="travel/indonesia/gili/GiliBeach1"
+                                    alt="The beach, Gili Trawangan"
+                                    sizes="(min-width: 768px) 47vw, 100vw"
+                                    lightbox
+                                    className="w-full md:h-full md:object-cover shadow-lg cursor-pointer hover:scale-105 transition-transform duration-300"
+                                />
+                            </figure>
+                            <figure className="md:col-span-2">
+                                <Photo
+                                    src="travel/indonesia/gili/GiliBeach2"
+                                    alt="The beach, Gili Trawangan"
+                                    sizes="(min-width: 768px) 24vw, 100vw"
+                                    lightbox
+                                    className="w-full md:h-full md:object-cover shadow-lg cursor-pointer hover:scale-105 transition-transform duration-300"
+                                />
+                            </figure>
+                        </div>
+                        <figcaption className="text-center text-sm text-gray-600">The beach, Gili Trawangan</figcaption>
+                        <br/>
+
                         For our next side quest, we decided to take a <a href="https://maps.app.goo.gl/vdee2qN3iofGLJQy6" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">cooking class</a>. We prepared six separate dishes, going from the basic mi goreng and fried tempeh, to more niche dishes like gado-gado, yellow chicken curry, chicken taliwang, and our favorite of the evening, a dessert called klepon. The cooking class was a lot of fun with very friendly instructors. They didn't spend much time telling us about the culture behind the cuisine, but they helped us prepare tasty dishes and enjoyed both making and eating them.<br/>
 
                         <div className="grid md:grid-cols-3 gap-2">
@@ -693,6 +718,9 @@ export default function Indonesia() {
                         </div>
                         <figcaption className="text-center text-sm text-gray-600">Cooking Class, Gili Trawangan</figcaption>
                         <br/>
+
+                        - Add some stuff about partying on Gili T.<br/>
+                        - Add some concluding remarks.<br/>
 
 
 
@@ -744,15 +772,25 @@ export default function Indonesia() {
                         </CollapsibleReview>
 
                         <CollapsibleReview title="Gili Trawangan - Wajan Warung Sister Cafe" rating={4} scale="food">
-                            xxx.
+                            After visiting some Western places, we wanted to visit a local warung. We were happy with our choice, as the food was good and the service was friendly.
                             <br />
-                            Find it <a href="xxx" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
+                            Find it <a href="https://maps.app.goo.gl/w6YSgWpCM8ou8A9X9" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
                         </CollapsibleReview>
 
-                        <CollapsibleReview title="Gili Trawangan - Manna Bar & Resto" rating={4} scale="food">
-                            xxx.
+                        <CollapsibleReview title="Gili Trawangan - Manna Bar & Resto" rating={3.5} scale="food">
+                            We had dinner here. The food was good, but quite small portions so we had to order a second dish. The service was friendly and the vibe was good. The restaurant is part of a hotel, which has a nice pool area.
                             <br />
-                            Find it <a href="xxx" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
+                            Find it <a href="https://maps.app.goo.gl/GfQHsmHWmTMj9Ves8" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
+                            <br />
+                            <figure className="flex flex-col items-center">
+                                <Photo
+                                    src="travel/indonesia/gili/Manna"
+                                    alt="Manna Bar & Resto, Gili Trawangan"
+                                    className="w-full sm:w-[50%] rounded-lg shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
+                                    lightbox
+                                />
+                                <figcaption className="text-center text-sm text-gray-600">Manna Bar & Resto, Gili Trawangan</figcaption>
+                            </figure>
                         </CollapsibleReview>
 
                         <CollapsibleReview title="Gili Trawangan - Pesona Lounge" rating={4} scale="drink">
