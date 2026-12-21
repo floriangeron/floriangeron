@@ -614,7 +614,51 @@ export default function Indonesia() {
 
                         <AnimatedPhoto src="travel/indonesia/gili/Timelapse" alt="Timelapse of the sunset" className="w-full h-auto rounded-lg" /><br/>
 
-                        We spent our second day doing a snorkling trip around the Gili islands. We booked a tour with a local operator, which took us to three snorkling spots around the islands, as well as a stop on Gili Meno for lunch.<br/><br/>
+                        We spent our second day doing a snorkling trip around the Gili islands. We booked a tour with a local operator, which took us to three snorkling spots around the islands, as well as a stop on Gili Meno for lunch. The first stop of the tour was the "underwater sculptures" spot off the coast of Gili Meno. It's one of the most popular snorkling spots, but we really did not enjoy it due to the amount of people there. Next, we headed to two less busy spots, where we saw a lot of marine life, including a couple of sea turtles. As this was our first time snorkling in Indonesia, we were very excited about seeing these creatures. Little did we know that these would be the first of many turtles on our trip!<br/>
+                        We had lunch on the East side of Gili Meno. The tour operator dropped us off at a small restaurant, but after a quick google search, we discovered this was a tourist trap and that there was <a href="#zaya" onClick={(e) => handleTocClick(e, 'zaya')} className="text-blue-600 hover:underline">a better option</a> nearby. We had learned in Cambodia not to trust tour operators' recommendations, as they often lead to overpriced and subpar experiences, where they get commissions by bringing in tourists.<br/><br/>
+
+                        <div className="grid md:grid-cols-2 gap-2">
+                            <figure className="md:col-span-1">
+                                <Photo
+                                    src="travel/indonesia/gili/GiliSnorkle1"
+                                    alt="Snorkling, Gili Trawangan"
+                                    sizes="(min-width: 768px) 35vw, 100vw"
+                                    lightbox
+                                    className="w-full shadow-lg my-1 cursor-pointer hover:scale-105 transition-transform duration-300"
+                                />
+                            </figure>
+                            <figure className="md:col-span-1">
+                                <Photo
+                                    src="travel/indonesia/gili/GiliSnorkle2"
+                                    alt="Spotting a turtle, Gili Trawangan"
+                                    sizes="(min-width: 768px) 35vw, 100vw"
+                                    lightbox
+                                    className="w-full shadow-lg my-1 cursor-pointer hover:scale-105 transition-transform duration-300"
+                                />
+                            </figure>
+                        </div>
+                        <div className="grid md:grid-cols-2 gap-2">
+                            <figure className="md:col-span-1">
+                                <Photo
+                                    src="travel/indonesia/gili/GiliSnorkle3"
+                                    alt="Snorkling, Gili Trawangan"
+                                    sizes="(min-width: 768px) 35vw, 100vw"
+                                    lightbox
+                                    className="w-full shadow-lg my-1 cursor-pointer hover:scale-105 transition-transform duration-300"
+                                />
+                            </figure>
+                            <figure className="md:col-span-1">
+                                <Photo
+                                    src="travel/indonesia/gili/GiliSnorkle4"
+                                    alt="Snorkling, Gili Trawangan"
+                                    sizes="(min-width: 768px) 35vw, 100vw"
+                                    lightbox
+                                    className="w-full shadow-lg my-1 cursor-pointer hover:scale-105 transition-transform duration-300"
+                                />
+                            </figure>
+                        </div>
+                        <figcaption className="text-center text-sm text-gray-600">Snorkling, Gili Trawangan</figcaption>
+                        <br/>
 
 
 
@@ -659,7 +703,7 @@ export default function Indonesia() {
                             </figure>
                         </CollapsibleReview>
 
-                        <CollapsibleReview title="Gili Meno - Zaya Warung" rating={4.5} scale="food">
+                        <CollapsibleReview id='zaya' title="Gili Meno - Zaya Warung" rating={4.5} scale="food">
                             xxx.
                             <br />
                             Find it <a href="https://maps.app.goo.gl/2QG8dEg7fXrb7wiT8" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.

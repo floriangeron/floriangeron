@@ -1341,6 +1341,38 @@
    "1800": 1350
   }
  },
+ "travel/indonesia/gili/GiliSnorkle1": {
+  "w": 1800,
+  "h": 1012,
+  "v": {
+   "800": 800,
+   "1800": 1800
+  }
+ },
+ "travel/indonesia/gili/GiliSnorkle2": {
+  "w": 1800,
+  "h": 1012,
+  "v": {
+   "800": 800,
+   "1800": 1800
+  }
+ },
+ "travel/indonesia/gili/GiliSnorkle3": {
+  "w": 1800,
+  "h": 1012,
+  "v": {
+   "800": 800,
+   "1800": 1800
+  }
+ },
+ "travel/indonesia/gili/GiliSnorkle4": {
+  "w": 1800,
+  "h": 1012,
+  "v": {
+   "800": 800,
+   "1800": 1800
+  }
+ },
  "travel/indonesia/gili/JaliKitchen": {
   "w": 1350,
   "h": 1800,
