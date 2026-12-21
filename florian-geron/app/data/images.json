@@ -1341,6 +1341,30 @@
    "1800": 1350
   }
  },
+ "travel/indonesia/gili/GiliCooking1": {
+  "w": 1350,
+  "h": 1800,
+  "v": {
+   "800": 600,
+   "1800": 1350
+  }
+ },
+ "travel/indonesia/gili/GiliCooking2": {
+  "w": 1350,
+  "h": 1800,
+  "v": {
+   "800": 600,
+   "1800": 1350
+  }
+ },
+ "travel/indonesia/gili/GiliCooking3": {
+  "w": 1350,
+  "h": 1800,
+  "v": {
+   "800": 600,
+   "1800": 1350
+  }
+ },
  "travel/indonesia/gili/GiliSnorkle1": {
   "w": 1800,
   "h": 1012,
@@ -1422,6 +1446,22 @@
   }
  },
  "travel/indonesia/gili/Lumi7": {
+  "w": 1350,
+  "h": 1800,
+  "v": {
+   "800": 600,
+   "1800": 1350
+  }
+ },
+ "travel/indonesia/gili/Pesona1": {
+  "w": 1350,
+  "h": 1800,
+  "v": {
+   "800": 600,
+   "1800": 1350
+  }
+ },
+ "travel/indonesia/gili/Pesona2": {
   "w": 1350,
   "h": 1800,
   "v": {

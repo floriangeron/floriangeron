@@ -658,6 +658,40 @@ export default function Indonesia() {
                             </figure>
                         </div>
                         <figcaption className="text-center text-sm text-gray-600">Snorkling, Gili Trawangan</figcaption>
+                        <br/><br/>
+
+                        For our next side quest, we decided to take a <a href="https://maps.app.goo.gl/vdee2qN3iofGLJQy6" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">cooking class</a>. We prepared six separate dishes, going from the basic mi goreng and fried tempeh, to more niche dishes like gado-gado, yellow chicken curry, chicken taliwang, and our favorite of the evening, a dessert called klepon. The cooking class was a lot of fun with very friendly instructors. They didn't spend much time telling us about the culture behind the cuisine, but they helped us prepare tasty dishes and enjoyed both making and eating them.<br/>
+
+                        <div className="grid md:grid-cols-3 gap-2">
+                            <figure className="md:col-span-1">
+                                <Photo
+                                    src="travel/indonesia/gili/GiliCooking1"
+                                    alt="Cooking Class, Gili Trawangan"
+                                    sizes="(min-width: 768px) 35vw, 100vw"
+                                    lightbox
+                                    className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
+                                />
+                            </figure>
+                            <figure className="md:col-span-1">
+                                <Photo
+                                    src="travel/indonesia/gili/GiliCooking2"
+                                    alt="Cooking Class, Gili Trawangan"
+                                    sizes="(min-width: 768px) 35vw, 100vw"
+                                    lightbox
+                                    className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
+                                />
+                            </figure>
+                            <figure className="md:col-span-1">
+                                <Photo
+                                    src="travel/indonesia/gili/GiliCooking3"
+                                    alt="Cooking Class, Gili Trawangan"
+                                    sizes="(min-width: 768px) 35vw, 100vw"
+                                    lightbox
+                                    className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
+                                />
+                            </figure>
+                        </div>
+                        <figcaption className="text-center text-sm text-gray-600">Cooking Class, Gili Trawangan</figcaption>
                         <br/>
 
 
@@ -704,7 +738,7 @@ export default function Indonesia() {
                         </CollapsibleReview>
 
                         <CollapsibleReview id='zaya' title="Gili Meno - Zaya Warung" rating={4.5} scale="food">
-                            xxx.
+                            We had lunch here on our snorkling trip. We got dropped off at the East coast of Meno but decided to go a little inland to visit this warung, as it has good reviews on Google. It is a little restaurant, but we were happy with our choice, as the food was nice and the service was friendly and laid back.
                             <br />
                             Find it <a href="https://maps.app.goo.gl/2QG8dEg7fXrb7wiT8" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
                         </CollapsibleReview>
@@ -722,9 +756,31 @@ export default function Indonesia() {
                         </CollapsibleReview>
 
                         <CollapsibleReview title="Gili Trawangan - Pesona Lounge" rating={4} scale="drink">
-                            xxx.
+                            We had a drink at the beach lounge of this bar. The service was friendly, the drinks were good, and the vibe was excellent.
                             <br />
                             Find it <a href="xxx" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
+                            <div className="grid md:grid-cols-2 gap-2">
+                            <figure className="md:col-span-1">
+                                <Photo
+                                    src="travel/indonesia/gili/Pesona1"
+                                    alt="Pesona Lounge, Gili Trawangan"
+                                    sizes="(min-width: 768px) 35vw, 100vw"
+                                    lightbox
+                                    className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
+                                />
+                            </figure>
+                            <figure className="md:col-span-1">
+                                <Photo
+                                    src="travel/indonesia/gili/Pesona2"
+                                    alt="Pesona Lounge, Gili Trawangan"
+                                    sizes="(min-width: 768px) 35vw, 100vw"
+                                    lightbox
+                                    className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
+                                />
+                            </figure>
+                        </div>
+                        <figcaption className="text-center text-sm text-gray-600">Pesona Lounge, Gili Trawangan</figcaption>
+                        <br/>
                         </CollapsibleReview>
 
                         {/* Lombok */}
