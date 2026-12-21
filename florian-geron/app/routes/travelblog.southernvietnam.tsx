@@ -84,16 +84,6 @@ export default function SouthernVietnam() {
                 details.group[open] .chev {
                     transform: rotate(180deg);
                 }
-                details.group .collapsible-body {
-                    max-height: 0;
-                    overflow: hidden;
-                    transition: max-height 1000ms ease, opacity 200ms ease;
-                    opacity: 0;
-                }
-                details.group[open] .collapsible-body {
-                    max-height: 2000px;
-                    opacity: 1;
-                }
                 /* Ensure images inside the article scale on narrow screens */
                 main img {
                     max-width: 100%;
