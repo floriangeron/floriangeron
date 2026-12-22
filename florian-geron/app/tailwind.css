@@ -13,6 +13,24 @@ body {
 
 
 
+/* Reviews (<details className="group"> with a .collapsible-body): the body fades
+   and slides in when opened. There is no height limit, so a long review (photos
+   stacked on a phone) is never cut off. */
+details.group[open] .collapsible-body {
+  animation: review-open 350ms ease-out;
+}
+@keyframes review-open {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  details.group[open] .collapsible-body {
+    animation: none;
+  }
+}
+
 @layer base {
   :root {
     --background: 0 0% 100%;
