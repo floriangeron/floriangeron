@@ -260,32 +260,8 @@ export default function Indonesia() {
                                 As we were flying out of Bali, but didn't want to stay on Bali proper for our last days, we decided to spend our last days on one of the nearby islands, either Nusa Lembongan or Nusa Penida. Nusa Lembongan is known for its relaxed beach vibe, while Nusa Penida offers more adventurous exploration with dramatic cliffs and scenic viewpoints. We knew we wanted to visit the scenic viewpoints on Nusa Penida, like Kelingking Beach and Angel's Billabong, so the question was whether we wanted to visit these sites as day trips from Nusa Lembongang or stay on Nusa Penida itself. Nusa Penida is less developed and has less going on than on the backpacker-friendly beach getaway Nusa Lembongan, but it allows you to fully experience the island's natural beauty without the need for long day trips. More importantly, it allows you to visit the scenic viewpoints early in the morning and late in the afternoon, when the day tourist aren't there. As we had already had the backpacker party island experience on Gili Trawangan, we decided to go for Nusa Penida in this case.
                             </li>
                         </ul>
-                        <br/>
-                        <h3 id="field-notes" className="text-2xl font-bold mb-4">Field notes</h3>
-                        A short summary of my main takes from this trip:
-                        <ul className="list-disc pl-5 space-y-1">
-                            <li>
-                                <strong>What we would do differently: </strong><br/>
-                                1. We stayed on Gili Trawangan for 6 nights. While we would still spend 6 nights on the Gili islands, looking back we would've preferred spending 3/4 nights on Gili Trawangan, spending the remaining 2/3 nights on Gili Meno or Gili Air.
-                                2. We would spend more time in Lombok, especially in the interior of the island. We also wouldn't mind spending another day in Kuta Lombok.<br/>
-                                3. We would book an even more luxurious boat to explore Komodo National Park. We were happy with our boat, but we wouldn't book the same one again.<br/>
-                                4. We would recommend not to rent a scooter on Nusa Penida, unless you're an experienced scooter driver. More on this below.
-                            </li>
-                            <li>
-                                <strong>Budget: </strong><br/>
-                                We expected the trip to be relatively affordable, especially after our experiences in other places in Southeast Asia like Thailand, Laos, and Cambodia. We found that Indonesia was generally more expensive than these places. In Thailand, it is easy to find extremely low-cost options in tourist areas, which we found more challenging in Indonesia. To be fair, we also did not have any stomach issues this time around, which might be a result of us going to more expensive restaurants. However, this impression extends beyond just food and includes accommodation and retail costs as well. One thing that remained quite affordable was local transportation, such as taxis and scooters.
-                            </li>
-                            <li>
-                                <strong>Best meal: </strong><br/>
-                                Fabriche (esp Negroni with prosecco instead of gin)
-                                Beach dinner by Lumi
-                            </li>
-                            <li>
-                                <strong>Biggest surprise: </strong><br/>
-                                We were surprised how difficult it was to find authentic Indonesian experiences, including cuisinge and local culture. Most of what we saw was heavily westernized and catered to tourists rather than locals. Most restaurants would sell Western food and play Western music, for example, even in areas that were not heavily touristic.
-                            </li>
-                        </ul>
                         <br/><br/>
+                        
 
                         {/* Bali */}
                         <h2 id="bali" className="text-4xl font-bold mb-4">Bali</h2>
@@ -517,7 +493,7 @@ export default function Indonesia() {
                         {/* Gili Islands */}
                         <h2 id="gili-islands" className="text-4xl font-bold mb-4">Gili Islands</h2>
 
-                        After a smooth boat ride from Padangbai, we arrived at Gili Trawangan. The boat ride was exactly one Shrek long: The movie Shrek was shown on the boat's TV screens. We took the ferry by XXX and can highly recommend them. The boat was clean, the organization was smooth, and Shrek is always a good decision.<br/><br/>
+                        After a smooth boat ride from Padangbai, we arrived at Gili Trawangan. The boat ride was exactly one Shrek long: The movie Shrek was shown on the boat's TV screens. We took the ferry by Ekajaya and can highly recommend them. The boat was clean, the organization was smooth, and Shrek is always a good decision.<br/><br/>
 
                         We decided to stay at PinkCoco for our time on Gili Trawangan. We booked this hotel as it sits inbetween the liverly party scene on the East of the island and the calmer West side of the island. We were very happy with our choice, as we could enjoy the party scene when we wanted to, but also retreat to a quiet and relaxing hotel when we wanted to. The only downside was that the beach area at the hotel is not swimmable.<br/><br/>
 
@@ -709,9 +685,7 @@ export default function Indonesia() {
                         <figcaption className="text-center text-sm text-gray-600">Cooking Class, Gili Trawangan</figcaption>
                         <br/>
 
-                        - Add some stuff about partying on Gili T.<br/>
-                        - Add some concluding remarks.<br/>
-
+                        Between the three Gili islands, Gili Trawangan is known for its party scene. As we stayed on the South side of the island and usually headed home after dinner, we didn't notice too much of the nightlife. Until one evening, when we stayed out late and discovered things only get going at around 11 PM. The secret seems to be that you need to find the one bar where everyone is hanging out. On our evening out, that was a bar on the beach with tens of beer pong tables. The Gili nightlife scene is very fun and you'll be sure to meet interesting people.<br/><br/>
 
 
                         <h3 id="gili-food-drinks" className="text-2xl font-bold mb-4">Food & Drinks Reviews</h3>
@@ -825,6 +799,34 @@ export default function Indonesia() {
                         <h2 id="nusa-penida" className="text-4xl font-bold mb-4">Nusa Penida</h2>
 
                         <h3 id="penida-food-drinks" className="text-2xl font-bold mb-4">Food & Drinks Reviews</h3>
+
+                        {/*field notes */}
+                        <h2 id="field-notes" className="text-4xl font-bold mb-4">Field notes</h2>
+                        <h3 id="lessons" className="text-2xl font-bold mb-4">What we would do differently</h3>
+                        <ol className="list-decimal pl-5 space-y-2 mb-4">
+                            <li>We stayed on Gili Trawangan for 6 nights. While we would still spend 6 nights on the Gili islands, looking back we would've preferred spending 3/4 nights on Gili Trawangan, spending the remaining 2/3 nights on Gili Meno or Gili Air.</li>
+                            <li>We would spend more time in Lombok, especially in the interior of the island. We also wouldn't mind spending another day in Kuta Lombok.</li>
+                            <li>We would book an even more luxurious boat to explore Komodo National Park. We were happy with our boat, but we wouldn't book the same one again.</li>
+                            <li>We would recommend not to rent a scooter on Nusa Penida, unless you're an experienced scooter driver.</li>
+                        </ol>
+                        <h3 id="takeaways" className="text-2xl font-bold mb-4">Other takeaways</h3>
+                        A short summary of my main takes from this trip:
+                        <ul className="list-disc pl-5 space-y-1">
+                            <li>
+                                <strong>Budget: </strong><br/>
+                                We expected the trip to be relatively affordable, especially after our experiences in other places in Southeast Asia like Thailand, Laos, and Cambodia. We found that Indonesia was generally more expensive than these places. In Thailand, it is easy to find extremely low-cost options in tourist areas, which we found more challenging in Indonesia. To be fair, we also did not have any stomach issues this time around, which might be a result of us going to more expensive restaurants. However, this impression extends beyond just food and includes accommodation and retail costs as well. One thing that remained quite affordable was local transportation, such as taxis and scooters.
+                            </li>
+                            <li>
+                                <strong>Best meal: </strong><br/>
+                                Fabriche (esp Negroni with prosecco instead of gin)
+                                Beach dinner by Lumi
+                            </li>
+                            <li>
+                                <strong>Biggest surprise: </strong><br/>
+                                We were surprised how difficult it was to find authentic Indonesian experiences, including cuisinge and local culture. Most of what we saw was heavily westernized and catered to tourists rather than locals. Most restaurants would sell Western food and play Western music, for example, even in areas that were not heavily touristic.
+                            </li>
+                        </ul>
+                        <br/><br/>
 
                         {/* Hotels */}
                         <h2 id="hotels" className="text-4xl font-bold mb-4">Hotel Reviews</h2>
@@ -1056,6 +1058,9 @@ export default function Indonesia() {
                                 </li>
                                 <li>
                                     <a href="#nusa-penida" onClick={(e) => handleTocClick(e, 'nusa-penida')} className="block w-full text-left pl-20 font-bold hover:underline">Nusa Penida</a>
+                                </li>
+                                <li>
+                                    <a href="#field-notes" onClick={(e) => handleTocClick(e, 'field-notes')} className="block w-full text-left pl-20 font-bold hover:underline">Field Notes</a>
                                 </li>
                                 <li>
                                     <a href="#hotels" onClick={(e) => handleTocClick(e, 'hotels')} className="block w-full text-left pl-20 font-bold hover:underline">Hotel Reviews</a>
