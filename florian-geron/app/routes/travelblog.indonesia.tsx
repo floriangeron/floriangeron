@@ -886,21 +886,23 @@ export default function Indonesia() {
                             <figcaption className="text-center text-sm text-gray-600">Xeno Fit, Kuta Lombok</figcaption>
                         </figure>
                         <br/>
-                        
-
-                        
 
                         <h3 id="lombok-tetebatu" className="text-2xl font-bold mb-4">Tetebatu</h3>
+
+                        We booked a day trip to Tetebatu, in Lombok's interior, from Kuta Lombok. If we had more time we would've stayed more inland, but given our time constraints we decided to do a day trip instead. This meant a 1.5 hour drive each way, though this was worth experiencing the lush interior of the island.<br/><br/>
+
+                        We booked a walking tour that took us to some of Tetebatu's main highlights, 
+
                         <h3 id="lombok-food-drinks" className="text-2xl font-bold mb-4">Food & Drinks Reviews</h3>
 
                         <CollapsibleReview title="Kuta Lombok - Thai Thai Bar and Kitchen" rating={3.5} scale="food">
-                            This is the first food we had after being consigned to the limited food options on Gili Trawangan for a week. We decided to go for Thai, as its our favorite cuisine. The food here was good, but not exceptional.
+                            This is the first food we had after being consigned to the limited food options on Gili Trawangan for a week. We decided to go for Thai, as its our favorite cuisine. The food here was good, but not exceptional, and rather expensive for Lombok.
                             <br />
                             Find it <a href="https://maps.app.goo.gl/JS1kpF7X3yztJZoN7" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
                         </CollapsibleReview>
                         
                         <CollapsibleReview title="Kuta Lombok - Cantina Mexicana" rating={3.5} scale="food">
-                            As we had some amazing Mexican food in Laos, we wanted to find out if they can make good Mexican food all around Southeast Asia, or if we had just gotten lucky. We visited this restaurant, and we soon found out this was closer to a party place than a restaurant, with loud music and a lively vibe. The food was good and the cocktails were nice, but we wouldn't go back as it was somewhat mediocre.
+                            As we had some amazing Mexican food in Laos, we wanted to find out if they can make good Mexican food all around Southeast Asia, or if we had just gotten lucky. We visited this restaurant, and we soon found out this was closer to a party place than a restaurant, with loud music and a lively vibe. The food was good, though not tasting particularly authentically Mexican, and the cocktails were great. We would go back for a fun evening with great cocktails and a good vibe, but not for the food per se.
                             <br />
                             Find it <a href="https://maps.app.goo.gl/rZ8PrAeWo8fmwds97" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
                             <figure className="flex flex-col items-center">
@@ -914,8 +916,9 @@ export default function Indonesia() {
                             </figure>
                         </CollapsibleReview>
 
-                        <CollapsibleReview title="Mana Eco Retreat" rating={4.5} scale="food">
-                            This eco retreat is located just off the main road in Kuta Lombok and offers accommodations with services like yoga lessons, massages, and other wellness activities. We had breakfast here twice, and we were very happy with the food and the overall relaxing vibe, which was a nice escape fro the busy streets of Kuta Lombok. If you're into wellness, this could be a great place to stay.
+                        <CollapsibleReview title="Mana Eco Retreat" rating={5} scale="food">
+                            This eco retreat is located just off the main road in Kuta Lombok and offers accommodation with services like yoga lessons, massages, and other wellness activities. We had breakfast here twice, and we were very happy with the food and the overall relaxing vibe, which was a nice escape from the busy streets of Kuta Lombok. If it wasn't fully booked, we would have stayed here.<br/>
+                            The restaurant is one of the few places that offers a vegan menu, which was great for Francesca as she cannot eat eggs. She was able to eat some pastries here, which was amazing for her. We also had coffee with plant milk, which was somewhat rare in Indonesia.
                             <br />
                             Find it <a href="https://maps.app.goo.gl/8wACCeMSc2e75zUJ6" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
                             <figure className="flex flex-col items-center">
@@ -986,8 +989,8 @@ export default function Indonesia() {
                         <ol className="list-decimal pl-5 space-y-2 mb-4">
                             <li>We stayed on Gili Trawangan for 6 nights. While we would still spend 6 nights on the Gili islands, looking back we would've preferred spending 3/4 nights on Gili Trawangan, spending the remaining 2/3 nights on Gili Meno or Gili Air.</li>
                             <li>We would spend more time in Lombok, especially in the interior of the island. We also wouldn't mind spending another day in Kuta Lombok.</li>
-                            <li>We would book an even more luxurious boat to explore Komodo National Park. We were happy with our boat, but we wouldn't book the same one again.</li>
-                            <li>We would recommend not to rent a scooter on Nusa Penida, unless you're an experienced scooter driver.</li>
+                            <li>We would book an even more luxurious boat to explore Komodo National Park. We were happy with our boat, but we wouldn't book the same one again (which is a choice based on personal preferences).</li>
+                            <li>We would recommend not to rent a scooter on Nusa Penida, unless you're an experienced scooter driver. For Francesca, who had a scooter while growing up as a teenager, driving around on Nusa Penida was feasible. However, for Florian, who only drives a scooter on holidays, this was a bit too ambitious due to the many potholes and unpaved roads on the island.</li>
                         </ol>
                         <h3 id="takeaways" className="text-2xl font-bold mb-4">Other takeaways</h3>
                         A short summary of my main takes from this trip:
