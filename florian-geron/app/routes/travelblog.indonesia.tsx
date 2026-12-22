@@ -774,27 +774,27 @@ export default function Indonesia() {
                             <br />
                             Find it <a href="xxx" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
                             <div className="grid md:grid-cols-2 gap-2">
-                            <figure className="md:col-span-1">
-                                <Photo
-                                    src="travel/indonesia/gili/Pesona1"
-                                    alt="Pesona Lounge, Gili Trawangan"
-                                    sizes="(min-width: 768px) 35vw, 100vw"
-                                    lightbox
-                                    className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                />
-                            </figure>
-                            <figure className="md:col-span-1">
-                                <Photo
-                                    src="travel/indonesia/gili/Pesona2"
-                                    alt="Pesona Lounge, Gili Trawangan"
-                                    sizes="(min-width: 768px) 35vw, 100vw"
-                                    lightbox
-                                    className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                />
-                            </figure>
-                        </div>
-                        <figcaption className="text-center text-sm text-gray-600">Pesona Lounge, Gili Trawangan</figcaption>
-                        <br/>
+                                <figure className="md:col-span-1">
+                                    <Photo
+                                        src="travel/indonesia/gili/Pesona1"
+                                        alt="Pesona Lounge, Gili Trawangan"
+                                        sizes="(min-width: 768px) 35vw, 100vw"
+                                        lightbox
+                                        className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
+                                    />
+                                </figure>
+                                <figure className="md:col-span-1">
+                                    <Photo
+                                        src="travel/indonesia/gili/Pesona2"
+                                        alt="Pesona Lounge, Gili Trawangan"
+                                        sizes="(min-width: 768px) 35vw, 100vw"
+                                        lightbox
+                                        className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
+                                    />
+                                </figure>
+                            </div>
+                            <figcaption className="text-center text-sm text-gray-600">Pesona Lounge, Gili Trawangan</figcaption>
+                            <br/>
                         </CollapsibleReview>
 
                         {/* Lombok */}
@@ -873,6 +873,19 @@ export default function Indonesia() {
 
                         <PhotoCarousel images={bukitMureseImages} itemClassName="basis-[90%] pl-1 lg:basis-[40%]" />
                         <br/><br/>
+
+                        We stayed at Kokoi Villas, which was just up the road from Xeno gym. This gym is very popular with tourists and expats due to its unique architecture. I decided to visit for a quick gym session, but the gym was rather busy with a limited number of machines and space. What's more, the gym is basically an outdoor gym, and I found working out in 30+ degrees Celsius rather challenging, so I wouldn't necessarily recommend going unless if you're used to this kind of heat.<br/><br/>
+
+                        <figure className="flex flex-col items-center">
+                            <Photo
+                                src="travel/indonesia/lombok/Gym"
+                                alt="Xeno Fit, Kuta Lombok"
+                                className="w-full sm:w-[50%] shadow-lg my-1 cursor-pointer hover:scale-105 transition-transform duration-300"
+                                lightbox
+                            />
+                            <figcaption className="text-center text-sm text-gray-600">Xeno Fit, Kuta Lombok</figcaption>
+                        </figure>
+                        <br/>
                         
 
                         
@@ -880,28 +893,67 @@ export default function Indonesia() {
                         <h3 id="lombok-tetebatu" className="text-2xl font-bold mb-4">Tetebatu</h3>
                         <h3 id="lombok-food-drinks" className="text-2xl font-bold mb-4">Food & Drinks Reviews</h3>
 
-                        <CollapsibleReview title="Kuta Lombok - Thai Thai Bar and Kitchen" rating={4} scale="food">
-                            xxx
+                        <CollapsibleReview title="Kuta Lombok - Thai Thai Bar and Kitchen" rating={3.5} scale="food">
+                            This is the first food we had after being consigned to the limited food options on Gili Trawangan for a week. We decided to go for Thai, as its our favorite cuisine. The food here was good, but not exceptional.
                             <br />
                             Find it <a href="https://maps.app.goo.gl/JS1kpF7X3yztJZoN7" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
                         </CollapsibleReview>
                         
-                        <CollapsibleReview title="Kuta Lombok - Cantina Mexicana" rating={4} scale="food">
-                            xxx
+                        <CollapsibleReview title="Kuta Lombok - Cantina Mexicana" rating={3.5} scale="food">
+                            As we had some amazing Mexican food in Laos, we wanted to find out if they can make good Mexican food all around Southeast Asia, or if we had just gotten lucky. We visited this restaurant, and we soon found out this was closer to a party place than a restaurant, with loud music and a lively vibe. The food was good and the cocktails were nice, but we wouldn't go back as it was somewhat mediocre.
                             <br />
                             Find it <a href="https://maps.app.goo.gl/rZ8PrAeWo8fmwds97" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
+                            <figure className="flex flex-col items-center">
+                                <Photo
+                                    src="travel/indonesia/lombok/CantinaMexicana"
+                                    alt="Cantina Mexicana, Kuta Lombok"
+                                    className="w-full sm:w-[50%] shadow-lg my-1 cursor-pointer hover:scale-105 transition-transform duration-300"
+                                    lightbox
+                                />
+                                <figcaption className="text-center text-sm text-gray-600">Cantina Mexicana, Kuta Lombok</figcaption>
+                            </figure>
                         </CollapsibleReview>
 
-                        <CollapsibleReview title="Mana Eco Retreat" rating={4} scale="food">
-                            xxx
+                        <CollapsibleReview title="Mana Eco Retreat" rating={4.5} scale="food">
+                            This eco retreat is located just off the main road in Kuta Lombok and offers accommodations with services like yoga lessons, massages, and other wellness activities. We had breakfast here twice, and we were very happy with the food and the overall relaxing vibe, which was a nice escape fro the busy streets of Kuta Lombok. If you're into wellness, this could be a great place to stay.
                             <br />
                             Find it <a href="https://maps.app.goo.gl/8wACCeMSc2e75zUJ6" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
+                            <figure className="flex flex-col items-center">
+                                <Photo
+                                    src="travel/indonesia/lombok/Mana"
+                                    alt="Mana Eco Retreat, Kuta Lombok"
+                                    className="w-full sm:w-[50%] shadow-lg my-1 cursor-pointer hover:scale-105 transition-transform duration-300"
+                                    lightbox
+                                />
+                                <figcaption className="text-center text-sm text-gray-600">Mana Eco Retreat, Kuta Lombok</figcaption>
+                            </figure>
                         </CollapsibleReview>
 
-                        <CollapsibleReview title="Kuta Lombok - The Shack" rating={4} scale="food">
-                            xxx
+                        <CollapsibleReview title="Kuta Lombok - The Shack" rating={4.5} scale="food">
+                            The Shack is a pizza restaurant located in the center of Kuta Lombok. We were very happy with our experience here, as the food was great and the vibe was nice too. We would recommend for anyone who wants a good pizza in Kuta Lombok.
                             <br />
                             Find it <a href="https://maps.app.goo.gl/KnhL9BDpDkQvcTKT9" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
+                            <div className="grid md:grid-cols-2 gap-2">
+                                <figure className="md:col-span-1">
+                                    <Photo
+                                        src="travel/indonesia/lombok/TheShack1"
+                                        alt="The Shack, Kuta Lombok"
+                                        sizes="(min-width: 768px) 35vw, 100vw"
+                                        lightbox
+                                        className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
+                                    />
+                                </figure>
+                                <figure className="md:col-span-1">
+                                    <Photo
+                                        src="travel/indonesia/lombok/TheShack2"
+                                        alt="The Shack, Kuta Lombok"
+                                        sizes="(min-width: 768px) 35vw, 100vw"
+                                        lightbox
+                                        className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
+                                    />
+                                </figure>
+                            </div>
+                            <figcaption className="text-center text-sm text-gray-600">The Shack, Kuta Lombok</figcaption>
                         </CollapsibleReview>
 
                         <CollapsibleReview title="Kuta Lombok - Ryan Cafe" rating={4} scale="food">
@@ -909,15 +961,15 @@ export default function Indonesia() {
                             <br />
                             Find it <a href="https://maps.app.goo.gl/rNtF6ybakbX9DJv19" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
                             <figure className="flex flex-col items-center">
-                            <Photo
-                                src="travel/indonesia/lombok/Ryan1"
-                                alt="Ryan Cafe, Lombok"
-                                className="w-full sm:w-[100%] shadow-lg my-1 cursor-pointer hover:scale-105 transition-transform duration-300"
-                                lightbox
-                            />
-                            <figcaption className="text-center text-sm text-gray-600">Ryan Cafe, Lombok</figcaption>
-                        </figure>
-                        <br/>
+                                <Photo
+                                    src="travel/indonesia/lombok/Ryan1"
+                                    alt="Ryan Cafe, Lombok"
+                                    className="w-full sm:w-[100%] shadow-lg my-1 cursor-pointer hover:scale-105 transition-transform duration-300"
+                                    lightbox
+                                />
+                                <figcaption className="text-center text-sm text-gray-600">Ryan Cafe, Lombok</figcaption>
+                            </figure>
+                            <br/>
                         </CollapsibleReview>
 
                         {/* Komodo National Park */}
@@ -1032,7 +1084,7 @@ export default function Indonesia() {
                         <HotelReview
                             headingId="hotel-3"
                             title="Gili Trawangan: PinkCoco"
-                            overallRating={4.5}
+                            overallRating={4}
                             categories={[
                                 { title: 'Staff', rating: 8 },
                                 { title: 'Facilities', rating: 8 },
@@ -1107,21 +1159,54 @@ export default function Indonesia() {
                         </HotelReview>
 
                         <HotelReview
-                            headingId="hotel-1"
+                            headingId="hotel-4"
                             title="Kuta Lombok: Kokoi Villas"
                             overallRating={4.5}
                             categories={[
-                                { title: 'Staff', rating: null },
-                                { title: 'Facilities', rating: null },
-                                { title: 'Cleanliness', rating: null },
-                                { title: 'Comfort', rating: null },
-                                { title: 'Location', rating: null },
-                                { title: 'Value for Money', rating: null },
+                                { title: 'Staff', rating: 7 },
+                                { title: 'Facilities', rating: 9 },
+                                { title: 'Cleanliness', rating: 9 },
+                                { title: 'Comfort', rating: 9 },
+                                { title: 'Location', rating: 7 },
+                                { title: 'Value for Money', rating: 9 },
                             ]}
                         >
-                            xxx.<br/>
+                            We stayed at Kokoi Villas for three nights. Overall we were very happy with our stay here, as we had a cute villa all to ourselves, with a small pool area, an outdoor bathroom, and an outdoor living area. The villa was clean and well-maintained, and far enough from the main street so that we did not hear the loud traffic.<br/>
+                            The only note is that we had to wait 15 minutes after arriving as there was no staff present when we arrived.<br/>
+                            We have a small anecdote about our stay here: On our final night, at about 3 AM, we were woken up by the sound of shaking glass. I was fast asleep with earbuds in, so by the time I had fully woken up, the sounds was already gone. I assumed there had been monkeys on the roof, so I went back to sleep. Luckily, Francesca was a bit smarter, and realized it had actually been the glass of the windows shaking due to an earthquake! I had slept through a magnitude 5 earthquake, but Francesca was wide awake and checking her smartphone every 5 minutes for updates.<br/>
                             Find it <a href="https://maps.app.goo.gl/pBNZ7jJNf6jBUpoW6" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
                             <br />
+                            <div className="grid md:grid-cols-3 gap-2">
+                                <figure className="md:col-span-1">
+                                    <Photo
+                                        src="travel/indonesia/lombok/Kokoi1"
+                                        alt="Kokoi Villas, Kuta Lombok"
+                                        sizes="(min-width: 768px) 35vw, 100vw"
+                                        lightbox
+                                        className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
+                                    />
+                                </figure>
+                                <figure className="md:col-span-1">
+                                    <Photo
+                                        src="travel/indonesia/lombok/Kokoi2"
+                                        alt="Kokoi Villas, Kuta Lombok"
+                                        sizes="(min-width: 768px) 35vw, 100vw"
+                                        lightbox
+                                        className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
+                                    />
+                                </figure>
+                                <figure className="md:col-span-1">
+                                    <Photo
+                                        src="travel/indonesia/lombok/Kokoi3"
+                                        alt="Kokoi Villas, Kuta Lombok"
+                                        sizes="(min-width: 768px) 35vw, 100vw"
+                                        lightbox
+                                        className="w-full shadow-lg my-6 cursor-pointer hover:scale-105 transition-transform duration-300"
+                                    />
+                                </figure>
+                            </div>
+                            <figcaption className="text-center text-sm text-gray-600">Kokoi Villas, Kuta Lombok</figcaption>
+                            <br/>
                         </HotelReview>
 
                         <HotelReview
