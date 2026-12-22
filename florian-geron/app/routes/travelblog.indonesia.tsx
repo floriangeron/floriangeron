@@ -46,6 +46,18 @@ const lumiDinnerImages: CarouselPhoto[] = [
     { src: "travel/indonesia/gili/Lumi7", caption: "Lumi, Gili Trawangan" },
 ];
 
+const bukitMureseImages: CarouselPhoto[] = [
+    { src: "travel/indonesia/lombok/Bukit1", caption: "Bukit Murese, Lombok" },
+    { src: "travel/indonesia/lombok/Bukit2", caption: "Bukit Murese, Lombok" },
+    { src: "travel/indonesia/lombok/Bukit3", caption: "Bukit Murese, Lombok" },
+    { src: "travel/indonesia/lombok/Bukit4", caption: "Bukit Murese, Lombok" },
+    { src: "travel/indonesia/lombok/Bukit5", caption: "Bukit Murese, Lombok" },
+    { src: "travel/indonesia/lombok/Bukit6", caption: "Bukit Murese, Lombok" },
+    { src: "travel/indonesia/lombok/Bukit7", caption: "Bukit Murese, Lombok" },
+    { src: "travel/indonesia/lombok/Bukit8", caption: "Bukit Murese, Lombok" },
+    { src: "travel/indonesia/lombok/Bukit9", caption: "Bukit Murese, Lombok" },
+];
+
 export default function Indonesia() {
     // configurable font size class for paragraph content (Tailwind)
     // Start at the default so server and browser render the same HTML, then apply the saved choice.
@@ -788,9 +800,125 @@ export default function Indonesia() {
                         {/* Lombok */}
                         <h2 id="lombok" className="text-4xl font-bold mb-4">Lombok</h2>
 
+                        The only way to get to Lombok from Gili Trawangan is by boat. There weren't many options, so we booked a slow boat, which to be honest went smoothly. We got off at Bangsal, where we took a taxi to Kuta Lombok. <br/>
+                        We only stayed in Lombok for three nights, only giving us two full days. We spent one day exploring the beaches around Kuta Lombok, and the other day visiting the interior of the island.<br/><br/>
+
                         <h3 id="lombok-kuta" className="text-2xl font-bold mb-4">Kuta Lombok</h3>
+
+                        As we wanted to explore the beaches around Kuta Lombok, we rented a scooter. It took us some time to find a scooter we were happy with, as initially we wanted a 50cc scooter. We tried three rentals before we realized that no rental stocks 50cc scooters, so we ended up renting a 110cc scooter, the Honda Scoopy. We were happy with this scooter, as it was easy to drive and had enough power to get us up and down the hills around the island.<br/><br/>
+
+                        Our first stop was Mawun beach. This was the least crowded beach of the day, which made it a good spot to relax. We got approached by local children who wanted to sell us stuff. They can be quite persistent, which can be a bit annoying, as you want to help them out, but you also know you shouldn't buy from them, as this encourages their guardians to have them to do this instead of going to school.<br/><br/>
+
+                        <div className="grid md:grid-cols-2 gap-2">
+                            <figure className="md:col-span-1">
+                                <Photo
+                                    src="travel/indonesia/lombok/Mawun1"
+                                    alt="Mawun Beach, Lombok"
+                                    className="w-full shadow-lg my-1 cursor-pointer hover:scale-105 transition-transform duration-300"
+                                    lightbox
+                                />
+                            </figure>
+                            <figure className="md:col-span-1">
+                                <Photo
+                                    src="travel/indonesia/lombok/Mawun2"
+                                    alt="Mawun Beach, Lombok"
+                                    className="w-full shadow-lg my-1 cursor-pointer hover:scale-105 transition-transform duration-300"
+                                    lightbox
+                                />
+                            </figure>
+                        </div>
+                        <figure className="flex flex-col items-center">
+                            <Photo
+                                src="travel/indonesia/lombok/Mawun3"
+                                alt="Mawun Beach, Lombok"
+                                className="w-full sm:w-[100%] shadow-lg my-1 cursor-pointer hover:scale-105 transition-transform duration-300"
+                                lightbox
+                            />
+                        </figure>
+                        <figcaption className="text-center text-sm text-gray-600">Mawun Beach, Lombok</figcaption>
+                        <br/>
+
+                        After a drink and a swim at Mawun beach, we headed to Selong Belanak beach. This beach is known for its long stretch of white sand, making it perfect for learning to surf. The water was filled with tourists learning to surf, which made it a bit crowded. We rented two sunbeds and had lunch at the beach.<br/><br/>
+
+                        <figure className="flex flex-col items-center">
+                            <Photo
+                                src="travel/indonesia/lombok/Selong"
+                                alt="Selong Belanak Beach, Lombok"
+                                className="w-full sm:w-[100%] shadow-lg my-1 cursor-pointer hover:scale-105 transition-transform duration-300"
+                                lightbox
+                            />
+                            <figcaption className="text-center text-sm text-gray-600">Selong Belanak Beach, Lombok</figcaption>
+                        </figure>
+                        <br/>
+
+                        Finally, we headed to Tempah beach. We only stayed here for a short time, as we had plans to watch sunset at a special place.<br/><br/>
+
+                        <figure className="flex flex-col items-center">
+                            <Photo
+                                src="travel/indonesia/lombok/Tampah"
+                                alt="Tampah Beach, Lombok"
+                                className="w-full sm:w-[100%] shadow-lg my-1 cursor-pointer hover:scale-105 transition-transform duration-300"
+                                lightbox
+                            />
+                            <figcaption className="text-center text-sm text-gray-600">Tampah Beach, Lombok</figcaption>
+                        </figure>
+                        <br/>
+
+                        We had made plans to watch the sunset from Ryan Cafe, which is located on a hill just outside of Kuta Lombok. The cafe has a beautiful view over the surrounding area. We had dinner and some drinks while enjoying the sunset.<br/><br/>
+
+                        <AnimatedPhoto src="travel/indonesia/lombok/RyanTimelapse" alt="Timelapse of the sunset" className="w-full h-auto rounded-lg" />
+                        <br/><br/>
+
+                        Kuta Lombok has another great place to watch the sunset: Bukit Murese. This is a hill located just outside of Kuta Lombok, past its F1 racetrack, and it offers a beautiful view of the sun setting over the ocean. We went there on our second day in Kuta Lombok, and we had a beautiful view of the sunset. It gets very crowded here, as this has become a popular spot for tourists to watch the sunset. The area is so big however, that you can easily find a spot to enjoy the sunset without being disturbed by other tourists.<br/><br/>
+
+                        <PhotoCarousel images={bukitMureseImages} itemClassName="basis-[90%] pl-1 lg:basis-[40%]" />
+                        <br/><br/>
+                        
+
+                        
+
                         <h3 id="lombok-tetebatu" className="text-2xl font-bold mb-4">Tetebatu</h3>
                         <h3 id="lombok-food-drinks" className="text-2xl font-bold mb-4">Food & Drinks Reviews</h3>
+
+                        <CollapsibleReview title="Kuta Lombok - Thai Thai Bar and Kitchen" rating={4} scale="food">
+                            xxx
+                            <br />
+                            Find it <a href="https://maps.app.goo.gl/JS1kpF7X3yztJZoN7" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
+                        </CollapsibleReview>
+                        
+                        <CollapsibleReview title="Kuta Lombok - Cantina Mexicana" rating={4} scale="food">
+                            xxx
+                            <br />
+                            Find it <a href="https://maps.app.goo.gl/rZ8PrAeWo8fmwds97" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
+                        </CollapsibleReview>
+
+                        <CollapsibleReview title="Mana Eco Retreat" rating={4} scale="food">
+                            xxx
+                            <br />
+                            Find it <a href="https://maps.app.goo.gl/8wACCeMSc2e75zUJ6" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
+                        </CollapsibleReview>
+
+                        <CollapsibleReview title="Kuta Lombok - The Shack" rating={4} scale="food">
+                            xxx
+                            <br />
+                            Find it <a href="https://maps.app.goo.gl/KnhL9BDpDkQvcTKT9" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
+                        </CollapsibleReview>
+
+                        <CollapsibleReview title="Kuta Lombok - Ryan Cafe" rating={4} scale="food">
+                            This is Kuta Lombok's go-to place for sunset drinks and dinner. The main selling point is of course the view from the hill which is beautiful. It gets quite busy during sunset, so the service isn't always the best, and to be honest the food isn't anything special. However, the view and the vibe make it worth a visit.
+                            <br />
+                            Find it <a href="https://maps.app.goo.gl/rNtF6ybakbX9DJv19" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">here</a>.
+                            <figure className="flex flex-col items-center">
+                            <Photo
+                                src="travel/indonesia/lombok/Ryan1"
+                                alt="Ryan Cafe, Lombok"
+                                className="w-full sm:w-[100%] shadow-lg my-1 cursor-pointer hover:scale-105 transition-transform duration-300"
+                                lightbox
+                            />
+                            <figcaption className="text-center text-sm text-gray-600">Ryan Cafe, Lombok</figcaption>
+                        </figure>
+                        <br/>
+                        </CollapsibleReview>
 
                         {/* Komodo National Park */}
                         <h2 id="komodo-national-park" className="text-4xl font-bold mb-4">Komodo National Park</h2>

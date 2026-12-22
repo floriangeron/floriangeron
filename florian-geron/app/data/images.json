@@ -1613,6 +1613,134 @@
    "1800": 1350
   }
  },
+ "travel/indonesia/lombok/Bukit1": {
+  "w": 1350,
+  "h": 1800,
+  "v": {
+   "800": 600,
+   "1800": 1350
+  }
+ },
+ "travel/indonesia/lombok/Bukit2": {
+  "w": 1350,
+  "h": 1800,
+  "v": {
+   "800": 600,
+   "1800": 1350
+  }
+ },
+ "travel/indonesia/lombok/Bukit3": {
+  "w": 1350,
+  "h": 1800,
+  "v": {
+   "800": 600,
+   "1800": 1350
+  }
+ },
+ "travel/indonesia/lombok/Bukit4": {
+  "w": 1350,
+  "h": 1800,
+  "v": {
+   "800": 600,
+   "1800": 1350
+  }
+ },
+ "travel/indonesia/lombok/Bukit5": {
+  "w": 1350,
+  "h": 1800,
+  "v": {
+   "800": 600,
+   "1800": 1350
+  }
+ },
+ "travel/indonesia/lombok/Bukit6": {
+  "w": 1350,
+  "h": 1800,
+  "v": {
+   "800": 600,
+   "1800": 1350
+  }
+ },
+ "travel/indonesia/lombok/Bukit7": {
+  "w": 1350,
+  "h": 1800,
+  "v": {
+   "800": 600,
+   "1800": 1350
+  }
+ },
+ "travel/indonesia/lombok/Bukit8": {
+  "w": 1350,
+  "h": 1800,
+  "v": {
+   "800": 600,
+   "1800": 1350
+  }
+ },
+ "travel/indonesia/lombok/Bukit9": {
+  "w": 1350,
+  "h": 1800,
+  "v": {
+   "800": 600,
+   "1800": 1350
+  }
+ },
+ "travel/indonesia/lombok/BukitHorizontal": {
+  "w": 1800,
+  "h": 1350,
+  "v": {
+   "800": 800,
+   "1800": 1800
+  }
+ },
+ "travel/indonesia/lombok/Mawun1": {
+  "w": 1350,
+  "h": 1800,
+  "v": {
+   "800": 600,
+   "1800": 1350
+  }
+ },
+ "travel/indonesia/lombok/Mawun2": {
+  "w": 1350,
+  "h": 1800,
+  "v": {
+   "800": 600,
+   "1800": 1350
+  }
+ },
+ "travel/indonesia/lombok/Mawun3": {
+  "w": 1800,
+  "h": 1350,
+  "v": {
+   "800": 800,
+   "1800": 1800
+  }
+ },
+ "travel/indonesia/lombok/Ryan1": {
+  "w": 1800,
+  "h": 1350,
+  "v": {
+   "800": 800,
+   "1800": 1800
+  }
+ },
+ "travel/indonesia/lombok/Selong": {
+  "w": 1800,
+  "h": 1350,
+  "v": {
+   "800": 800,
+   "1800": 1800
+  }
+ },
+ "travel/indonesia/lombok/Tampah": {
+  "w": 1800,
+  "h": 1350,
+  "v": {
+   "800": 800,
+   "1800": 1800
+  }
+ },
  "travel/indonesia/seminyak/CocoBistro1": {
   "w": 768,
   "h": 1024,
